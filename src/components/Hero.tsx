@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { formatTourCountLabel, getBokunTourCount } from "@/data/tours";
+import { formatTourCountLabel, getTourCount } from "@/data/tours";
 
 export function Hero() {
-  const tourCountLabel = formatTourCountLabel(getBokunTourCount());
+  const tourCountLabel = formatTourCountLabel(getTourCount());
 
   return (
     <section className="overflow-hidden border-b-2 border-zinc-300 bg-[linear-gradient(145deg,_#f7efdb_0%,_#efe4c4_54%,_#d7c4e0_100%)]">
