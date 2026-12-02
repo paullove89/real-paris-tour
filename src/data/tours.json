@@ -14,7 +14,9 @@
       "École Militaire, Les Invalides and the Musée d’Orsay exterior"
     ],
     "coverImage": "/images/tours/notre-dame.jpg",
-    "summary": "See the Paris you came for, with time to enjoy it. A small-group ride linking the city's great landmarks, bridges and riverside streets."
+    "summary": "See the Paris you came for, with time to enjoy it. A small-group ride linking the city's great landmarks, bridges and riverside streets.",
+    "departureTime": "09:00",
+    "format": "bike"
   },
   {
     "slug": "the-real-paris-tour",
@@ -36,6 +38,7 @@
       "/images/tours/ourcq-walk.jpg",
       "/images/tours/ourcq-sunset.jpg"
     ],
-    "summary": "Leave the monumental centre behind and discover a different Paris on foot: canals, neighbourhood cafés, parks and the creative north-east."
+    "summary": "Leave the monumental centre behind and discover a different Paris on foot: canals, neighbourhood cafés, parks and the creative north-east.",
+    "format": "walk"
   }
 ]
