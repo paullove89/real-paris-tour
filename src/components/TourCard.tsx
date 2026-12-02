@@ -45,7 +45,7 @@ export function TourCard({ tour }: TourCardProps) {
           <span className="mt-1 block font-semibold text-zinc-900">{formatTourPriceEur(tour.priceEur)}</span>
         </p>
       </div>
-      <p className="font-label mt-4 text-[11px] uppercase text-zinc-600">{tour.groupSize}</p>
+      <p className="font-label mt-4 text-[11px] uppercase text-zinc-600">{tour.departureTime ? `${tour.departureTime} · ` : ""}{tour.groupSize}</p>
       <Link
         href={`/tours/${tour.slug}`}
         className="font-label mt-5 inline-flex w-fit rounded-full bg-zinc-900 px-4 py-2.5 text-sm uppercase text-white transition hover:bg-zinc-700"
