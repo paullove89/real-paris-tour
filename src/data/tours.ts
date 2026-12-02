@@ -1,4 +1,4 @@
-import generatedTours from "@/data/tours.generated.json";
+import localTours from "@/data/tours.generated.json";
 
 export type Tour = {
   slug: string;
@@ -18,7 +18,7 @@ export type Tour = {
 
 export const tours: Tour[] = generatedTours as Tour[];
 
-export function getBokunTourCount(): number {
+export function getTourCount(): number {
   return tours.length;
 }
 
