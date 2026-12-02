@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { TourEnquiry } from "@/components/TourEnquiry";
 
 export const metadata: Metadata = {
   title: "Contact | Real Paris Tours",
@@ -18,11 +20,9 @@ export default function ContactPage() {
           </a>
           .
         </p>
-        <div className="mt-8 rounded-2xl border border-zinc-200 bg-white p-6">
-          <h2 className="text-xl font-semibold text-zinc-900">Tour enquiries</h2>
-          <p className="mt-2 text-zinc-700">Email us with the tour you are interested in, your preferred dates and the number of guests. We will confirm availability directly.</p>
-          <a href="mailto:info@realparis.tours?subject=Tour%20enquiry" className="mt-4 inline-flex rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-700">Email us</a>
-        </div>
+        <Suspense fallback={<p className="mt-8 text-zinc-700">Email us with your preferred tour, dates and number of guests. An enquiry does not reserve places.</p>}>
+          <TourEnquiry />
+        </Suspense>
       </div>
     </section>
   );

@@ -14,8 +14,7 @@ export default function ToursPage() {
         <p className="font-label text-[11px] uppercase text-zinc-500">Tours</p>
         <h1 className="mt-2 text-6xl uppercase leading-none text-zinc-900">Current tours</h1>
         <p className="mt-3 max-w-2xl text-zinc-600">
-          We currently offer a small-group bike highlights tour of Paris and a walking tour of the
-          city&apos;s north-east, both designed for curious travelers.
+          Paris Highlights by bike launches at 09:00 Paris time on selected dates. Walking tours are in preparation with approved local guides. Contact us to confirm availability and final details.
         </p>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {tours.map((tour) => (

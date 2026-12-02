@@ -39,6 +39,7 @@
       "/images/tours/ourcq-sunset.jpg"
     ],
     "summary": "Leave the monumental centre behind and discover a different Paris on foot: canals, neighbourhood cafés, parks and the creative north-east.",
-    "format": "walk"
+    "format": "walk",
+    "comingSoon": true
   }
 ]

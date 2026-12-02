@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getPrimaryBookingUrl } from "@/data/booking";
 import { SafeImage } from "@/components/SafeImage";
 import { formatTourPriceEur, getTourBySlug, tours } from "@/data/tours";
 
@@ -41,6 +42,10 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <p className="font-label text-[11px] uppercase text-amber-700">{tour.neighborhood}</p>
         <h1 className="mt-2 text-6xl uppercase leading-none text-zinc-900">{tour.title}</h1>
+        {tour.comingSoon ? (
+          <p className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-zinc-800">In preparation, not open for booking. This draft walking tour is subject to guide approval, authorized content and confirmed operating arrangements.</p>
+        ) : null}
+        <p className="mt-3 text-zinc-600">Prices and tour details are provisional. Contact us to confirm arrangements; an enquiry does not reserve places.</p>
         {tour.descriptionHtml ? (
           <div
             className="mt-4 max-w-3xl text-lg leading-7 text-zinc-700 [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mb-2"
@@ -101,10 +106,10 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
-            href={`/contact?tour=${encodeURIComponent(tour.slug)}`}
+            href={getPrimaryBookingUrl(tour.slug)}
             className="font-label inline-flex rounded-full bg-zinc-900 px-5 py-3 text-sm uppercase text-white transition hover:bg-zinc-700"
           >
-            Enquire about this tour
+            {tour.comingSoon ? "Ask about future walking tours" : "Enquire about this tour"}
           </Link>
         </div>
       </div>

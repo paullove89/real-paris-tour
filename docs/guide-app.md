@@ -1,5 +1,7 @@
 # Guide app — launch specification
 
+Shared runtime, API contracts and branch ownership: [architecture.md](architecture.md). This specification is planned functionality, not a released app.
+
 ## Delivery
 Installable, mobile-first PWA at /guide, sharing the website API and account system. Web push with opt-in and email fallback for critical updates. iOS home-screen installation required for supported push. No app-store distribution required for launch.
 

@@ -17,9 +17,7 @@ export function TourCard({ tour }: TourCardProps) {
   return (
     <article className="relative flex h-full flex-col rounded-[2rem] border-2 border-zinc-300 bg-[rgba(255,250,239,0.92)] p-5 shadow-[0_12px_30px_rgba(84,73,34,0.12)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(84,73,34,0.18)]">
       {tour.comingSoon && (
-        <div className="absolute inset-0 flex items-center justify-center rounded-[2rem] bg-black/50 backdrop-blur-sm">
-          <span className="font-label rounded-full bg-amber-600 px-4 py-2 text-sm uppercase text-white">Coming Soon</span>
-        </div>
+        <p className="font-label mb-3 w-fit rounded-full bg-amber-100 px-4 py-2 text-sm uppercase text-amber-900">In preparation · not open for booking</p>
       )}
       {tour.coverImage ? (
         <SafeImage

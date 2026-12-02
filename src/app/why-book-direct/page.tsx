@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Why Book Direct? | Real Paris Tours",
-  description: "Independent Paris tours, honest reviews, transparent bookings and fairer conditions for local guides.",
+  description: "Independent Paris tours, open feedback, transparent bookings and fairer conditions for local guides.",
 };
 
 const reasons = [

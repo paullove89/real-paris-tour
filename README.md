@@ -21,6 +21,8 @@ The existing GitHub Actions workflow deploys the main branch to the Cloudflare P
 
 This branch is not production-ready. Direct enquiries currently use the existing business email address. No reservation, payment, or authenticated account is created yet.
 
+Shared architecture and planned API contracts: [docs/architecture.md](docs/architecture.md). Validation evidence: [docs/validation.md](docs/validation.md).
+
 Proposed architecture:
 - Keep the existing static Next.js presentation and add same-origin server-side endpoints using Cloudflare Pages Functions (or a Worker).
 - Store tours' saleable products, departures, capacity, bookings, accounts, guide assignments and audit records in D1.

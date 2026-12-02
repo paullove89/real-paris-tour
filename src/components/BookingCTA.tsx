@@ -9,7 +9,7 @@ export function BookingCTA() {
           Choose your version of paris
         </h2>
         <p className="mt-3 text-lg text-white/90">
-          Explore both tours, then message us for current availability, timing, and recommendations.
+          Our launch bike tour departs at 09:00 Paris time on selected dates. Message us about availability; walking tours are in preparation.
         </p>
         <Link
           href="/contact"
