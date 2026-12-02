@@ -33,3 +33,11 @@ Proposed architecture:
 - Validate access control, concurrency, payment and refund behaviour, data retention and backup procedures before enabling sales.
 
 Tour descriptions are drafts. Existing listed prices, durations and group limits are retained for review, not independently verified. Confirm inclusions, eligibility, cancellation terms and image rights before opening bookings.
+
+## Launch catalogue and operating model
+
+- One cycling product: Bike Highlights Tour of Paris, with a single 09:00 Paris-local departure on selected operating dates. Do not generate additional bike departures until approved.
+- Prioritize existing walking tours supplied by approved guides; no paid tour development or training for the initial catalogue.
+- Guide submissions must include their own or authorized descriptions, itinerary, images, duration, capacity, meeting point, price/pay proposal and available dates. Review before publishing.
+- Existing walking-tour listing remains a draft candidate until its operating arrangements are confirmed. No new walking tours or guide commitments are assumed.
+- Walking departures should be scheduled only with confirmed guide availability and agreed compensation; account for fixed and per-guest costs before opening reservations.
