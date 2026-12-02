@@ -1,4 +1,4 @@
-import localTours from "@/data/tours.generated.json";
+import localTours from "@/data/tours.json";
 
 export type Tour = {
   slug: string;
