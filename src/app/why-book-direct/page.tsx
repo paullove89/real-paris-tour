@@ -16,12 +16,16 @@ const reasons = [
     copy: "The website where you buy a tour is not necessarily the company that runs it. The same experience can appear on several different marketplaces. In our experience as guides, guests sometimes arrive believing they have booked with a different company. When you book directly with Real Paris Tours, you know who is responsible for your experience.",
   },
   {
-    title: "Honest reviews, not a five-star performance.",
-    copy: "When rankings and future sales depend heavily on reviews, businesses have a powerful incentive to accumulate five-star ratings. Fake reviews, incentivised feedback and pressure to leave positive ratings can undermine trust across the industry. We believe guests should be free to leave honest feedback, including criticism, without being pressured.",
+    title: "We value feedback, not five-star ratings.",
+    copy: "In our previous work as guides, we experienced a system in which future assignments depended on how many five-star reviews we collected. We were also told not to share review links when a tour had gone badly. Even genuine reviews can give a misleading impression when only happy guests are encouraged to leave them. We want to hear from every guest, whether their experience was wonderful, disappointing or somewhere in between.",
+  },
+  {
+    title: "When something goes wrong, we learn from it.",
+    copy: "A late start, an unclear meeting point or a badly planned route may reflect a problem with the way a tour is organised, not the person leading it. We take complaints seriously, listen to guests and guides, and look for the underlying cause. Our approach is to improve our systems rather than automatically blame the guide. Serious safety or conduct concerns are addressed fairly and appropriately.",
   },
   {
     title: "Guides should be free to guide.",
-    copy: "Commercial pressure can be passed down to the people leading tours. A guide's livelihood should not depend on persuading guests to leave glowing reviews. Our approach is based on transparent rates, voluntary assignments and the freedom to work elsewhere. We want guides to focus on their guests, not on collecting stars.",
+    copy: "A guide's livelihood should not depend on persuading guests to leave glowing reviews. We do not allocate work or award bonuses based on five-star review counts. Our approach is based on transparent rates, voluntary assignments and the freedom to work elsewhere. We want guides to focus on their guests, not on collecting stars.",
   },
   {
     title: "Good tours are not interchangeable products.",
