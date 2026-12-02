@@ -23,7 +23,7 @@ const faqs = [
   {
     question: "Where can I book?",
     answer:
-      "All bookings are handled through Bokun.",
+      "Contact Real Paris Tours directly to enquire about availability. Online booking is not yet available.",
   },
 ];
 
