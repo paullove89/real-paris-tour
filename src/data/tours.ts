@@ -4,6 +4,8 @@ export type Tour = {
   slug: string;
   title: string;
   duration: string;
+  departureTime?: string;
+  format?: "bike" | "walk";
   priceEur: number;
   groupSize: string;
   neighborhood: string;
@@ -16,7 +18,7 @@ export type Tour = {
   comingSoon?: boolean;
 };
 
-export const tours: Tour[] = generatedTours as Tour[];
+export const tours: Tour[] = localTours as Tour[];
 
 export function getTourCount(): number {
   return tours.length;
