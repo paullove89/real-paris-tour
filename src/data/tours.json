@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "bike-highlights-paris",
+    "title": "Bike Highlights Tour of Paris",
+    "duration": "3 hours",
+    "priceEur": 45,
+    "groupSize": "Max 10 guests",
+    "neighborhood": "Paris Center",
+    "description": "Paris makes sense on a bicycle. Instead of spending the day underground or watching the city pass through a bus window, ride between its great landmarks with a guide who can explain how they fit together. From the Île Saint-Louis and Notre-Dame to the Louvre, the Tuileries and the Eiffel Tower, we follow the Seine and cross some of the city's most beautiful bridges. Expect stories of kings, revolutions and the Paris that grew around them, with time to stop, look and ask questions.",
+    "highlights": [
+      "Île Saint-Louis, Notre-Dame and the historic heart of Paris",
+      "The Louvre, Tuileries and Place de la Concorde",
+      "The Seine, Pont Alexandre III and the Eiffel Tower",
+      "École Militaire, Les Invalides and the Musée d’Orsay exterior"
+    ],
+    "coverImage": "/images/tours/notre-dame.jpg",
+    "summary": "See the Paris you came for, with time to enjoy it. A small-group ride linking the city's great landmarks, bridges and riverside streets."
+  },
+  {
+    "slug": "the-real-paris-tour",
+    "title": "The Real Paris Tour",
+    "duration": "3.5 hours",
+    "priceEur": 35,
+    "groupSize": "Max 12 guests",
+    "neighborhood": "North East Paris",
+    "description": "There's another Paris beyond the familiar postcard views. This walk explores the north-east through its canals, green spaces and neighbourhood streets. Discover how the city's former industrial landscapes became places to live, work and make things, and how the character of Paris changes from one neighbourhood to the next. With a local perspective and a small group, there's room for conversation, questions and the details that are easy to miss when you're following a checklist.",
+    "highlights": [
+      "Canal de l'Ourcq and neighborhood stories",
+      "Parc de la Villette, street art, and local hangouts",
+      "Buttes-Chaumont viewpoints and off-the-beaten-path stops"
+    ],
+    "coverImage": "/images/tours/ourcq-bridge.jpg",
+    "galleryImages": [
+      "/images/tours/ourcq-track.jpg",
+      "/images/tours/ourcq-flowers.jpg",
+      "/images/tours/ourcq-walk.jpg",
+      "/images/tours/ourcq-sunset.jpg"
+    ],
+    "summary": "Leave the monumental centre behind and discover a different Paris on foot: canals, neighbourhood cafés, parks and the creative north-east."
+  }
+]
