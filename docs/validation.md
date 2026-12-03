@@ -47,3 +47,9 @@ Reviewed catalogue headings for all ten listings and the expanded desktop card l
 ## Review limits
 
 Only existing authorized repository images were used; new listings still need the supplying guides' authorized photographs. Durations/routes are editorial proposals for review rather than measured, guide-confirmed operating specifications. Venue tickets, rights to guide, guide rates and transport arrangements have not been booked or contracted. Marketplace cancellation policies, prices, capacity and host credentials were not copied. No remote push, merge or deployment.
+
+# Tour visibility — 2026-12-03
+
+Added explicit published/hidden status to every stored catalogue record. Giverny is retained in full with hidden status. Public consumers share a filter: lists, counts, static routes and selected-tour enquiries exclude hidden records. Removed Giverny promotions from homepage copy and metadata. No database or admin UI exists yet; architecture records the matching future D1/admin requirements, preserving existing customer/guide access and booking history while blocking new sales.
+
+Production build/type checking passed. Executed the actual compiled catalogue module: ten records retained, nine public, hidden lookup unavailable, bike departure still 09:00. Verified no exported Giverny route and no Giverny in catalogue HTML. Whitespace check passed. No deployment.

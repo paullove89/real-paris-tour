@@ -1,6 +1,7 @@
 import localTours from "@/data/tours.json";
 
 export type Tour = {
+  publicationStatus: "published" | "hidden";
   slug: string;
   title: string;
   duration: string;
@@ -20,7 +21,11 @@ export type Tour = {
   practicalInfo?: Array<{ title: string; text: string }>;
 };
 
-export const tours: Tour[] = localTours as Tour[];
+// Public consumers use this filtered catalogue, including static routes and enquiries.
+// Hidden records remain in the source catalogue for editing and republication.
+export const tours: Tour[] = (localTours as Tour[]).filter(
+  (tour) => tour.publicationStatus === "published",
+);
 
 export function getTourCount(): number {
   return tours.length;

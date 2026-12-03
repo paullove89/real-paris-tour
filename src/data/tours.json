@@ -26,7 +26,8 @@
         "title": "Before you ride",
         "text": "Ask us about bicycle fit, riding confidence, equipment and any access needs before arranging your tour."
       }
-    ]
+    ],
+    "publicationStatus": "published"
   },
   {
     "slug": "versailles-walking-tour",
@@ -58,7 +59,8 @@
         "text": "The Trianons and Queen’s Hamlet are not part of this outline. Ask about a longer visit if you want to include them."
       }
     ],
-    "onRequest": true
+    "onRequest": true,
+    "publicationStatus": "published"
   },
   {
     "slug": "louvre-highlights-tour",
@@ -90,7 +92,8 @@
         "text": "Tell us about mobility, sensory or family needs so the guide can agree a suitable route. Ask before assuming you can remain inside after the guided visit."
       }
     ],
-    "onRequest": true
+    "onRequest": true,
+    "publicationStatus": "published"
   },
   {
     "slug": "giverny-monet-tour",
@@ -122,7 +125,8 @@
         "text": "Flowers vary through the season. Expect outdoor paths and some uneven ground; access and the balance of guided commentary and independent viewing will be agreed in advance."
       }
     ],
-    "onRequest": true
+    "onRequest": true,
+    "publicationStatus": "hidden"
   },
   {
     "slug": "montmartre-walking-tour",
@@ -150,7 +154,8 @@
         "text": "This is a neighbourhood walk. Basilica interiors, dome access, cabaret shows, food and drink are not included in the outline."
       }
     ],
-    "onRequest": true
+    "onRequest": true,
+    "publicationStatus": "published"
   },
   {
     "slug": "the-real-paris-tour",
@@ -184,7 +189,8 @@
         "title": "Walking",
         "text": "Expect an outdoor walk with waterside paths, street crossings and some uneven surfaces. Tell us about access needs when enquiring."
       }
-    ]
+    ],
+    "publicationStatus": "published"
   },
   {
     "slug": "latin-quarter-walking-tour",
@@ -212,7 +218,8 @@
         "text": "The start, finish and walking distance will be agreed with your guide. Tell us if you would like a shorter or more accessible route."
       }
     ],
-    "onRequest": true
+    "onRequest": true,
+    "publicationStatus": "published"
   },
   {
     "slug": "marais-walking-tour",
@@ -240,7 +247,8 @@
         "text": "Routes adapt to opening times, local activity and the needs of the group. Any courtyard access is subject to permission and opening."
       }
     ],
-    "onRequest": true
+    "onRequest": true,
+    "publicationStatus": "published"
   },
   {
     "slug": "orsay-museum-tour",
@@ -268,7 +276,8 @@
         "text": "The route depends on gallery openings and works on display. Tell us about access needs and particular interests when you enquire."
       }
     ],
-    "onRequest": true
+    "onRequest": true,
+    "publicationStatus": "published"
   },
   {
     "slug": "custom-paris-tour",
@@ -295,6 +304,7 @@
         "text": "We will propose what is practical and confirm the guide, route, price, admission and transport arrangements before you commit. Special access and unavailable tickets cannot be guaranteed."
       }
     ],
-    "onRequest": true
+    "onRequest": true,
+    "publicationStatus": "published"
   }
 ]

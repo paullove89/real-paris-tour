@@ -13,7 +13,7 @@ export function Hero() {
             <span className="block text-[#6a4e7c]">Walk the real paris.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-7 text-zinc-700 sm:text-xl">
-            Paris by bike, on foot and through its great museums. Explore the city, head to Versailles or Giverny, or tell us what you have in mind for a tour of your own.
+            Paris by bike, on foot and through its great museums. Explore the city, head to Versailles, or tell us what you have in mind for a tour of your own.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -56,7 +56,7 @@ export function Hero() {
               <div className="rounded-[1.5rem] border border-white/20 bg-[#d9c5e3] p-4 text-zinc-900">
                 <p className="font-label text-[10px] uppercase text-zinc-600">Walks + museums</p>
                 <h2 className="font-display mt-2 text-3xl uppercase leading-none">Beyond the postcards</h2>
-                <p className="mt-3 text-base text-zinc-700">The Louvre, Montmartre, our canals and more. Versailles and Giverny beyond the city.</p>
+                <p className="mt-3 text-base text-zinc-700">The Louvre, Montmartre, our canals and more. Versailles beyond the city.</p>
               </div>
             </div>
             <div className="mt-6 rounded-[1.5rem] border border-white/20 bg-black/10 px-4 py-3">

@@ -46,4 +46,4 @@ Tour descriptions are drafts. Existing listed prices, durations and group limits
 
 ## Catalogue update — 2026-12-03
 
-The catalogue now includes nine named tours plus custom tours. The guides already deliver these experiences; guide-specific routes, prices, capacity, admission and transport still need confirmation before sales open. New listings take direct enquiries and do not invent prices or departure slots. See [tour-catalogue.md](docs/tour-catalogue.md) for the scope, research and operational decisions.
+The catalogue now includes eight named tours plus custom tours. The guides already deliver these experiences; guide-specific routes, prices, capacity, admission and transport still need confirmation before sales open. New listings take direct enquiries and do not invent prices or departure slots. See [tour-catalogue.md](docs/tour-catalogue.md) for the scope, research and operational decisions.

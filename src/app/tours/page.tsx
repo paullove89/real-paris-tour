@@ -4,7 +4,7 @@ import { tours } from "@/data/tours";
 
 export const metadata: Metadata = {
   title: "Tours | Real Paris Tours",
-  description: "Explore Paris bike and walking tours, the Louvre, Orsay, Versailles, Giverny and custom tours with Real Paris Tours.",
+  description: "Explore Paris bike and walking tours, the Louvre, Orsay, Versailles and custom tours with Real Paris Tours.",
 };
 
 export default function ToursPage() {
