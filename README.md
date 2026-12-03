@@ -1,94 +1,49 @@
-# Real Paris Tours Website
+# Real Paris Tours
 
-Modern Next.js website for selling guided walking tours in Paris.
+Next.js static website deployed to Cloudflare Pages. The public design is retained.
 
-## Features
-
-- Home page with hero, featured tours, testimonials, and booking CTA
-- Tours listing and dynamic tour detail pages
-- About, Contact, and FAQ pages
-- Reusable UI components and sample tour data
-- TypeScript, App Router, Tailwind CSS, and ESLint setup
-
-## Run Locally
+## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
-```
-
-Open `http://localhost:3000`.
-
-## Build
-
-```bash
-npm run build
-npm run start
-```
-
-`npm run build` runs a prebuild sync that can pull tour data from Bokun and write `src/data/tours.generated.json`.
-
-## Bokun Source Of Truth
-
-Tour slugs, titles, descriptions, pricing, and other listing fields can be synced from Bokun at build time.
-
-Commands:
-
-```bash
-npm run sync:tours
+npm run lint
 npm run build
 ```
 
-The sync writes generated data to `src/data/tours.generated.json`, which is used by `src/data/tours.ts`.
-Optional local tuning (images, highlights, neighborhood labels) can be added by slug in `src/data/tour-overrides.json`.
+The static export is written to `out/`. Tour content is maintained in `src/data/tours.json`; no external tour catalogue or booking widget is required.
 
-## Bokun Booking
+## Deployment
 
-All bookings are handled through Bokun URLs.
+The existing GitHub Actions workflow deploys the main branch to the Cloudflare Pages project `real-paris-tours`. Only the Cloudflare deployment credentials are required for the static build.
 
-Public environment variables:
+## Direct-booking development
 
-```bash
-NEXT_PUBLIC_BOKUN_BOOKING_URL=
+This branch is not production-ready. Direct enquiries currently use the existing business email address. No reservation, payment, or authenticated account is created yet.
 
-NEXT_PUBLIC_BOKUN_BIKE_HIGHLIGHTS_URL=
+Shared architecture and planned API contracts: [docs/architecture.md](docs/architecture.md). Validation evidence: [docs/validation.md](docs/validation.md).
 
-NEXT_PUBLIC_BOKUN_REAL_PARIS_URL=
+Proposed architecture:
+- Keep the existing static Next.js presentation and add same-origin server-side endpoints using Cloudflare Pages Functions (or a Worker).
+- Store tours' saleable products, departures, capacity, bookings, accounts, guide assignments and audit records in D1.
+- Support guest checkout and an optional customer account using secure, expiring email sign-in links.
+- Use invitation-only guide access and role-based permissions checked on the server. Guides see available shifts, their own assignments, pay, and necessary guest details for assigned departures.
+- Administrator controls departures, prices, capacity, guide approval, bookings, refunds and exports.
+- Reserve capacity atomically, expire unpaid holds, confirm only from verified payment webhooks, and handle duplicate events idempotently.
+- Use a hosted payment provider; never store payment card numbers. Provider choice and terms remain to be confirmed.
+- Keep production and preview databases, credentials and payment environments separate.
+- Validate access control, concurrency, payment and refund behaviour, data retention and backup procedures before enabling sales.
 
-BOKUN_TOURS_API_URL=
-BOKUN_ACCESS_KEY=
-BOKUN_SECRET_KEY=
-BOKUN_API_TOKEN=
-BOKUN_API_KEY=
-BOKUN_REQUEST_HEADERS_JSON=
-BOKUN_SYNC_REQUIRED=false
-```
+Tour descriptions are drafts. Existing listed prices, durations and group limits are retained for review, not independently verified. Confirm inclusions, eligibility, cancellation terms and image rights before opening bookings.
 
-For Bokun REST v1, a good default is:
+## Launch catalogue and operating model
 
-```bash
-BOKUN_TOURS_API_URL=https://api.bokun.io/activity.json/active-ids
-```
+- One cycling product: Bike Highlights Tour of Paris, with a single 09:00 Paris-local departure on selected operating dates. Do not generate additional bike departures until approved.
+- Prioritize existing walking tours supplied by approved guides; no paid tour development or training for the initial catalogue.
+- Guide submissions must include their own or authorized descriptions, itinerary, images, duration, capacity, meeting point, price/pay proposal and available dates. Review before publishing.
+- Guide-led walking, museum and excursion listings take enquiries while their operating arrangements are confirmed. Guide assignments and departure commitments are not inferred from editorial listings.
+- Walking departures should be scheduled only with confirmed guide availability and agreed compensation; account for fixed and per-guest costs before opening reservations.
 
-The sync script will use those IDs to fetch full activity details automatically.
+## Catalogue update — 2026-12-03
 
-Tour-specific URLs override the generic Bokun URL when present. If no Bokun URL is set, the site can route visitors to `/contact` instead.
-
-Local development does not require Bokun sync variables unless you want live Bokun data during build.
-
-## Daily Cloudflare Updates
-
-The workflow `/.github/workflows/cloudflare-daily-deploy.yml` is configured to deploy once per day and can also be run manually.
-
-Required GitHub repository secrets:
-
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
-- `BOKUN_TOURS_API_URL`
-- `BOKUN_ACCESS_KEY` and `BOKUN_SECRET_KEY` (recommended for Bokun REST v1 signature auth)
-- `BOKUN_API_TOKEN` and/or `BOKUN_API_KEY` (depending on your Bokun auth method)
-- `BOKUN_REQUEST_HEADERS_JSON` (optional)
-
-For Bokun REST v1 access-key/secret-key auth, use `https://api.bokun.io` URLs and set
-`BOKUN_ACCESS_KEY` + `BOKUN_SECRET_KEY`. The sync script will generate
-`X-Bokun-Date`, `X-Bokun-AccessKey`, and `X-Bokun-Signature` automatically.
+The catalogue now includes eight named tours plus custom tours. The guides already deliver these experiences; guide-specific routes, prices, capacity, admission and transport still need confirmation before sales open. New listings take direct enquiries and do not invent prices or departure slots. See [tour-catalogue.md](docs/tour-catalogue.md) for the scope, research and operational decisions.

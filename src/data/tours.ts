@@ -1,10 +1,13 @@
-import generatedTours from "@/data/tours.generated.json";
+import localTours from "@/data/tours.json";
 
 export type Tour = {
+  publicationStatus: "published" | "hidden";
   slug: string;
   title: string;
   duration: string;
-  priceEur: number;
+  departureTime?: string;
+  format?: "bike" | "walk" | "museum" | "day-trip" | "custom";
+  priceEur: number | null;
   groupSize: string;
   neighborhood: string;
   description: string;
@@ -13,12 +16,19 @@ export type Tour = {
   highlights: string[];
   coverImage?: string;
   galleryImages?: string[];
-  comingSoon?: boolean;
+  historicalImages?: Array<{ src: string; caption: string; context: string }>;
+  onRequest?: boolean;
+  durationEstimate?: boolean;
+  practicalInfo?: Array<{ title: string; text: string }>;
 };
 
-export const tours: Tour[] = generatedTours as Tour[];
+// Public consumers use this filtered catalogue, including static routes and enquiries.
+// Hidden records remain in the source catalogue for editing and republication.
+export const tours: Tour[] = (localTours as Tour[]).filter(
+  (tour) => tour.publicationStatus === "published",
+);
 
-export function getBokunTourCount(): number {
+export function getTourCount(): number {
   return tours.length;
 }
 
@@ -27,8 +37,8 @@ export function formatTourCountLabel(count: number): string {
   return normalized === 1 ? "1 tour only" : `${normalized} tours only`;
 }
 
-export function formatTourPriceEur(priceEur: number): string {
-  if (!Number.isFinite(priceEur) || priceEur <= 0) {
+export function formatTourPriceEur(priceEur: number | null): string {
+  if (priceEur === null || !Number.isFinite(priceEur) || priceEur <= 0) {
     return "Contact for price";
   }
 

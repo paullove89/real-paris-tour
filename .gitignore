@@ -16,3 +16,6 @@ pnpm-debug.log*
 
 # macOS
 .DS_Store
+
+# generated TypeScript cache
+*.tsbuildinfo

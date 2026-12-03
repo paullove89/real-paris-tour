@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Footer() {
   return (
     <footer className="border-t-2 border-zinc-300 bg-zinc-50">
@@ -9,6 +11,8 @@ export function Footer() {
             info@realparis.tours
           </a>
         </p>
+        <p><Link href="/why-book-direct" className="font-medium text-zinc-800 underline decoration-amber-300 underline-offset-4">Why book direct?</Link></p>
+        <p><Link href="/image-credits" className="font-medium text-zinc-800 underline decoration-amber-300 underline-offset-4">Photography & image credits</Link></p>
         <p className="font-label text-[11px] uppercase">© {new Date().getFullYear()} Real Paris Tours</p>
       </div>
     </footer>

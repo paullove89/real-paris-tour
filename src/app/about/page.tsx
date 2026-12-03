@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About | Real Paris Tours",
@@ -42,6 +43,7 @@ export default function AboutPage() {
             that you discovered something more.
           </p>
         </div>
+        <Link href="/why-book-direct" className="font-label mt-6 inline-flex rounded-full bg-zinc-900 px-5 py-3 text-sm uppercase text-white transition hover:bg-zinc-700">Why book direct?</Link>
       </div>
     </section>
   );

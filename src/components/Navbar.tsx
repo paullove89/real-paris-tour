@@ -7,7 +7,7 @@ const navItems = [
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
-  { href: getPrimaryBookingUrl(), label: "Book" },
+  { href: getPrimaryBookingUrl(), label: "Enquire" },
 ];
 
 export function Navbar() {

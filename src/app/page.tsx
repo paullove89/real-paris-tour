@@ -4,10 +4,13 @@ import { Hero } from "@/components/Hero";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { Testimonials } from "@/components/Testimonials";
 import { TourCard } from "@/components/TourCard";
-import { formatTourCountLabel, tours } from "@/data/tours";
+import Link from "next/link";
+import { tours } from "@/data/tours";
 
 export default function Home() {
-  const programHeadline = `${formatTourCountLabel(tours.length).replace(" only", "")}. Distinct moods.`;
+  const programHeadline = "Find your Paris.";
+  const featuredTours = ["bike-highlights-paris", "the-real-paris-tour", "louvre-highlights-tour", "custom-paris-tour"]
+    .flatMap((slug) => tours.filter((tour) => tour.slug === slug));
 
   return (
     <>
@@ -20,14 +23,15 @@ export default function Home() {
               <h2 className="mt-2 text-5xl uppercase leading-none text-zinc-900">{programHeadline}</h2>
             </div>
             <p className="max-w-xl text-lg text-zinc-700">
-              Pick the version of Paris you want: wide-angle by bike or more intimate on foot.
+              Ride the landmarks, walk the neighbourhoods, explore the art or make the day your own.
             </p>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {tours.map((tour) => (
+            {featuredTours.map((tour) => (
               <TourCard key={tour.slug} tour={tour} />
             ))}
           </div>
+          <Link href="/tours" className="font-label mt-8 inline-flex rounded-full bg-zinc-900 px-5 py-3 text-sm uppercase text-white transition hover:bg-zinc-700">Explore all tours</Link>
         </div>
       </section>
       <PhotoGallery />

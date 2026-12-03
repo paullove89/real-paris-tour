@@ -4,16 +4,12 @@ export type GalleryPhoto = {
 };
 
 export const walkGallery: GalleryPhoto[] = [
-  { src: "/images/tours/ourcq-track.jpg", alt: "Rail tracks transformed into a green promenade near Canal de l'Ourcq" },
-  { src: "/images/tours/ourcq-flowers.jpg", alt: "Yellow flowers blooming beside the canal path" },
-  { src: "/images/tours/notre-dame.jpg", alt: "Notre-Dame and bustling square on a bright day" },
-  { src: "/images/tours/buttes-chaumont-bridge.jpeg", alt: "Bridge crossing in Buttes-Chaumont park" },
-  { src: "/images/tours/ourcq-bridge.jpg", alt: "Green bridge over Canal de l'Ourcq with walkers" },
-  { src: "/images/tours/ourcq-walk.jpg", alt: "Wide canal view with boats and blue sky" },
-  { src: "/images/tours/ourcq-sunset.jpg", alt: "Sunset on Canal de l'Ourcq with reflections" },
-  { src: "/images/tours/IMG_6784.jpeg", alt: "Expansive green lawn and water at Parc de Sceaux" },
-  { src: "/images/tours/temple-lake.jpg", alt: "Scenic lake and temple-like pavilion in a Paris park" },
-  { src: "/images/tours/city-skyline-dusk.jpg", alt: "Paris skyline at dusk from a rooftop viewpoint" },
+  { src: "/images/curated/versailles-gardens.webp", alt: "The Orangerie and Palace of Versailles reflected in a garden pool" },
+  { src: "/images/curated/canal-saint-martin.webp", alt: "A leafy footbridge over Canal Saint-Martin" },
+  { src: "/images/curated/montmartre-sacre-coeur.webp", alt: "Sacré-Cœur from Square Marcel-Bleustein-Blanchet" },
+  { src: "/images/curated/louvre-palace.webp", alt: "The Louvre’s historic Cour Carrée" },
+  { src: "/images/curated/orsay-hall.webp", alt: "Sculptures in the glass-vaulted hall of the Musée d’Orsay" },
+  { src: "/images/curated/place-des-vosges.webp", alt: "The fountain and gardens of Place des Vosges" },
 ];
 
 export const guidePortraits: GalleryPhoto[] = [
