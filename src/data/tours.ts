@@ -5,8 +5,8 @@ export type Tour = {
   title: string;
   duration: string;
   departureTime?: string;
-  format?: "bike" | "walk";
-  priceEur: number;
+  format?: "bike" | "walk" | "museum" | "day-trip" | "custom";
+  priceEur: number | null;
   groupSize: string;
   neighborhood: string;
   description: string;
@@ -15,7 +15,9 @@ export type Tour = {
   highlights: string[];
   coverImage?: string;
   galleryImages?: string[];
-  comingSoon?: boolean;
+  onRequest?: boolean;
+  durationEstimate?: boolean;
+  practicalInfo?: Array<{ title: string; text: string }>;
 };
 
 export const tours: Tour[] = localTours as Tour[];
@@ -29,8 +31,8 @@ export function formatTourCountLabel(count: number): string {
   return normalized === 1 ? "1 tour only" : `${normalized} tours only`;
 }
 
-export function formatTourPriceEur(priceEur: number): string {
-  if (!Number.isFinite(priceEur) || priceEur <= 0) {
+export function formatTourPriceEur(priceEur: number | null): string {
+  if (priceEur === null || !Number.isFinite(priceEur) || priceEur <= 0) {
     return "Contact for price";
   }
 

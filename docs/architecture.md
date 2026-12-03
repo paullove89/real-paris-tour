@@ -4,7 +4,7 @@ Status: proposed implementation contract, 2026-12-02. Public website is a static
 
 ## Decisions and launch boundaries
 
-Preserve existing Next.js visual design and Cloudflare Pages hosting. Direct sales only; no Bókun or OTA integration. Launch one bike product, `bike-highlights-paris`, at 09:00 Europe/Paris on explicitly opened operating dates. Do not infer daily operation. Walking tours remain unpublished for sale until approved licensed guides provide authorized existing text/assets, confirmed availability, commercial terms and rights evidence. Existing prices/capacities and copy are drafts pending operational validation.
+Preserve existing Next.js visual design and Cloudflare Pages hosting. Direct sales only; no Bókun or OTA integration. Launch one bike product, `bike-highlights-paris`, at 09:00 Europe/Paris on explicitly opened operating dates. Do not infer daily operation. Walking tours remain unpublished for sale until approved licensed guides provide authorized existing text/assets, confirmed availability, commercial terms and rights evidence. Existing prices/capacities and copy are drafts pending operational validation. As of 2026-12-03, the editorial catalogue contains nine named tours plus a custom-tour enquiry. The user confirms their guides already deliver these tours. Editorial listing does not open a departure or establish admission/transport inclusion; guide-specific operational details remain to be confirmed. See tour-catalogue.md.
 
 Guest checkout comes first; an account is optional. Invite feedback from every completed booking independently of satisfaction. Never use review counts to allocate guide jobs or pay. No exclusivity or location surveillance.
 

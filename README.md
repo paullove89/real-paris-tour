@@ -41,5 +41,9 @@ Tour descriptions are drafts. Existing listed prices, durations and group limits
 - One cycling product: Bike Highlights Tour of Paris, with a single 09:00 Paris-local departure on selected operating dates. Do not generate additional bike departures until approved.
 - Prioritize existing walking tours supplied by approved guides; no paid tour development or training for the initial catalogue.
 - Guide submissions must include their own or authorized descriptions, itinerary, images, duration, capacity, meeting point, price/pay proposal and available dates. Review before publishing.
-- Existing walking-tour listing remains a draft candidate until its operating arrangements are confirmed. No new walking tours or guide commitments are assumed.
+- Guide-led walking, museum and excursion listings take enquiries while their operating arrangements are confirmed. Guide assignments and departure commitments are not inferred from editorial listings.
 - Walking departures should be scheduled only with confirmed guide availability and agreed compensation; account for fixed and per-guest costs before opening reservations.
+
+## Catalogue update — 2026-12-03
+
+The catalogue now includes nine named tours plus custom tours. The guides already deliver these experiences; guide-specific routes, prices, capacity, admission and transport still need confirmation before sales open. New listings take direct enquiries and do not invent prices or departure slots. See [tour-catalogue.md](docs/tour-catalogue.md) for the scope, research and operational decisions.

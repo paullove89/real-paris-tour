@@ -1,7 +1,7 @@
 [
   {
     "slug": "bike-highlights-paris",
-    "title": "Bike Highlights Tour of Paris",
+    "title": "Paris Highlights Bike Tour",
     "duration": "3 hours",
     "priceEur": 45,
     "groupSize": "Max 10 guests",
@@ -16,20 +16,154 @@
     "coverImage": "/images/tours/notre-dame.jpg",
     "summary": "See the Paris you came for, with time to enjoy it. A small-group ride linking the city's great landmarks, bridges and riverside streets.",
     "departureTime": "09:00",
-    "format": "bike"
+    "format": "bike",
+    "practicalInfo": [
+      {
+        "title": "Departure",
+        "text": "09:00 Paris local time on selected dates. Contact us to confirm your preferred day."
+      },
+      {
+        "title": "Before you ride",
+        "text": "Ask us about bicycle fit, riding confidence, equipment and any access needs before arranging your tour."
+      }
+    ]
+  },
+  {
+    "slug": "versailles-walking-tour",
+    "title": "Versailles Palace & Gardens Walking Tour",
+    "duration": "Around 3–4 hours on site",
+    "durationEstimate": true,
+    "format": "walk",
+    "priceEur": null,
+    "groupSize": "Group size on request",
+    "neighborhood": "Versailles",
+    "summary": "Understand the world behind the spectacle: royal apartments, the Hall of Mirrors and the gardens that extended the court outdoors.",
+    "description": "Versailles was built to impress, but its rooms make more sense when you understand the people competing for a place in them. Explore the palace on foot with a guide, connecting the State Apartments and Hall of Mirrors with the rituals, ambitions and everyday constraints of court life. Outside, the formal gardens show how the same ideas of order and power were carried into the landscape. There is plenty to look at; the aim is to give it meaning, with a route and pace agreed for your group.",
+    "highlights": [
+      "The State Apartments and Hall of Mirrors, subject to access",
+      "Court life, royal ceremony and the people behind the portraits",
+      "Garden perspectives, fountains and the design of the estate"
+    ],
+    "practicalInfo": [
+      {
+        "title": "Meeting your guide",
+        "text": "Meeting in Versailles is the starting proposal. Travel from Paris and any guide accompaniment en route must be agreed separately."
+      },
+      {
+        "title": "Tickets and access",
+        "text": "Palace admission, group reservations and any garden-event tickets must be agreed before confirmation. No special-access rooms or queue-free security checks are promised."
+      },
+      {
+        "title": "Extent of the visit",
+        "text": "The Trianons and Queen’s Hamlet are not part of this outline. Ask about a longer visit if you want to include them."
+      }
+    ],
+    "onRequest": true
+  },
+  {
+    "slug": "louvre-highlights-tour",
+    "title": "Louvre Highlights Tour",
+    "duration": "Around 2–3 hours",
+    "durationEstimate": true,
+    "format": "museum",
+    "priceEur": null,
+    "groupSize": "Group size on request",
+    "neighborhood": "Louvre Museum",
+    "summary": "A considered route through the Louvre’s great works, with the stories and context that make them worth stopping for.",
+    "description": "The Louvre is too large for a single visit to cover everything. A good route gives you a way into it. Explore a selection of sculpture and painting with a guide who can connect what you see to the people who made, commissioned and collected it. The outline includes the Winged Victory of Samothrace, Venus de Milo and Renaissance painting, with the Mona Lisa where access allows. Alongside the famous works, discover how a royal palace became a museum and leave with a clearer sense of what you have been looking at.",
+    "highlights": [
+      "Winged Victory of Samothrace and Venus de Milo",
+      "Renaissance painting and the Mona Lisa, subject to access",
+      "The Louvre as palace, collection and museum"
+    ],
+    "practicalInfo": [
+      {
+        "title": "Admission",
+        "text": "Timed admission and the appropriate guided-visit arrangements must be confirmed. Ticket inclusion and the total price will be stated before you book."
+      },
+      {
+        "title": "Inside the museum",
+        "text": "Gallery access and artwork displays can change. Museum rules govern the route and where commentary is permitted; a visit to a named work cannot be guaranteed."
+      },
+      {
+        "title": "Access needs",
+        "text": "Tell us about mobility, sensory or family needs so the guide can agree a suitable route. Ask before assuming you can remain inside after the guided visit."
+      }
+    ],
+    "onRequest": true
+  },
+  {
+    "slug": "giverny-monet-tour",
+    "title": "Giverny: Monet’s House & Gardens",
+    "duration": "Day trip · timing to agree",
+    "durationEstimate": true,
+    "format": "day-trip",
+    "priceEur": null,
+    "groupSize": "Group size on request",
+    "neighborhood": "Giverny",
+    "summary": "See the garden Monet kept returning to, from the flower beds by his house to the water garden behind the paintings.",
+    "description": "At Giverny, the garden is part of the story of the art. Discover the setting Monet developed around his home, considering how planting, reflections and changing light became subjects he could explore again and again. The visit centres on the house, the Clos Normand flower garden and the water garden, with time in the village as the day allows. Your guide provides the context; there is also room to look for yourself, rather than hurry from one photograph to the next.",
+    "highlights": [
+      "Monet’s house and the Clos Normand flower garden",
+      "The water garden, pond and Japanese bridge",
+      "Monet’s life in Giverny and the village around his home"
+    ],
+    "practicalInfo": [
+      {
+        "title": "Getting there",
+        "text": "Tell us whether you want to meet in Giverny or travel from Paris. Train, local transfer and any private transport are agreed separately; no transport is included by default."
+      },
+      {
+        "title": "Season and tickets",
+        "text": "Visits depend on the house and gardens’ published opening season and admission availability. Dates, ticket inclusion and total costs must be confirmed."
+      },
+      {
+        "title": "The visit",
+        "text": "Flowers vary through the season. Expect outdoor paths and some uneven ground; access and the balance of guided commentary and independent viewing will be agreed in advance."
+      }
+    ],
+    "onRequest": true
+  },
+  {
+    "slug": "montmartre-walking-tour",
+    "title": "Montmartre Walking Tour",
+    "duration": "Around 2–2.5 hours",
+    "durationEstimate": true,
+    "format": "walk",
+    "priceEur": null,
+    "groupSize": "Group size on request",
+    "neighborhood": "Montmartre",
+    "summary": "Artists, cabarets and hillside streets: explore the neighbourhood behind one of Paris’s most familiar views.",
+    "description": "Montmartre has been a village, a place of entertainment and a home to artists trying to make a living. Walk its slopes with a guide to connect those different lives of the neighbourhood. Around the Moulin Rouge, the story starts with performance and nightlife; further up, smaller streets lead into the world of studios, cafés and painters. Place du Tertre and the exterior of Sacré-Cœur belong in that story too, alongside the corners that are easiest to miss when you follow the crowds straight to the top.",
+    "highlights": [
+      "Moulin Rouge exterior and the history of the cabarets",
+      "Artists’ streets and the area around Place du Tertre",
+      "Sacré-Cœur exterior and views across Paris"
+    ],
+    "practicalInfo": [
+      {
+        "title": "Walking",
+        "text": "Montmartre is hilly, with cobbles and steps. Let us know about mobility needs so the guide can discuss an alternative route."
+      },
+      {
+        "title": "What the outline covers",
+        "text": "This is a neighbourhood walk. Basilica interiors, dome access, cabaret shows, food and drink are not included in the outline."
+      }
+    ],
+    "onRequest": true
   },
   {
     "slug": "the-real-paris-tour",
-    "title": "The Real Paris Tour",
-    "duration": "3.5 hours",
-    "priceEur": 35,
-    "groupSize": "Max 12 guests",
-    "neighborhood": "North East Paris",
-    "description": "There's another Paris beyond the familiar postcard views. This walk explores the north-east through its canals, green spaces and neighbourhood streets. Discover how the city's former industrial landscapes became places to live, work and make things, and how the character of Paris changes from one neighbourhood to the next. With a local perspective and a small group, there's room for conversation, questions and the details that are easy to miss when you're following a checklist.",
+    "title": "The Real Paris Tour: Canals & Neighbourhoods",
+    "duration": "Around 3 hours",
+    "priceEur": null,
+    "groupSize": "Group size on request",
+    "neighborhood": "Canal Saint-Martin & La Villette",
+    "description": "Paris has a working waterfront as well as a famous river. This walk follows the canals through neighbourhoods shaped by trade, migration and the people who live here now. Start with the locks and iron footbridges of Canal Saint-Martin, then head towards the Bassin de la Villette and the Canal de l’Ourcq. Along the way, look at how warehouses and waterside streets have changed, where people gather and what survives of the city’s industrial past. It is a chance to slow down, ask questions and see a Paris that carries on beyond the monuments.",
     "highlights": [
-      "Canal de l'Ourcq and neighborhood stories",
-      "Parc de la Villette, street art, and local hangouts",
-      "Buttes-Chaumont viewpoints and off-the-beaten-path stops"
+      "Canal Saint-Martin’s locks and footbridges",
+      "The Bassin de la Villette and Rotonde exterior",
+      "Canal de l’Ourcq and the changing north-east"
     ],
     "coverImage": "/images/tours/ourcq-bridge.jpg",
     "galleryImages": [
@@ -38,8 +172,129 @@
       "/images/tours/ourcq-walk.jpg",
       "/images/tours/ourcq-sunset.jpg"
     ],
-    "summary": "Leave the monumental centre behind and discover a different Paris on foot: canals, neighbourhood cafés, parks and the creative north-east.",
+    "summary": "Follow the water into a different Paris: locks, footbridges, neighbourhood life and the wide-open Bassin de la Villette.",
     "format": "walk",
-    "comingSoon": true
+    "onRequest": true,
+    "practicalInfo": [
+      {
+        "title": "Route",
+        "text": "The exact stretch of canal and finishing point will be confirmed with your guide. This is a walking tour, not a canal cruise."
+      },
+      {
+        "title": "Walking",
+        "text": "Expect an outdoor walk with waterside paths, street crossings and some uneven surfaces. Tell us about access needs when enquiring."
+      }
+    ]
+  },
+  {
+    "slug": "latin-quarter-walking-tour",
+    "title": "Latin Quarter & Île de la Cité Walking Tour",
+    "duration": "Around 2.5–3 hours",
+    "durationEstimate": true,
+    "format": "walk",
+    "priceEur": null,
+    "groupSize": "Group size on request",
+    "neighborhood": "Île de la Cité & Left Bank",
+    "summary": "From the island at the heart of Paris to the streets of students, booksellers and Left Bank life.",
+    "description": "Begin with the island where the history of Paris comes into focus, then cross to a neighbourhood shaped by study, argument and the written word. Around Notre-Dame, the river and the old university streets, your guide links the medieval city to the Paris you see today. The walk moves through the Latin Quarter towards the Panthéon area, with room for stories of education, belief and public life. It is a way to understand the centre on foot without trying to turn every stop into another ticketed attraction.",
+    "highlights": [
+      "Île de la Cité and Notre-Dame exterior",
+      "The Latin Quarter’s university and bookshop streets",
+      "The Panthéon area and the history of the Left Bank"
+    ],
+    "practicalInfo": [
+      {
+        "title": "A walk through the neighbourhoods",
+        "text": "Notre-Dame, Sainte-Chapelle, the Conciergerie and the Panthéon are exterior stops only in this outline. Interior visits need a separately agreed itinerary and admission arrangements."
+      },
+      {
+        "title": "Route and access",
+        "text": "The start, finish and walking distance will be agreed with your guide. Tell us if you would like a shorter or more accessible route."
+      }
+    ],
+    "onRequest": true
+  },
+  {
+    "slug": "marais-walking-tour",
+    "title": "Le Marais Walking Tour",
+    "duration": "Around 2–2.5 hours",
+    "durationEstimate": true,
+    "format": "walk",
+    "priceEur": null,
+    "groupSize": "Group size on request",
+    "neighborhood": "Le Marais",
+    "summary": "Courtyards, Jewish history, grand townhouses and a neighbourhood that keeps finding new ways to be Parisian.",
+    "description": "In the Marais, grand façades sit a few streets from small shops, busy cafés and places shaped by generations of Jewish life. Explore how the district changed from an aristocratic address to a neighbourhood of workshops, migration, preservation and new arrivals. Your guide connects Place des Vosges, the streets around Rue des Rosiers and the area’s historic townhouses with the people who used them. There is room for the present as well as the past: this is still a place to live, meet and spend an afternoon.",
+    "highlights": [
+      "Place des Vosges and historic townhouse exteriors",
+      "Rue des Rosiers and Jewish heritage",
+      "Neighbourhood streets, courtyards where accessible and changing local life"
+    ],
+    "practicalInfo": [
+      {
+        "title": "Scope",
+        "text": "This is a history and neighbourhood walk, not a food-tasting package. Purchases, museum admission and private-building access are not included in the outline."
+      },
+      {
+        "title": "Access and timing",
+        "text": "Routes adapt to opening times, local activity and the needs of the group. Any courtyard access is subject to permission and opening."
+      }
+    ],
+    "onRequest": true
+  },
+  {
+    "slug": "orsay-museum-tour",
+    "title": "Musée d’Orsay: Impressionism & Modern Life",
+    "duration": "Around 2 hours",
+    "durationEstimate": true,
+    "format": "museum",
+    "priceEur": null,
+    "groupSize": "Group size on request",
+    "neighborhood": "Musée d’Orsay",
+    "summary": "Look at a changing world through the artists who painted it, inside a railway station turned museum.",
+    "description": "The Musée d’Orsay brings you into a period when both art and daily life were changing quickly. With your guide, explore how painters responded to modern Paris, new ways of seeing and the challenge of breaking with established taste. The route focuses on a selection from the permanent collection, using Impressionism and its aftermath to connect technique with the lives and places behind the paintings. The building is part of the visit too: a former station that gives these works an unusually memorable setting.",
+    "highlights": [
+      "A selection of Impressionist and Post-Impressionist works",
+      "Modern life, colour and the changing language of painting",
+      "The museum’s former railway-station architecture"
+    ],
+    "practicalInfo": [
+      {
+        "title": "Reservations",
+        "text": "Admission, guided-visit permission and the appropriate reservation must be confirmed with the museum. Ticket inclusion and total price will be clear before booking."
+      },
+      {
+        "title": "Artworks and access",
+        "text": "The route depends on gallery openings and works on display. Tell us about access needs and particular interests when you enquire."
+      }
+    ],
+    "onRequest": true
+  },
+  {
+    "slug": "custom-paris-tour",
+    "title": "Your Paris, Your Way: Custom Tours",
+    "duration": "Built around you",
+    "format": "custom",
+    "priceEur": null,
+    "groupSize": "Group size on request",
+    "neighborhood": "Paris & beyond",
+    "summary": "Tell us what you want. We’ll make it happen—within reason.",
+    "description": "A first visit with a few must-sees? A family afternoon with more stops and fewer stairs? A particular artist, neighbourhood or chapter of history? Tell us what you are interested in, how much time you have and what would make the day work for your group. We will match the request with a suitable guide and suggest a route, pace and price. Keep it simple or combine a few ideas: the point is to build a day you want to have, with honest advice about what fits and what does not.",
+    "highlights": [
+      "An itinerary shaped around your interests",
+      "A pace and duration suited to your group",
+      "A clear proposal with agreed costs and inclusions"
+    ],
+    "practicalInfo": [
+      {
+        "title": "Tell us the essentials",
+        "text": "Share your dates, group size, interests, time available, budget and any access needs. Let us know where you would like to start and finish."
+      },
+      {
+        "title": "Agree the plan",
+        "text": "We will propose what is practical and confirm the guide, route, price, admission and transport arrangements before you commit. Special access and unavailable tickets cannot be guaranteed."
+      }
+    ],
+    "onRequest": true
   }
 ]

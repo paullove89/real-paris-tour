@@ -9,13 +9,13 @@ export function BookingCTA() {
           Choose your version of paris
         </h2>
         <p className="mt-3 text-lg text-white/90">
-          Our launch bike tour departs at 09:00 Paris time on selected dates. Message us about availability; walking tours are in preparation.
+          Have a particular place, interest or occasion in mind? Tell us what you want. We’ll make it happen—within reason.
         </p>
         <Link
-          href="/contact"
+          href="/tours/custom-paris-tour"
           className="font-label mt-6 inline-flex rounded-full bg-white px-5 py-3 text-sm uppercase text-zinc-900 transition hover:bg-zinc-100"
         >
-          Get in touch
+          Plan a custom tour
         </Link>
       </div>
     </section>

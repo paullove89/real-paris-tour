@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 export function Hero() {
-
   return (
     <section className="overflow-hidden border-b-2 border-zinc-300 bg-[linear-gradient(145deg,_#f7efdb_0%,_#efe4c4_54%,_#d7c4e0_100%)]">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.4fr_0.9fr] lg:px-8 lg:py-20">
@@ -14,7 +13,7 @@ export function Hero() {
             <span className="block text-[#6a4e7c]">Walk the real paris.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-7 text-zinc-700 sm:text-xl">
-            Small-group tours, no filler. Launching with Paris Highlights by bike at 09:00 Paris time. Walking tours from approved local guides are in preparation.
+            Paris by bike, on foot and through its great museums. Explore the city, head to Versailles or Giverny, or tell us what you have in mind for a tour of your own.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -33,7 +32,7 @@ export function Hero() {
           <div className="mt-10 grid gap-3 sm:grid-cols-3">
             <div className="rounded-[1.5rem] border-2 border-zinc-300 bg-white/65 p-4">
               <p className="font-label text-[10px] uppercase text-zinc-500">Format</p>
-              <p className="font-display mt-2 text-2xl uppercase text-zinc-900">Bike launch + walks ahead</p>
+              <p className="font-display mt-2 text-2xl uppercase text-zinc-900">Rides, walks + art</p>
             </div>
             <div className="rounded-[1.5rem] border-2 border-zinc-300 bg-white/65 p-4">
               <p className="font-label text-[10px] uppercase text-zinc-500">Groups</p>
@@ -47,17 +46,17 @@ export function Hero() {
         </div>
         <div className="relative">
           <div className="rounded-[2rem] border-2 border-zinc-300 bg-[#23472c] p-6 text-white shadow-[0_18px_40px_rgba(36,71,44,0.28)]">
-            <p className="font-label text-[11px] uppercase text-white/70">Launch lineup</p>
+            <p className="font-label text-[11px] uppercase text-white/70">Find your Paris</p>
             <div className="mt-5 space-y-4">
               <div className="rounded-[1.5rem] border border-white/20 bg-[#f4edda] p-4 text-zinc-900">
                 <p className="font-label text-[10px] uppercase text-zinc-500">Bike</p>
                 <h2 className="font-display mt-2 text-3xl uppercase leading-none">Highlights Tour of Paris</h2>
-                <p className="mt-3 text-base text-zinc-700">Fast landmarks, easy pace, strong route.</p>
+                <p className="mt-3 text-base text-zinc-700">Paris Highlights at 09:00 Paris time, on selected dates.</p>
               </div>
               <div className="rounded-[1.5rem] border border-white/20 bg-[#d9c5e3] p-4 text-zinc-900">
-                <p className="font-label text-[10px] uppercase text-zinc-600">Walk · in preparation</p>
-                <h2 className="font-display mt-2 text-3xl uppercase leading-none">The Real Paris Tour</h2>
-                <p className="mt-3 text-base text-zinc-700">Canal edges, local cafés, and north-east character.</p>
+                <p className="font-label text-[10px] uppercase text-zinc-600">Walks + museums</p>
+                <h2 className="font-display mt-2 text-3xl uppercase leading-none">Beyond the postcards</h2>
+                <p className="mt-3 text-base text-zinc-700">The Louvre, Montmartre, our canals and more. Versailles and Giverny beyond the city.</p>
               </div>
             </div>
             <div className="mt-6 rounded-[1.5rem] border border-white/20 bg-black/10 px-4 py-3">

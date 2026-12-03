@@ -31,3 +31,19 @@ An early build attempt before installation completed could not find Next/ESLint;
 Local work only. No remote push, merge, database provisioning, payment signup or deployment. Local validation workflow has not yet run on GitHub. Preview automation and production bindings still need inspection before remote release. The booking engine remains planned: implement shared schemas, D1 migrations, approved bike departures, atomic holds, sandbox hosted checkout and verified payment webhooks next, as detailed in architecture.md. Customer accounts, guide PWA, admin, notifications and invoices are not implemented.
 
 Before sales: confirm final tour content/assets, rates, capacity, eligibility, meeting point and cancellation terms. Complete backend concurrency, authorization, payment/refund and recovery tests. Self-billing remains behind legal/accountant and approved-provider validation gates in guide-app.md; this work did not validate French legal/tax claims.
+
+# Catalogue validation — 2026-12-03
+
+Branch `feature/tour-catalogue`, based on local tested `direct-booking` commit `7dea3b7`. User requested six core listings, then confirmed adding Latin Quarter/Île de la Cité, Marais and Orsay, plus custom tours. User confirms supplying guides already deliver these tours. Research, proposed scope and unresolved commercial details are in tour-catalogue.md.
+
+## Build and content checks
+
+Node 22 production build/static export and TypeScript checks passed. All ten detail routes exported; slugs are unique. The bike product is the only one with a fixed time (09:00); all other prices are unset. Scan of 501 internal HTML href/src references found no missing targets. Lint passed with the same existing SafeImage performance warning and no errors. Git whitespace check passed.
+
+## Browser checks
+
+Reviewed catalogue headings for all ten listings and the expanded desktop card layout; checked mobile 390 × 844 catalogue/contact layout. Followed custom detail → selected enquiry, verified mailto includes interests, available time, budget, start/finish and access needs. Followed Louvre detail → selected enquiry and verified tour title in the email. At the 1280 desktop setting the Louvre document width was 1265, with no horizontal overflow. Browser viewport restored. No emails sent. No payment or reservation created.
+
+## Review limits
+
+Only existing authorized repository images were used; new listings still need the supplying guides' authorized photographs. Durations/routes are editorial proposals for review rather than measured, guide-confirmed operating specifications. Venue tickets, rights to guide, guide rates and transport arrangements have not been booked or contracted. Marketplace cancellation policies, prices, capacity and host credentials were not copied. No remote push, merge or deployment.

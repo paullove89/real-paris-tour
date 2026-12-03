@@ -14,14 +14,15 @@ export function TourEnquiry() {
     ...(tour?.departureTime ? [`Departure: ${tour.departureTime} Paris local time.`] : []),
     "Preferred date(s): ",
     "Number of guests: ",
+    ...(tour?.format === "custom" ? ["Interests and must-sees: ", "Time available: ", "Budget: ", "Preferred start and finish: ", "Access needs: "] : []),
     "Questions: ",
   ].join("\n");
 
   return (
     <div className="mt-8 rounded-2xl border border-zinc-200 bg-white p-6">
       <h2 className="text-xl font-semibold text-zinc-900">{tour ? `Enquire about ${tour.title}` : "Tour enquiries"}</h2>
-      {tour?.comingSoon ? (
-        <p className="mt-2 text-amber-900">This walking tour is in preparation and is not open for booking.</p>
+      {tour?.format === "custom" ? (
+        <p className="mt-2 text-zinc-700">Tell us your interests, time available, budget and any access needs. We will suggest what is practical for your group.</p>
       ) : null}
       <p className="mt-2 text-zinc-700">Tell us your preferred dates and the number of guests. We will confirm availability, final prices and arrangements directly.</p>
       {tour?.departureTime ? <p className="mt-2 text-zinc-700">Departure: {tour.departureTime} Paris local time, on selected operating dates.</p> : null}

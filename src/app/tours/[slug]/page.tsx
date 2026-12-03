@@ -42,8 +42,8 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <p className="font-label text-[11px] uppercase text-amber-700">{tour.neighborhood}</p>
         <h1 className="mt-2 text-6xl uppercase leading-none text-zinc-900">{tour.title}</h1>
-        {tour.comingSoon ? (
-          <p className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-zinc-800">In preparation, not open for booking. This draft walking tour is subject to guide approval, authorized content and confirmed operating arrangements.</p>
+        {tour.onRequest ? (
+          <p className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-zinc-800">Contact us for dates, prices and the right guide for your visit. Tickets, transport and any extras will be agreed before confirmation.</p>
         ) : null}
         <p className="mt-3 text-zinc-600">Prices and tour details are provisional. Contact us to confirm arrangements; an enquiry does not reserve places.</p>
         {tour.descriptionHtml ? (
@@ -66,7 +66,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
 
         <div className="mt-6 grid gap-3 rounded-[2rem] border-2 border-zinc-300 bg-zinc-50 p-4 sm:grid-cols-3">
           <p className="rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm text-zinc-700">
-            <span className="font-label block text-[10px] uppercase text-zinc-500">Duration</span>
+            <span className="font-label block text-[10px] uppercase text-zinc-500">{tour.durationEstimate ? "Typical duration" : "Duration"}</span>
             <span className="mt-1 block font-semibold">{tour.duration}</span>
           </p>
           <p className="rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm text-zinc-700">
@@ -90,6 +90,20 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
           ))}
         </ul>
 
+        {tour.practicalInfo?.length ? (
+          <div className="mt-8 rounded-[2rem] border-2 border-zinc-300 bg-zinc-50 p-6">
+            <h2 className="text-4xl uppercase leading-none text-zinc-900">Good to know</h2>
+            <div className="mt-5 space-y-5">
+              {tour.practicalInfo.map((item) => (
+                <div key={item.title}>
+                  <h3 className="text-xl font-semibold text-zinc-900">{item.title}</h3>
+                  <p className="mt-2 text-lg leading-7 text-zinc-700">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
         {tour.galleryImages?.length ? (
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {tour.galleryImages.map((image) => (
@@ -109,7 +123,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
             href={getPrimaryBookingUrl(tour.slug)}
             className="font-label inline-flex rounded-full bg-zinc-900 px-5 py-3 text-sm uppercase text-white transition hover:bg-zinc-700"
           >
-            {tour.comingSoon ? "Ask about future walking tours" : "Enquire about this tour"}
+            {tour.format === "custom" ? "Tell us what you have in mind" : "Enquire about this tour"}
           </Link>
         </div>
       </div>
