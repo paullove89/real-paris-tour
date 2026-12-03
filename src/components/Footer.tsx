@@ -12,6 +12,7 @@ export function Footer() {
           </a>
         </p>
         <p><Link href="/why-book-direct" className="font-medium text-zinc-800 underline decoration-amber-300 underline-offset-4">Why book direct?</Link></p>
+        <p><Link href="/image-credits" className="font-medium text-zinc-800 underline decoration-amber-300 underline-offset-4">Photography & image credits</Link></p>
         <p className="font-label text-[11px] uppercase">© {new Date().getFullYear()} Real Paris Tours</p>
       </div>
     </footer>

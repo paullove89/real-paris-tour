@@ -46,7 +46,7 @@ Sources checked 2026-12-03; listings and venue rules change. Marketplace content
 
 ## Presentation and next supply steps
 
-Home features four entry points (bike, canals, Louvre, custom); the full catalogue lists all nine. Existing bike/canal images are retained. The other listings deliberately have no borrowed photographs; obtain the guides' authorized images and any existing copy they want to supply before publication. No image is presented as a different destination.
+Home features four entry points (bike, canals, Louvre, custom); the full catalogue lists all nine. Each visible tour now has a relevant openly licensed cover, with credits and source records. Four tours also have historical context images, including the Charles X painting for the canals tour. See media.md and media-sources.json. Guide-supplied photographs and existing authorized copy can still be added; no destination is illustrated with a photograph of somewhere else.
 
 Obtain one structured record per supplying guide/tour: actual route and highlights, duration, language, qualifications, meeting/end points, party limits, accessibility, guide rate and cancellation terms, ticket/transport responsibility and availability, plus image rights. Confirm the guest price from actual costs. Keep this in the future approval/admin workflow; do not infer rates or schedules from research.
 

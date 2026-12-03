@@ -13,7 +13,7 @@
       "The Seine, Pont Alexandre III and the Eiffel Tower",
       "École Militaire, Les Invalides and the Musée d’Orsay exterior"
     ],
-    "coverImage": "/images/tours/notre-dame.jpg",
+    "coverImage": "/images/curated/paris-highlights.webp",
     "summary": "See the Paris you came for, with time to enjoy it. A small-group ride linking the city's great landmarks, bridges and riverside streets.",
     "departureTime": "09:00",
     "format": "bike",
@@ -60,7 +60,15 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "coverImage": "/images/curated/versailles-gardens.webp",
+    "historicalImages": [
+      {
+        "src": "/images/curated/versailles-vanderlyn.webp",
+        "caption": "John Vanderlyn, Panoramic View of the Palace and Gardens of Versailles, 1818–19 (detail). The Metropolitan Museum of Art.",
+        "context": "This section of Vanderlyn’s panorama looks across the gardens towards the Grand Canal. The painting is held in New York; it appears here as historical context for the landscape, not as an artwork included in the Versailles visit."
+      }
+    ]
   },
   {
     "slug": "louvre-highlights-tour",
@@ -93,7 +101,8 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "coverImage": "/images/curated/louvre-palace.webp"
   },
   {
     "slug": "giverny-monet-tour",
@@ -155,7 +164,15 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "coverImage": "/images/curated/montmartre-sacre-coeur.webp",
+    "historicalImages": [
+      {
+        "src": "/images/curated/atget-rue-lepic-1925.webp",
+        "caption": "Eugène Atget, Rue Lepic, 1925. Historical photograph.",
+        "context": "Atget’s view offers another way to look at Montmartre: a street, its windmill and the traces of everyday life. It is an archival image, rather than a promise that the scene survives unchanged."
+      }
+    ]
   },
   {
     "slug": "the-real-paris-tour",
@@ -170,12 +187,9 @@
       "The Bassin de la Villette and Rotonde exterior",
       "Canal de l’Ourcq and the changing north-east"
     ],
-    "coverImage": "/images/tours/ourcq-bridge.jpg",
+    "coverImage": "/images/curated/canal-saint-martin.webp",
     "galleryImages": [
-      "/images/tours/ourcq-track.jpg",
-      "/images/tours/ourcq-flowers.jpg",
-      "/images/tours/ourcq-walk.jpg",
-      "/images/tours/ourcq-sunset.jpg"
+      "/images/curated/villette-rotonde.webp"
     ],
     "summary": "Follow the water into a different Paris: locks, footbridges, neighbourhood life and the wide-open Bassin de la Villette.",
     "format": "walk",
@@ -190,7 +204,14 @@
         "text": "Expect an outdoor walk with waterside paths, street crossings and some uneven surfaces. Tell us about access needs when enquiring."
       }
     ],
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "historicalImages": [
+      {
+        "src": "/images/curated/charles-x-villette-1825.webp",
+        "caption": "Louis-François Lejeune, Charles X’s entry through the Barrière de la Villette, 6 June 1825. Palace of Versailles collection.",
+        "context": "A royal procession at a city gateway: this painting connects the neighbourhood around the Rotonde to a very different Paris. Compare the ceremonial scene with the waterside streets of today."
+      }
+    ]
   },
   {
     "slug": "latin-quarter-walking-tour",
@@ -219,7 +240,8 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "coverImage": "/images/curated/notre-dame-seine.webp"
   },
   {
     "slug": "marais-walking-tour",
@@ -248,7 +270,8 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "coverImage": "/images/curated/place-des-vosges.webp"
   },
   {
     "slug": "orsay-museum-tour",
@@ -277,7 +300,15 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "coverImage": "/images/curated/orsay-hall.webp",
+    "historicalImages": [
+      {
+        "src": "/images/curated/monet-saint-lazare-1877.webp",
+        "caption": "Claude Monet, La Gare Saint-Lazare, 1877. Musée d’Orsay collection.",
+        "context": "Steam, iron and changing light turn a railway station into a subject for painting. This work connects the tour’s themes of modern life and Impressionism; the exact museum route depends on works on display."
+      }
+    ]
   },
   {
     "slug": "custom-paris-tour",
@@ -305,6 +336,7 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "coverImage": "/images/curated/paris-pont-neuf.webp"
   }
 ]

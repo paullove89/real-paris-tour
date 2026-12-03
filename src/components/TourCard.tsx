@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SafeImage } from "@/components/SafeImage";
+import { TourPhoto } from "@/components/TourPhoto";
 import { formatTourPriceEur, type Tour } from "@/data/tours";
 
 type TourCardProps = {
@@ -20,12 +20,12 @@ export function TourCard({ tour }: TourCardProps) {
         <p className="font-label mb-3 w-fit rounded-full bg-amber-100 px-4 py-2 text-sm uppercase text-amber-900">Dates on request</p>
       )}
       {tour.coverImage ? (
-        <SafeImage
+        <TourPhoto
           src={tour.coverImage}
-          alt={tour.title}
-          className="mb-4 h-44 w-full rounded-[1.5rem] border border-zinc-300 object-cover"
+          className="mb-4"
+          sizes="(min-width: 1200px) 540px, (min-width: 768px) 45vw, 90vw"
+          imageClassName="h-44 w-full rounded-[1.5rem] border border-zinc-300 object-cover"
           loading="lazy"
-          fallbackSrc="/images/placeholder-tour.svg"
         />
       ) : null}
       <p className="font-label inline-flex w-fit rotate-[-2deg] rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-[10px] uppercase text-amber-900">

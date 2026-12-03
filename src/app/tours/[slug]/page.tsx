@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPrimaryBookingUrl } from "@/data/booking";
-import { SafeImage } from "@/components/SafeImage";
+import { TourPhoto } from "@/components/TourPhoto";
 import { formatTourPriceEur, getTourBySlug, tours } from "@/data/tours";
 
 type TourDetailPageProps = {
@@ -56,11 +56,12 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
         )}
 
         {tour.coverImage ? (
-          <SafeImage
+          <TourPhoto
             src={tour.coverImage}
-            alt={tour.title}
-            className="mt-6 h-72 w-full rounded-[2rem] border-2 border-zinc-300 object-cover sm:h-96"
-            fallbackSrc="/images/placeholder-tour.svg"
+            className="mt-6"
+            imageClassName="h-72 w-full rounded-[2rem] border-2 border-zinc-300 object-cover sm:h-96"
+            sizes="(min-width: 900px) 830px, 95vw"
+            loading="eager"
           />
         ) : null}
 
@@ -107,15 +108,28 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
         {tour.galleryImages?.length ? (
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {tour.galleryImages.map((image) => (
-              <SafeImage
+              <TourPhoto
                 key={image}
                 src={image}
-                alt={tour.title}
-                className="h-56 w-full rounded-[1.75rem] border-2 border-zinc-300 object-cover"
-                fallbackSrc="/images/placeholder-tour.svg"
+                imageClassName="h-56 w-full rounded-[1.75rem] border-2 border-zinc-300 object-cover"
+                sizes="(min-width: 640px) 400px, 90vw"
               />
             ))}
           </div>
+        ) : null}
+
+        {tour.historicalImages?.length ? (
+          <section className="mt-10">
+            <h2 className="text-4xl uppercase leading-none text-zinc-900">Paris through time</h2>
+            <div className="mt-6 space-y-8">
+              {tour.historicalImages.map((item) => (
+                <div key={item.src} className="rounded-[2rem] border-2 border-zinc-300 bg-zinc-50 p-4 sm:p-6">
+                  <TourPhoto src={item.src} imageClassName="max-h-[42rem] h-auto w-full rounded-2xl object-contain" sizes="(min-width: 900px) 780px, 90vw" caption={item.caption} />
+                  <p className="mt-4 text-lg leading-7 text-zinc-700">{item.context}</p>
+                </div>
+              ))}
+            </div>
+          </section>
         ) : null}
 
         <div className="mt-8 flex flex-wrap items-center gap-3">

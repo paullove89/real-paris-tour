@@ -53,3 +53,13 @@ Only existing authorized repository images were used; new listings still need th
 Added explicit published/hidden status to every stored catalogue record. Giverny is retained in full with hidden status. Public consumers share a filter: lists, counts, static routes and selected-tour enquiries exclude hidden records. Removed Giverny promotions from homepage copy and metadata. No database or admin UI exists yet; architecture records the matching future D1/admin requirements, preserving existing customer/guide access and booking history while blocking new sales.
 
 Production build/type checking passed. Executed the actual compiled catalogue module: ten records retained, nine public, hidden lookup unavailable, bike departure still 09:00. Verified no exported Giverny route and no Giverny in catalogue HTML. Whitespace check passed. No deployment.
+
+# Tour imagery validation — 2026-12-03
+
+Added fourteen sourced images (nine covers, one additional canal/Rotonde photograph and four historical works). All nine published tours have a relevant media-backed cover; Giverny remains hidden. Source metadata and licences were inspected per file, download hashes retained and the fourteen-image contact sheet visually reviewed. Replaced an overly dark Montmartre view and a duller Seine view with stronger alternatives before integration.
+
+Node 22 production build and TypeScript passed; lint has zero errors and the same existing SafeImage native-image performance warning. Scan of 578 internal href/src references found no missing targets. All 28 full/small WebP assets exist; all full variants are at most 1600px wide. Combined asset size is 6,539,744 bytes; each page loads only its selected variants, with lazy loading below the cover. No external image service or hotlinking required.
+
+Browser: catalogue covers/attribution, Real Paris detail and historical caption, credit link to the correct Charles X record, mobile credits page, Montmartre cover, and mobile homepage gallery. Verified the three Real Paris images loaded successfully and the gallery chose 640px variants on mobile. Read-only layout measurements showed no horizontal overflow (1265px document at 1280px desktop; 375px document at 390px mobile). Historical works use full composition rather than forced card crops. Source/artist/licence links visible, alt text present. Browser viewport restored.
+
+No new booking functionality, messages, remote push, merge or deployment. Images were downloaded into the local source and tested as a static export.

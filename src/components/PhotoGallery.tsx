@@ -1,5 +1,5 @@
 import { walkGallery } from "@/data/gallery";
-import { SafeImage } from "@/components/SafeImage";
+import { TourPhoto } from "@/components/TourPhoto";
 
 export function PhotoGallery() {
   return (
@@ -8,22 +8,23 @@ export function PhotoGallery() {
         <p className="font-label text-[11px] uppercase text-zinc-500">Field notes</p>
         <h2 className="mt-2 text-5xl uppercase leading-none text-zinc-900">From the route</h2>
         <p className="mt-3 max-w-3xl text-zinc-600">
-          Real moments from our rides and walks through canal edges, park cut-throughs, and the city streets worth slowing down for.
+          A glimpse of the places we explore: palace gardens, great museums and neighbourhood streets worth slowing down for.
         </p>
         <div className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
           {walkGallery.map((photo) => (
-            <figure
+            <div
               key={photo.src}
               className="mb-4 overflow-hidden rounded-[1.75rem] border-2 border-zinc-300 bg-white/90 shadow-[0_12px_26px_rgba(84,73,34,0.12)]"
             >
-              <SafeImage
+              <TourPhoto
                 src={photo.src}
                 alt={photo.alt}
-                className="h-auto w-full object-cover"
+                className="pb-3 [&_figcaption]:px-3"
+                imageClassName="h-auto w-full object-cover"
+                sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
                 loading="lazy"
-                fallbackSrc="/images/placeholder-tour.svg"
               />
-            </figure>
+            </div>
           ))}
         </div>
       </div>

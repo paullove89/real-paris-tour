@@ -16,6 +16,7 @@ export type Tour = {
   highlights: string[];
   coverImage?: string;
   galleryImages?: string[];
+  historicalImages?: Array<{ src: string; caption: string; context: string }>;
   onRequest?: boolean;
   durationEstimate?: boolean;
   practicalInfo?: Array<{ title: string; text: string }>;
