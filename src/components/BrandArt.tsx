@@ -18,7 +18,7 @@ export function BrandArt({ art, className, decorative = false, eager = false }: 
   return (
     <Image
       src={withBasePath(src)}
-      alt={decorative ? "" : isLogo ? "Real Paris Tours — PIDGE and his lilac croissant" : "PIDGE, our Parisian pigeon in his little beret"}
+      alt={decorative ? "" : isLogo ? "Real Paris Tours — Pidge and his lilac croissant" : "Pidge, our Parisian pigeon in his little beret"}
       width={isLogo ? 1254 : isPidge ? 425 : 256}
       height={isLogo ? 1254 : isPidge ? 390 : 256}
       className={className}

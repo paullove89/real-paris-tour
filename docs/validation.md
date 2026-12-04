@@ -64,10 +64,10 @@ Browser: catalogue covers/attribution, Real Paris detail and historical caption,
 
 No new booking functionality, messages, remote push, merge or deployment. Images were downloaded into the local source and tested as a static export.
 
-## 2026-12-04 — original logo and PIDGE branding
+## 2026-12-04 — original logo and Pidge branding
 
 Recovered the owner's original full-logo PNG from the Logo design request conversation. Preserved that reference and a vector version without a hat, added a separately editable fitted structured beret, and produced six matching Parisian scenes. The owner preferred the structured hat and requested activity-specific poses without the croissant; the final activity versions follow that direction. Ten Inkscape SVG masters parse correctly, contain vector paths rather than embedded images, and have unique IDs. Full-logo and icon-sheet PNGs were exported through Inkscape 1.4.4 and visually inspected. See branding.md for source and editing details.
 
 Lint: zero errors, the same existing SafeImage performance warning. Next.js production export and TypeScript passed using `npm run build -- --webpack` (20 generated routes). The default Turbopack build cannot bind its worker port in this desktop environment, including an escalated attempt; the supported Webpack build succeeds. No application or dependency workaround was introduced.
 
-Browser checks at desktop and 390 × 844: homepage logo, mobile navigation, tour-card illustration, footer PIDGE and final SVG loading. All seven homepage brand image instances loaded after scrolling; no mobile horizontal overflow (375px document within 390px viewport). Temporary viewport restored. Logo link has an accessible home label; redundant tour illustrations are decorative. Favicon and Apple icon exported with the revised hat. No booking or catalogue visibility changes.
+Browser checks at desktop and 390 × 844: homepage logo, mobile navigation, tour-card illustration, footer Pidge and final SVG loading. All seven homepage brand image instances loaded after scrolling; no mobile horizontal overflow (375px document within 390px viewport). Temporary viewport restored. Logo link has an accessible home label; redundant tour illustrations are decorative. Favicon and Apple icon exported with the revised hat. No booking or catalogue visibility changes.

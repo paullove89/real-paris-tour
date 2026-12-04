@@ -50,7 +50,7 @@ export function Hero() {
             <BrandArt art="logo" eager className="mx-auto h-auto w-full max-w-[420px] p-4" />
             <div className="bg-[#305135] px-6 py-5 text-white">
               <p className="font-label text-[10px] uppercase text-white/75">A local point of view</p>
-              <p className="mt-2 text-lg leading-6">Meet PIDGE. Parisian. Opinionated. Very protective of his croissant.</p>
+              <p className="mt-2 text-lg leading-6">Meet Pidge. Parisian. Opinionated. Very protective of his croissant.</p>
               <p className="mt-4 border-t border-white/20 pt-4 text-sm leading-6 text-white/90">Paris Highlights by bike at 09:00 Paris time, on selected dates. Walks and museum tours on request.</p>
             </div>
           </div>
