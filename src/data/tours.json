@@ -60,7 +60,7 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published",
+    "publicationStatus": "hidden",
     "coverImage": "/images/curated/versailles-gardens.webp",
     "historicalImages": [
       {
@@ -101,7 +101,7 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published",
+    "publicationStatus": "hidden",
     "coverImage": "/images/curated/louvre-palace.webp"
   },
   {
@@ -300,7 +300,7 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published",
+    "publicationStatus": "hidden",
     "coverImage": "/images/curated/orsay-hall.webp",
     "historicalImages": [
       {
@@ -332,7 +332,7 @@
       },
       {
         "title": "Agree the plan",
-        "text": "We will propose what is practical and confirm the guide, route, price, admission and transport arrangements before you commit. Special access and unavailable tickets cannot be guaranteed."
+        "text": "For now we offer unticketed itineraries only. We will agree the guide, route and price before you commit. Museum interiors, paid attractions and third-party admission are not currently offered."
       }
     ],
     "onRequest": true,
