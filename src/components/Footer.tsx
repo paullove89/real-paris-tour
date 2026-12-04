@@ -9,7 +9,7 @@ export function Footer() {
           <BrandArt art="pidge" className="h-auto w-28 shrink-0" />
           <div>
             <p className="font-display text-2xl uppercase text-zinc-800">Real Paris Tours</p>
-            <p className="mt-1 text-base">PIDGE lives here. The croissant is his.</p>
+            <p className="mt-1 text-base">Pidge lives here. The croissant is his.</p>
           </div>
         </div>
         <p className="max-w-xl text-base">Small-group bike rides and walking tours with a local point of view.</p>
