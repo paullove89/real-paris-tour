@@ -20,7 +20,7 @@ export default function ContactPage() {
           </a>
           .
         </p>
-        <Suspense fallback={<p className="mt-8 text-zinc-700">Email us with your preferred tour, dates and number of guests. An enquiry does not reserve places.</p>}>
+        <Suspense fallback={<p className="mt-8 text-zinc-700">Email us with your preferred tour, dates and number of guests.</p>}>
           <TourEnquiry />
         </Suspense>
       </div>
