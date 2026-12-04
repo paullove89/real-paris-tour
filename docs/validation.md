@@ -66,7 +66,7 @@ No new booking functionality, messages, remote push, merge or deployment. Images
 
 ## 2026-12-04 — original logo and PIDGE branding
 
-Recovered the owner's original full-logo PNG from the Logo design request conversation. Preserved that reference and a vector version without a hat, added a separately editable soft beret, and produced six matching Parisian scenes. Ten Inkscape SVG masters parse correctly, contain vector paths rather than embedded images, and have unique IDs. Full-logo and icon-sheet PNGs were exported through Inkscape 1.4.4 and visually inspected. See branding.md for source and editing details.
+Recovered the owner's original full-logo PNG from the Logo design request conversation. Preserved that reference and a vector version without a hat, added a separately editable fitted structured beret, and produced six matching Parisian scenes. The owner preferred the structured hat and requested activity-specific poses without the croissant; the final activity versions follow that direction. Ten Inkscape SVG masters parse correctly, contain vector paths rather than embedded images, and have unique IDs. Full-logo and icon-sheet PNGs were exported through Inkscape 1.4.4 and visually inspected. See branding.md for source and editing details.
 
 Lint: zero errors, the same existing SafeImage performance warning. Next.js production export and TypeScript passed using `npm run build -- --webpack` (20 generated routes). The default Turbopack build cannot bind its worker port in this desktop environment, including an escalated attempt; the supported Webpack build succeeds. No application or dependency workaround was introduced.
 
