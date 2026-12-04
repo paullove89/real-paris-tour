@@ -13,7 +13,7 @@ export function Hero() {
             <span className="block text-[#6a4e7c]">Walk the real paris.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-7 text-zinc-700 sm:text-xl">
-            Paris by bike, on foot and through its great museums. Explore the city, head to Versailles, or tell us what you have in mind for a tour of your own.
+            Discover Paris by bike or on foot with local guides, from its great landmarks to the streets and neighbourhoods we call home.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -32,7 +32,7 @@ export function Hero() {
           <div className="mt-10 grid gap-3 sm:grid-cols-3">
             <div className="rounded-[1.5rem] border-2 border-zinc-300 bg-white/65 p-4">
               <p className="font-label text-[10px] uppercase text-zinc-500">Format</p>
-              <p className="font-display mt-2 text-2xl uppercase text-zinc-900">Rides, walks + art</p>
+              <p className="font-display mt-2 text-2xl uppercase text-zinc-900">Rides + walks</p>
             </div>
             <div className="rounded-[1.5rem] border-2 border-zinc-300 bg-white/65 p-4">
               <p className="font-label text-[10px] uppercase text-zinc-500">Groups</p>
@@ -54,9 +54,9 @@ export function Hero() {
                 <p className="mt-3 text-base text-zinc-700">Paris Highlights at 09:00 Paris time, on selected dates.</p>
               </div>
               <div className="rounded-[1.5rem] border border-white/20 bg-[#d9c5e3] p-4 text-zinc-900">
-                <p className="font-label text-[10px] uppercase text-zinc-600">Walks + museums</p>
+                <p className="font-label text-[10px] uppercase text-zinc-600">Walking tours</p>
                 <h2 className="font-display mt-2 text-3xl uppercase leading-none">Beyond the postcards</h2>
-                <p className="mt-3 text-base text-zinc-700">The Louvre, Montmartre, our canals and more. Versailles beyond the city.</p>
+                <p className="mt-3 text-base text-zinc-700">Montmartre, the Latin Quarter, Le Marais and the canals of north-east Paris.</p>
               </div>
             </div>
             <div className="mt-6 rounded-[1.5rem] border border-white/20 bg-black/10 px-4 py-3">
