@@ -1,6 +1,16 @@
 import Link from "next/link";
 import { TourPhoto } from "@/components/TourPhoto";
 import { formatTourPriceEur, type Tour } from "@/data/tours";
+import { BrandArt, type PidgeScene } from "@/components/BrandArt";
+
+const tourPidge: Record<string, PidgeScene> = {
+  "bike-highlights-paris": "velo",
+  "the-real-paris-tour": "canal",
+  "louvre-highlights-tour": "museum",
+  "orsay-museum-tour": "museum",
+  "montmartre-walking-tour": "cafe",
+  "custom-paris-tour": "newspaper",
+};
 
 type TourCardProps = {
   tour: Tour;
@@ -31,7 +41,10 @@ export function TourCard({ tour }: TourCardProps) {
       <p className="font-label inline-flex w-fit rotate-[-2deg] rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-[10px] uppercase text-amber-900">
         {tour.neighborhood}
       </p>
-      <h3 className="font-display mt-4 text-3xl uppercase leading-none text-zinc-900">{tour.title}</h3>
+      <div className="mt-4 flex items-center gap-3">
+        <h3 className="font-display flex-1 text-3xl uppercase leading-none text-zinc-900">{tour.title}</h3>
+        <BrandArt art={tourPidge[tour.slug] ?? "croissant"} decorative className="h-16 w-16 shrink-0" />
+      </div>
       <p className="mt-3 text-base leading-6 text-zinc-700">{summaryText}</p>
       <div className="mt-5 grid grid-cols-2 gap-3 text-sm text-zinc-700">
         <p className="rounded-2xl border border-zinc-200 bg-white/65 p-3">

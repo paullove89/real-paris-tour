@@ -10,6 +10,8 @@ Guest checkout comes first; an account is optional. Invite feedback from every c
 
 ## Runtime and ownership
 
+Public brand sources and the reusable PIDGE illustration set are documented in [branding.md](branding.md). Keep editable Inkscape masters in the repository and lightweight SVG copies in public assets; all workstreams should reuse these assets rather than inventing separate mascots.
+
 One repository, one same-origin API `/api/v1`, one logical D1 database per environment. Static Next.js pages remain in `src/app`, shared presentation in `src/components`. Browser shells for `/account`, `/guide` and `/admin` call Pages Functions in root `functions/api/v1`; Next.js route handlers/server actions are not part of this static export. Shared schemas/types and domain rules belong in `src/lib/contracts` and `server/`; numbered SQL migrations in `migrations/`. Those directories are planned, not present today.
 
 Pages serves the static `out/` directory. Pages Functions access D1 through a server-only `DB` binding; payment, email and invoice adapters hold secrets only on the server. An optional small scheduled Worker handles expired holds and the D1 outbox (email, briefings, universal feedback invitations and invoice dispatch). It uses the same domain rules and environment's D1, not a second booking authority. R2 can hold private immutable invoice documents and approved uploads when needed; no sensitive documents in Git or public assets. Start with email and a transactional outbox; introduce queues only if volume warrants them.

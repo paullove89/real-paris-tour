@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandArt } from "@/components/BrandArt";
 
 export function Hero() {
   return (
@@ -45,25 +46,12 @@ export function Hero() {
           </div>
         </div>
         <div className="relative">
-          <div className="rounded-[2rem] border-2 border-zinc-300 bg-[#23472c] p-6 text-white shadow-[0_18px_40px_rgba(36,71,44,0.28)]">
-            <p className="font-label text-[11px] uppercase text-white/70">Find your Paris</p>
-            <div className="mt-5 space-y-4">
-              <div className="rounded-[1.5rem] border border-white/20 bg-[#f4edda] p-4 text-zinc-900">
-                <p className="font-label text-[10px] uppercase text-zinc-500">Bike</p>
-                <h2 className="font-display mt-2 text-3xl uppercase leading-none">Highlights Tour of Paris</h2>
-                <p className="mt-3 text-base text-zinc-700">Paris Highlights at 09:00 Paris time, on selected dates.</p>
-              </div>
-              <div className="rounded-[1.5rem] border border-white/20 bg-[#d9c5e3] p-4 text-zinc-900">
-                <p className="font-label text-[10px] uppercase text-zinc-600">Walks + museums</p>
-                <h2 className="font-display mt-2 text-3xl uppercase leading-none">Beyond the postcards</h2>
-                <p className="mt-3 text-base text-zinc-700">The Louvre, Montmartre, our canals and more. Versailles beyond the city.</p>
-              </div>
-            </div>
-            <div className="mt-6 rounded-[1.5rem] border border-white/20 bg-black/10 px-4 py-3">
-              <p className="font-label text-[10px] uppercase text-white/70">Real Paris note</p>
-              <p className="mt-2 text-sm leading-6 text-white/90">
-                Built for travelers who like good routes, local conversation, and a slightly less polished version of the city.
-              </p>
+          <div className="overflow-hidden rounded-[2rem] border-2 border-[#305135] bg-[#f1ead8] shadow-[0_18px_40px_rgba(36,71,44,0.2)]">
+            <BrandArt art="logo" eager className="mx-auto h-auto w-full max-w-[420px] p-4" />
+            <div className="bg-[#305135] px-6 py-5 text-white">
+              <p className="font-label text-[10px] uppercase text-white/75">A local point of view</p>
+              <p className="mt-2 text-lg leading-6">Meet PIDGE. Parisian. Opinionated. Very protective of his croissant.</p>
+              <p className="mt-4 border-t border-white/20 pt-4 text-sm leading-6 text-white/90">Paris Highlights by bike at 09:00 Paris time, on selected dates. Walks and museum tours on request.</p>
             </div>
           </div>
         </div>
