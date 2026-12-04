@@ -244,6 +244,45 @@
     "coverImage": "/images/curated/notre-dame-seine.webp"
   },
   {
+    "slug": "notre-dame-cathedral-tour",
+    "title": "Notre-Dame: Inside the Cathedral",
+    "duration": "Around 1.5 hours",
+    "durationEstimate": true,
+    "format": "walk",
+    "priceEur": null,
+    "groupSize": "Small group · size to be confirmed",
+    "neighborhood": "Île de la Cité",
+    "summary": "Discover the architecture, art and extraordinary history of Notre-Dame, from its Gothic façade to the restored cathedral interior, with a licensed guide.",
+    "description": "Notre-Dame is more than a landmark: it is a record of centuries of Parisian history, craftsmanship and faith. Begin outside the cathedral, reading the stories carved into its portals and discovering how medieval builders transformed stone into an architecture of light. Inside, your guide introduces the soaring nave, stained glass and the artistic and spiritual traditions that have shaped the building. Explore the cathedral’s survival, the fire of 2019 and the restoration that made its reopening possible. The visit respects Notre-Dame as an active place of worship, with time to appreciate the building quietly.",
+    "highlights": [
+      "The Gothic façade, sculpted portals and medieval architecture",
+      "The nave, rose windows and stained glass, subject to access",
+      "The 2019 fire, restoration and reopening of the cathedral",
+      "The cathedral’s continuing role in Parisian religious and cultural life"
+    ],
+    "practicalInfo": [
+      {
+        "title": "Guided access",
+        "text": "A licensed guide-conférencier leads the visit. Cathedral admission is free; the tour price covers the guiding service and compulsory audio headset rental. A professional reservation is required."
+      },
+      {
+        "title": "Timing",
+        "text": "The proposed visit lasts around 90 minutes, including the exterior, with no more than one hour inside. Services and cathedral access take priority."
+      },
+      {
+        "title": "What to wear",
+        "text": "Cover shoulders and midriff, wear non-transparent clothing that partially covers the thighs, and observe the cathedral's dress code. Men must remove hats inside."
+      },
+      {
+        "title": "What is not included",
+        "text": "The towers and any separately ticketed areas are not included. Routes and particular artworks are subject to access."
+      }
+    ],
+    "onRequest": true,
+    "publicationStatus": "hidden",
+    "coverImage": "/images/curated/notre-dame-seine.webp"
+  },
+  {
     "slug": "marais-walking-tour",
     "title": "Le Marais Walking Tour",
     "duration": "Around 2–2.5 hours",
