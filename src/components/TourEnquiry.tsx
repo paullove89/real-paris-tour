@@ -24,9 +24,9 @@ export function TourEnquiry() {
       {tour?.format === "custom" ? (
         <p className="mt-2 text-zinc-700">Tell us your interests, time available, budget and any access needs. We will suggest what is practical for your group.</p>
       ) : null}
-      <p className="mt-2 text-zinc-700">Tell us your preferred dates and the number of guests. We will confirm availability, final prices and arrangements directly.</p>
+      <p className="mt-2 text-zinc-700">Tell us your preferred dates and group size. We’ll confirm availability and price.</p>
       {tour?.departureTime ? <p className="mt-2 text-zinc-700">Departure: {tour.departureTime} Paris local time, on selected operating dates.</p> : null}
-      <p className="mt-2 text-zinc-700">Online booking is not yet available. Sending an enquiry does not reserve places or take payment.</p>
+      <p className="mt-2 text-zinc-700">For now, bookings are arranged by email.</p>
       <a href={`mailto:info@realparis.tours?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`} className="mt-4 inline-flex rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-700">Email your enquiry</a>
     </div>
   );
