@@ -9,7 +9,7 @@ import { tours } from "@/data/tours";
 
 export default function Home() {
   const programHeadline = "Find your Paris.";
-  const featuredTours = ["bike-highlights-paris", "the-real-paris-tour", "louvre-highlights-tour", "custom-paris-tour"]
+  const featuredTours = ["bike-highlights-paris", "the-real-paris-tour", "montmartre-walking-tour", "custom-paris-tour"]
     .flatMap((slug) => tours.filter((tour) => tour.slug === slug));
 
   return (
@@ -23,7 +23,7 @@ export default function Home() {
               <h2 className="mt-2 text-5xl uppercase leading-none text-zinc-900">{programHeadline}</h2>
             </div>
             <p className="max-w-xl text-lg text-zinc-700">
-              Ride the landmarks, walk the neighbourhoods, explore the art or make the day your own.
+              Ride the landmarks, walk the neighbourhoods or make the day your own.
             </p>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
