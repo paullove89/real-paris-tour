@@ -43,9 +43,8 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
         <p className="font-label text-[11px] uppercase text-amber-700">{tour.neighborhood}</p>
         <h1 className="mt-2 text-6xl uppercase leading-none text-zinc-900">{tour.title}</h1>
         {tour.onRequest ? (
-          <p className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-zinc-800">Contact us for dates, prices and the right guide for your visit. Tickets, transport and any extras will be agreed before confirmation.</p>
+          <p className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-zinc-800">Ask us about dates and prices.</p>
         ) : null}
-        <p className="mt-3 text-zinc-600">Prices and tour details are provisional. Contact us to confirm arrangements; an enquiry does not reserve places.</p>
         {tour.descriptionHtml ? (
           <div
             className="mt-4 max-w-3xl text-lg leading-7 text-zinc-700 [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mb-2"
