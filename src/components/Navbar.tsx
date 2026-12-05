@@ -27,10 +27,7 @@ export function Navbar() {
             <span className="font-label mt-1.5 block text-[9px] font-medium tracking-wide text-[#305135] sm:text-[10px]">Rides · walks</span>
           </span>
         </Link>
-        <div className="flex items-center gap-2 lg:hidden">
-          <Link href="/tours" className="inline-flex min-h-11 items-center rounded-full bg-[#305135] px-3.5 text-sm font-bold text-white hover:bg-[#243d28]">Tours</Link>
-          <MobileMenu items={otherLinks.slice(1)} />
-        </div>
+        <MobileMenu items={otherLinks} />
         <nav className="hidden lg:block" aria-label="Main navigation">
           <ul className="flex flex-wrap items-center justify-end gap-x-1 gap-y-1">
             {[otherLinks[0], ...storyLinks, ...otherLinks.slice(1)].map((item) => (
