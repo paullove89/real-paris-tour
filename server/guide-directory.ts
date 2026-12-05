@@ -92,3 +92,19 @@ export async function rateLimit({ request, env }: Context, scope: "register" | "
     .bind(bucket, expires, scope === "register" ? 5 : 20).first<{ count: number }>();
   return row ? null : error(429, "rate_limited", "Too many attempts. Please try again later.");
 }
+
+export function clean(value: unknown, min: number, max: number) {
+  if (typeof value !== "string") return null;
+  const field = value.trim();
+  if (field.length < min || field.length > max || /[\u0000-\u0008\u000b-\u001f\u007f]/u.test(field)) return null;
+  return field;
+}
+
+export function profileDetails(body: Record<string, unknown>) {
+  const displayName = clean(body.displayName, 1, 80);
+  const languages = clean(body.languages, 1, 120);
+  const bio = clean(body.bio, 0, 500);
+  if (!displayName || !languages || bio === null) return null;
+  if (/[\r\n\t]/.test(displayName + languages) || [displayName, languages, bio].some((value) => /[^\s@]+@[^\s@]+\.[^\s@]+/.test(value))) return null;
+  return { displayName, languages, bio };
+}

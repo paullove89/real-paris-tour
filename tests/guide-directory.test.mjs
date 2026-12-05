@@ -23,7 +23,7 @@ process.on("exit", () => rmSync(output, { recursive: true, force: true }));
 const origin = "https://rpt.test";
 function setup() {
   const sqlite = new DatabaseSync(":memory:");
-  for (const migration of ["0001_guide_directory.sql", "0002_guide_directory_invites.sql"]) {
+  for (const migration of ["0001_guide_directory.sql", "0002_guide_directory_invites.sql", "0003_guide_public_details_revision.sql"]) {
     sqlite.exec(readFileSync(new URL("../migrations/" + migration, import.meta.url), "utf8"));
   }
   const db = {
@@ -168,5 +168,44 @@ test("invite-only: email binding, expiry, revocation, and one atomic redemption"
   const { data: { managementKey } } = await accepted.json();
   assert.equal((await manage({ env, request: request({ action: "delete" }, { key: managementKey }) })).status, 200);
   assert.equal((await send({ inviteCode: valid.inviteCode }, "192.0.2.4")).status, 400);
+  assert.deepEqual(await documents(env), []);
+});
+
+test("owner may edit only profile display fields; changed public details need new approval", async () => {
+  const { env, sqlite } = setup();
+  const added = await register({ env, request: request({ ...profile, inviteCode: issue(sqlite).inviteCode, publish: true }) });
+  const { data: { managementKey } } = await added.json();
+  const approved = sqlite.prepare("UPDATE guide_directory_profiles SET approved_at = 1 RETURNING *").get();
+  const { displayName, languages, bio } = profile;
+  const old = { displayName, languages, bio };
+  const act = async (data, key = managementKey) => manage({ env, request: request(data, { key }) });
+  const status = (await (await act({ action: "status" })).json()).data;
+  assert.deepEqual(status, { ...old, visibility: "public" });
+  assert.equal((await act({ ...old, action: "details", contact_email: "tamper@example.test" })).status, 400);
+  assert.equal((await act({ ...old, action: "details", email: "tamper@example.test" })).status, 400);
+  assert.equal((await act({ ...old, action: "details", guidingLicense: "yes" })).status, 400);
+  assert.equal((await act({ ...old, action: "details", tourInterests: [] })).status, 400);
+  assert.equal((await act({ ...old, action: "details", bio: "Private email: private@example.test" })).status, 400);
+  assert.equal((await act({ ...old, action: "details", displayName: "" })).status, 400);
+  assert.equal((await act({ ...old, action: "details", bio: "x".repeat(501) })).status, 400);
+  assert.equal((await act({ ...old, action: "details" }, "0".repeat(64))).status, 401);
+  assert.deepEqual((await (await act({ ...old, action: "details" })).json()).data, status);
+  const updated = { displayName: "Guide Nouvelles", languages: "French and Italian", bio: "Paris on foot." };
+  const changed = await act({ ...updated, action: "details" });
+  assert.deepEqual((await changed.json()).data, { ...updated, visibility: "pending-review" });
+  assert.deepEqual(await documents(env), []);
+  const after = sqlite.prepare("SELECT * FROM guide_directory_profiles").get();
+  assert.equal(after.public_details_revision, approved.public_details_revision + 1);
+  assert.equal(after.consent_at, approved.consent_at);
+  assert.equal(after.contact_email, approved.contact_email);
+  assert.equal(after.guiding_license, approved.guiding_license);
+  assert.equal(after.tour_interests, approved.tour_interests);
+  assert.equal(sqlite.prepare("UPDATE guide_directory_profiles SET approved_at=1 WHERE public_details_revision=?")
+    .run(approved.public_details_revision).changes, 0);
+  sqlite.prepare("UPDATE guide_directory_profiles SET approved_at=1 WHERE public_details_revision=?")
+    .run(after.public_details_revision);
+  assert.deepEqual(await documents(env), [updated]);
+  await act({ action: "visibility", publish: false, consentVersion: "1" });
+  assert.equal((await (await act({ ...old, action: "details" })).json()).data.visibility, "private");
   assert.deepEqual(await documents(env), []);
 });

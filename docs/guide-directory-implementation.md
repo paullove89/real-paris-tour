@@ -6,7 +6,7 @@ This addition is separate from the future staff Guide PWA. Registration creates 
 
 - `/guides/`: approved, opted-in profiles. Public API returns only display name, guiding languages and bio; never the contact email, internal ID, credential or non-public profiles.
 - `/guides/register/`: display name, private email, languages, optional bio, private self-reported guide-conférencier licence status, private tour interests (including an own proposal), and unchecked publication opt-in. Registration requires a valid invitation but does not require opting in. Requesting publication immediately after sign-up or later means *pending review*, not public.
-- `/guides/manage/`: scope-limited management key to inspect the profile status, withdraw/request listing or delete it. Save the key at signup; the server stores only its SHA-256 digest. Keys never travel by URL or email. There is no automated recovery and no impersonation check from an entered address alone; verify identity privately before any manual support action.
+- `/guides/manage/`: scope-limited management key to inspect the profile status, edit display name, languages and bio, withdraw/request listing or delete it. This is separate from the guide app. Save the key at signup; the server stores only its SHA-256 digest. Keys never travel by URL or email. There is no automated recovery and no impersonation check from an entered address alone; verify identity privately before any manual support action.
 - `/guides/data/`: first-layer explanation and rights contact. Review and complete the privacy information below before accepting real data.
 
 ## Deployment and configuration
@@ -26,10 +26,11 @@ An approval must be conditioned on the exact row and still-current opt-in. In au
 ```sql
 UPDATE guide_directory_profiles
 SET approved_at = unixepoch()
-WHERE id = ? AND consent_version = ? AND consent_at = ? AND approved_at IS NULL;
+WHERE id = ? AND consent_version = ? AND consent_at = ?
+  AND public_details_revision = ? AND approved_at IS NULL;
 ```
 
-Reviewers must first read the matching current opt-in and its display fields. Publishing approved profiles never overrides consent. Withdrawal immediately removes the row from the public endpoint, which is not cacheable; people may already have copied a public listing. A subsequent opt-in requires a fresh review. For a dashboard listing, use selection by opaque ID and show emails only to staff who need them.
+Reviewers must first read the matching current opt-in, its display fields and the corresponding public_details_revision. Owner changes to those fields increment the revision and clear approval atomically, so a stale review cannot publish revised details. Issued consent remains separate from the review. Publishing approved profiles never overrides consent. Withdrawal immediately removes the row from the public endpoint, which is not cacheable; people may already have copied a public listing. A subsequent opt-in requires a fresh review. For a dashboard listing, use selection by opaque ID and show emails only to staff who need them.
 
 ## Test
 
@@ -39,7 +40,7 @@ For full local testing use `wrangler pages dev out` from root after the Next bui
 
 ## Invite-only registration
 
-Apply `0001_guide_directory.sql` and `0002_guide_directory_invites.sql` in order. New profiles require an unused, unrevoked, unexpired invitation for the exact email address (ignoring case and surrounding spaces). The code is manually entered at `/guides/register/`. There is no public invitation creation endpoint or open application form. Existing profiles, if any, are not altered by migration 0002. Public directory permission is separate from the invitation; it is optional and still requires review.
+Apply `0001_guide_directory.sql`, `0002_guide_directory_invites.sql`, and `0003_guide_public_details_revision.sql` in order. New profiles require an unused, unrevoked, unexpired invitation for the exact email address (ignoring case and surrounding spaces). The code is manually entered at `/guides/register/`. There is no public invitation creation endpoint or open application form. Existing profiles, if any, are not altered by migration 0002. Public directory permission is separate from the invitation; it is optional and still requires review.
 
 **Internal issuance only, by the authorised RPT operator:** Identify the intended email and use trusted administrative tooling to generate 32 cryptographically random bytes, formatted as a lowercase 64-character hexadecimal code. Compute SHA-256 of those 64 ASCII characters and keep the resulting hexadecimal digest, not the code, in D1. Issue it with a short explicit expiry (for example 48 hours). The SQL parameters are the digest, canonical trimmed/lowercase email, and expiry time in UTC epoch seconds:
 

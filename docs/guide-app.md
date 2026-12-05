@@ -3,7 +3,9 @@
 Shared runtime, API contracts and branch ownership: [architecture.md](architecture.md). This specification is planned functionality, not a released app.
 
 ## Delivery
-Installable, mobile-first PWA at /guide, sharing the website API and account system. Web push with opt-in and email fallback for critical updates. iOS home-screen installation required for supported push. No app-store distribution required for launch.
+Installable, mobile-first PWA on a separate deployment and web origin from the marketing site. The host and staff identity provider are not chosen here. Approve access separately for guides Paul invites to do operational work. Keep staff sessions, recovery and authorisation separate from the public profile editor; its invitation and management key never grant access to this app.
+
+Use authenticated, narrowly scoped APIs for bookings and assignments rather than sharing a database credential or trusting the marketing-site session. Sign-in design should support phishing-resistant passkeys and verified recovery without tying a guide to a single phone. No device fingerprinting or location tracking. Web push with opt-in and email fallback for critical updates. iOS home-screen installation required for supported push. No app-store distribution required for launch.
 
 ## Screens
 - Today / next tour: time (Europe/Paris), guide pay, meeting point and directions, capacity and confirmed guest count, briefing, equipment, approved route, emergency contact.

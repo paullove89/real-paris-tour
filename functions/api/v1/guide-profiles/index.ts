@@ -1,5 +1,5 @@
 import { guidingLicenseOptions, tourInterestOptions } from "../../../../src/app/guides/options";
-import { type Context, consentVersion, enabled, error, forbidden, hashKey, invalid, makeKey, offline, rateLimit, readJson, sameOrigin, success } from "../../../../server/guide-directory";
+import { type Context, clean, consentVersion, profileDetails, enabled, error, forbidden, hashKey, invalid, makeKey, offline, rateLimit, readJson, sameOrigin, success } from "../../../../server/guide-directory";
 
 type PublicProfile = { displayName: string; languages: string; bio: string };
 
@@ -16,13 +16,6 @@ export async function onRequestGet(context: Context) {
   }
 }
 
-function clean(value: unknown, min: number, max: number) {
-  if (typeof value !== "string") return null;
-  const field = value.trim();
-  if (field.length < min || field.length > max || /[\u0000-\u0008\u000b-\u001f\u007f]/u.test(field)) return null;
-  return field;
-}
-
 export async function onRequestPost(context: Context) {
   if (!enabled(context)) return offline();
   if (!sameOrigin(context)) return forbidden();
@@ -32,15 +25,13 @@ export async function onRequestPost(context: Context) {
     if (blocked) return blocked;
     const body = await readJson(request);
     if (!body || Object.keys(body).some((k) => !["displayName", "email", "inviteCode", "languages", "bio", "guidingLicense", "tourInterests", "publish", "consentVersion"].includes(k))) return invalid();
-    const displayName = clean(body.displayName, 1, 80);
+
     const email = clean(body.email, 3, 254)?.toLowerCase();
     const inviteCode = clean(body.inviteCode, 64, 64)?.toLowerCase();
     const invalidInvite = () => error(400, "invalid_invitation", "We couldn’t accept this invitation. Check the code and invited email, or ask Real Paris Tours for a new invitation.");
     if (!inviteCode || !/^[0-9a-f]{64}$/.test(inviteCode)) return invalidInvite();
-    const languages = clean(body.languages, 1, 120);
-    const bio = clean(body.bio ?? "", 0, 500);
-    if (!displayName || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !languages || bio === null) return invalid();
-    if (/[\r\n\t]/.test(displayName + languages) || [displayName, languages, bio].some((value) => /[^\s@]+@[^\s@]+\.[^\s@]+/.test(value))) return invalid();
+    const details = profileDetails({ ...body, bio: body.bio ?? "" });
+    if (!details || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return invalid();
     if (typeof body.publish !== "boolean" || body.consentVersion !== consentVersion) return invalid();
     const guidingLicense = guidingLicenseOptions.find(([value]) => value === body.guidingLicense)?.[0];
     const tourInterests = body.tourInterests;
@@ -57,7 +48,7 @@ export async function onRequestPost(context: Context) {
       WHERE invite_hash = ? AND intended_email = ? AND expires_at > unixepoch()
         AND consumed_at IS NULL AND revoked_at IS NULL
       RETURNING id`)
-      .bind(crypto.randomUUID(), await hashKey(key), displayName, email, languages, bio, guidingLicense, JSON.stringify(tourInterests),
+      .bind(crypto.randomUUID(), await hashKey(key), details.displayName, email, details.languages, details.bio, guidingLicense, JSON.stringify(tourInterests),
         body.publish ? consentVersion : null, body.publish ? now : null, now, await hashKey(inviteCode), email)
       .first<{ id: string }>();
     if (!created) return invalidInvite();

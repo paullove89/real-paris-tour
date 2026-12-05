@@ -45,7 +45,7 @@ export function GuideRegistration() {
       <label className="mt-4 block font-semibold">Your private management key
         <input className={field + " font-mono"} value={profile.managementKey} readOnly onFocus={(event) => event.currentTarget.select()} />
       </label>
-      <p className="mt-2 text-sm text-zinc-700">Save this somewhere safe before leaving this page. Anyone with this key can change the visibility of, or delete, your profile. It is not emailed and won’t be shown again.</p>
+      <p className="mt-2 text-sm text-zinc-700">Save this somewhere safe before leaving this page. Anyone with this key can edit your listing details, change visibility or delete your profile. It is not emailed and won’t be shown again.</p>
       <div className="mt-4 flex flex-wrap items-center gap-4">
         <button className={button} type="button" onClick={async () => {
           try { await navigator.clipboard.writeText(profile.managementKey); setCopied(true); }
