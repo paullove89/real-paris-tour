@@ -30,14 +30,14 @@ export function GuideRegistration() {
       setProfile(await guideRequest<Created>("", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ displayName: values.get("displayName"), email: values.get("email"), languages: values.get("languages"), bio: values.get("bio"), guidingLicense: values.get("guidingLicense"), tourInterests: values.getAll("tourInterests"), publish: values.has("publish"), consentVersion }),
+        body: JSON.stringify({ displayName: values.get("displayName"), email: values.get("email"), inviteCode: values.get("inviteCode"), languages: values.get("languages"), bio: values.get("bio"), guidingLicense: values.get("guidingLicense"), tourInterests: values.getAll("tourInterests"), publish: values.has("publish"), consentVersion }),
       }));
     } catch (e) {
       setProblem(e instanceof Error ? e.message : "Something went wrong. Please try again.");
     } finally { setBusy(false); }
   }
   if (status === "checking") return <p className="mt-8" role="status">Checking whether registration is open…</p>;
-  if (status === "offline") return <p className="mt-8 rounded-2xl bg-zinc-100 p-6">Online registration isn’t open yet. In the meantime, you can <a className={link} href="mailto:info@realparis.tours">email Real Paris Tours</a>.</p>;
+  if (status === "offline") return <p className="mt-8 rounded-2xl bg-zinc-100 p-6">Guide registration is by invitation only. If you already have an invitation and need help, <a className={link} href="mailto:info@realparis.tours">contact Real Paris Tours</a>.</p>;
   if (profile) return (
     <section aria-labelledby="registration-done" className="mt-8 max-w-2xl rounded-2xl border border-zinc-300 p-6">
       <h2 id="registration-done" className="text-xl font-bold">Profile created</h2>
@@ -56,8 +56,12 @@ export function GuideRegistration() {
     </section>
   );
   return (
-    <form onSubmit={submit} className="mt-8 max-w-2xl space-y-5 rounded-2xl border border-zinc-300 bg-zinc-50 p-5 sm:p-8">
+    <form method="post" onSubmit={submit} className="mt-8 max-w-2xl space-y-5 rounded-2xl border border-zinc-300 bg-zinc-50 p-5 sm:p-8">
       <p className="text-sm text-zinc-700">All fields are required unless marked optional.</p>
+      <label className="block font-semibold">Private invitation code
+        <input className={field + " font-mono"} name="inviteCode" type="password" autoComplete="off" autoCapitalize="none" spellCheck={false} minLength={64} maxLength={70} required aria-describedby="guide-invite-hint" />
+      </label>
+      <p className="text-sm text-zinc-700" id="guide-invite-hint">Use the single-use code and the email address from your invitation. Don’t share your code.</p>
       <label className="block font-semibold">Display name
         <input className={field} name="displayName" autoComplete="nickname" maxLength={80} required />
       </label>

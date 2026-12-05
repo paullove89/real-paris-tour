@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { createHash, randomBytes } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 
 const output = mkdtempSync(join(tmpdir(), "rpt-guide-test-"));
@@ -22,7 +23,9 @@ process.on("exit", () => rmSync(output, { recursive: true, force: true }));
 const origin = "https://rpt.test";
 function setup() {
   const sqlite = new DatabaseSync(":memory:");
-  sqlite.exec(readFileSync(new URL("../migrations/0001_guide_directory.sql", import.meta.url), "utf8"));
+  for (const migration of ["0001_guide_directory.sql", "0002_guide_directory_invites.sql"]) {
+    sqlite.exec(readFileSync(new URL("../migrations/" + migration, import.meta.url), "utf8"));
+  }
   const db = {
     prepare(sql) {
       function bind(...params) {
@@ -51,25 +54,35 @@ function request(body, { key, source = origin, ip = "192.0.2.1" } = {}) {
 }
 
 const profile = { displayName: "Synthetic Guide", email: "private@example.test", languages: "English, French", bio: "Paris routes by bike", consentVersion: "1", guidingLicense: "no", tourInterests: ["bike-highlights-paris", "own-proposal"], publish: false };
+function issue(sqlite, { email = profile.email, expiresAt = Math.floor(Date.now() / 1000) + 60 } = {}) {
+  const inviteCode = randomBytes(32).toString("hex");
+  const hash = createHash("sha256").update(inviteCode).digest("hex");
+  sqlite.prepare("INSERT INTO guide_directory_invites (invite_hash, intended_email, expires_at) VALUES (?, ?, ?)")
+    .run(hash, email.toLowerCase(), expiresAt);
+  return { inviteCode, hash };
+}
 const documents = async (env) => (await (await list({ env, request: request() })).json()).data;
 
 test("server is disabled without configuration; rejects cross-site and malformed registration", async () => {
   const { env, sqlite } = setup();
   const status = (await list({ env: { ...env, GUIDE_DIRECTORY_ENABLED: undefined }, request: request() })).status;
   assert.equal(status, 503);
-  assert.equal((await register({ env, request: request(profile, { source: "https://unrelated.test" }) })).status, 403);
-  assert.equal((await register({ env, request: request({ ...profile, publish: "yes" }) })).status, 400);
-  assert.equal((await register({ env, request: request({ ...profile, extra: "unsafe" }) })).status, 400);
-  assert.equal((await register({ env, request: request({ ...profile, bio: "é".repeat(3000) }) })).status, 400);
-  assert.equal((await register({ env, request: request({ ...profile, guidingLicense: "fake" }) })).status, 400);
-  assert.equal((await register({ env, request: request({ ...profile, tourInterests: ["not-a-tour"] }, { ip: "192.0.2.2" }) })).status, 400);
-  assert.equal((await register({ env, request: request({ ...profile, tourInterests: [] }, { ip: "192.0.2.2" }) })).status, 400);
+  const { inviteCode } = issue(sqlite);
+  const invited = { ...profile, inviteCode };
+  assert.equal((await register({ env, request: request(invited, { source: "https://unrelated.test" }) })).status, 403);
+  assert.equal((await register({ env, request: request({ ...invited, publish: "yes" }) })).status, 400);
+  assert.equal((await register({ env, request: request({ ...invited, extra: "unsafe" }) })).status, 400);
+  assert.equal((await register({ env, request: request({ ...invited, bio: "é".repeat(3000) }) })).status, 400);
+  assert.equal((await register({ env, request: request({ ...invited, guidingLicense: "fake" }) })).status, 400);
+  assert.equal((await register({ env, request: request({ ...invited, tourInterests: ["not-a-tour"] }, { ip: "192.0.2.2" }) })).status, 400);
+  assert.equal((await register({ env, request: request({ ...invited, tourInterests: [] }, { ip: "192.0.2.2" }) })).status, 400);
   assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM guide_directory_profiles").get().n, 0);
 });
 
 test("persistent private-by-default registration; only opt-in and approval expose the intended fields", async () => {
   const { env, sqlite } = setup();
-  const result = await register({ env, request: request(profile) });
+  const { inviteCode } = issue(sqlite);
+  const result = await register({ env, request: request({ ...profile, inviteCode }) });
   assert.equal(result.status, 201);
   assert.equal(result.headers.get("Cache-Control"), "no-store");
   const { data: created } = await result.json();
@@ -111,11 +124,49 @@ test("persistent private-by-default registration; only opt-in and approval expos
 
 test("initial publication consent stays pending and registration rate limiting is enforced", async () => {
   const { env, sqlite } = setup();
-  const first = await register({ env, request: request({ ...profile, publish: true }) });
+  const first = await register({ env, request: request({ ...profile, inviteCode: issue(sqlite).inviteCode, publish: true }) });
   assert.equal((await first.json()).data.visibility, "pending-review");
   assert.deepEqual(await documents(env), []);
-  for (let i = 0; i < 4; i++) assert.equal((await register({ env, request: request(profile) })).status, 201);
+  for (let i = 0; i < 4; i++) assert.equal((await register({ env, request: request({ ...profile, inviteCode: issue(sqlite).inviteCode }) })).status, 201);
   assert.equal((await register({ env, request: request(profile) })).status, 429);
   assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM guide_directory_profiles").get().n, 5);
-  assert.equal((await register({ env, request: request(profile, { ip: "192.0.2.22" }) })).status, 201);
+  assert.equal((await register({ env, request: request({ ...profile, inviteCode: issue(sqlite).inviteCode }, { ip: "192.0.2.22" }) })).status, 201);
+});
+
+test("invite-only: email binding, expiry, revocation, and one atomic redemption", async () => {
+  const { env, sqlite } = setup();
+  const valid = issue(sqlite);
+  const expired = issue(sqlite, { expiresAt: Math.floor(Date.now() / 1000) - 1 });
+  const revoked = issue(sqlite);
+  sqlite.prepare("UPDATE guide_directory_invites SET revoked_at=unixepoch(), intended_email=NULL WHERE invite_hash=?")
+    .run(revoked.hash);
+  async function send(overrides = {}, ip = "192.0.2.1") {
+    return register({ env, request: request({ ...profile, ...overrides }, { ip }) });
+  }
+  let generic;
+  for (const data of [{}, { inviteCode: "1".repeat(64) }, { inviteCode: expired.inviteCode },
+    { inviteCode: revoked.inviteCode }, { inviteCode: valid.inviteCode, email: "wrong@example.test" }]) {
+    const res = await send(data);
+    assert.equal(res.status, 400);
+    const { error } = await res.json();
+    assert.equal(error.code, "invalid_invitation");
+    generic ??= error.message;
+    assert.equal(error.message, generic);
+  }
+  const [a, b] = await Promise.all([
+    send({ inviteCode: valid.inviteCode, email: "  PRIVATE@example.test  " }, "192.0.2.2"),
+    send({ inviteCode: valid.inviteCode }, "192.0.2.3"),
+  ]);
+  assert.deepEqual([a.status, b.status].sort(), [201, 400]);
+  const accepted = a.status === 201 ? a : b;
+  const rejected = a.status === 400 ? a : b;
+  assert.equal((await rejected.json()).error.message, generic);
+  const voucher = sqlite.prepare("SELECT invite_hash, consumed_at, intended_email FROM guide_directory_invites WHERE invite_hash=?").get(valid.hash);
+  assert.notEqual(voucher.invite_hash, valid.inviteCode);
+  assert.notEqual(voucher.consumed_at, null);
+  assert.equal(voucher.intended_email, null);
+  const { data: { managementKey } } = await accepted.json();
+  assert.equal((await manage({ env, request: request({ action: "delete" }, { key: managementKey }) })).status, 200);
+  assert.equal((await send({ inviteCode: valid.inviteCode }, "192.0.2.4")).status, 400);
+  assert.deepEqual(await documents(env), []);
 });

@@ -13,7 +13,7 @@ export default function MeetOurGuides() {
     <GuidePage title="Meet our guides">
       <p className={subtitle}>A good tour depends on the person telling the story. Our guides bring their own interests, routes and way of seeing Paris.</p>
       <GuideDirectory />
-      <p className="mt-10"><Link className={link} href="/guides/register/">Guide in Paris? Register your interest.</Link></p>
+      <p className="mt-10"><Link className={link} href="/guides/register/">Already invited? Create your guide profile.</Link></p>
     </GuidePage>
   );
 }
