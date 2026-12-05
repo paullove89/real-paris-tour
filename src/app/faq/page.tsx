@@ -7,24 +7,29 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: "How many people are in each group?",
-    answer: "Most tours are limited to 8–12 guests for a personal, conversational experience.",
+    "question": "How big are the groups?",
+    "answer": "The Paris Highlights Bike Tour is planned for up to 10 guests. Group size for the walks depends on the route."
   },
   {
-    question: "Where do tours start?",
-    answer:
-      "Exact meeting points are sent by email after booking, typically near accessible metro stops.",
+    "question": "Where do we meet?",
+    "answer": "Once a tour is arranged, we’ll email the exact meeting point and how to get there."
   },
   {
-    question: "Can I book a private tour?",
-    answer:
-      "Yes. Use the contact page and share your dates, interests, and group size for a custom plan.",
+    "question": "Can I arrange a private tour?",
+    "answer": "Tell us your dates, group size, interests and time available. We’re planning outdoor itineraries around Paris and are happy to talk through ideas."
   },
   {
-    question: "Where can I book?",
-    answer:
-      "Contact Real Paris Tours directly to enquire about availability. Online booking is not yet available.",
+    "question": "Can I book now?",
+    "answer": "Not yet. The site is a work in progress. You can ask questions while we get ready, but an enquiry doesn’t reserve a place."
   },
+  {
+    "question": "What if my group has access needs?",
+    "answer": "Tell us when you get in touch so we can talk through the route, pace, cobbles, steps or bicycle fit before you decide."
+  },
+  {
+    "question": "Will we go inside monuments?",
+    "answer": "The tours we’re preparing are outdoors. Seeing Notre-Dame on a neighbourhood walk or a bike ride doesn’t include a cathedral visit."
+  }
 ];
 
 export default function FaqPage() {

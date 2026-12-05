@@ -12,13 +12,14 @@ export function Footer() {
             <p className="mt-1 text-base">Pidge lives here. The croissant is his.</p>
           </div>
         </div>
-        <p className="max-w-xl text-base">Small-group bike rides and walking tours with a local point of view.</p>
+        <p className="max-w-xl text-base">Paris by bike and on foot, with local guides and stories worth stopping for.</p>
         <p>
           <a className="font-medium text-zinc-800 underline decoration-amber-300 underline-offset-4" href="mailto:info@realparis.tours">
             info@realparis.tours
           </a>
         </p>
         <p><Link href="/why-book-direct" className="font-medium text-zinc-800 underline decoration-amber-300 underline-offset-4">Why book direct?</Link></p>
+        <p><Link href="/guides/register" className="font-medium text-zinc-800 underline decoration-amber-300 underline-offset-4">Register as a guide</Link></p>
         <p><Link href="/image-credits" className="font-medium text-zinc-800 underline decoration-amber-300 underline-offset-4">Photography & image credits</Link></p>
         <p className="font-label text-[11px] uppercase">© {new Date().getFullYear()} Real Paris Tours</p>
       </div>

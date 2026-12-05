@@ -6,7 +6,7 @@
     "priceEur": 45,
     "groupSize": "Max 10 guests",
     "neighborhood": "Paris Center",
-    "description": "Paris makes sense on a bicycle. Instead of spending the day underground or watching the city pass through a bus window, ride between its great landmarks with a guide who can explain how they fit together. From the Île Saint-Louis and Notre-Dame to the Louvre, the Tuileries and the Eiffel Tower, we follow the Seine and cross some of the city's most beautiful bridges. Expect stories of kings, revolutions and the Paris that grew around them, with time to stop, look and ask questions.",
+    "description": "On a map, Notre-Dame, the Louvre and the Eiffel Tower look like separate outings. On a bike, you can see how the river ties them together. We ride through the historic centre and along the Seine, stopping to look at the bridges, gardens and public squares that give this stretch of Paris its shape.\n\nAround Notre-Dame, we talk about medieval builders and an island at the heart of a growing city. At the Louvre and Tuileries, the story turns to royal power and who got to use these spaces as Paris changed. Further west the bridges and the Eiffel Tower open up a different Paris altogether. This is an outdoor ride: the pleasure is seeing how the places fit together and finishing with a much better sense of where you are.",
     "highlights": [
       "Île Saint-Louis, Notre-Dame and the historic heart of Paris",
       "The Louvre, Tuileries and Place de la Concorde",
@@ -14,20 +14,19 @@
       "École Militaire, Les Invalides and the Musée d’Orsay exterior"
     ],
     "coverImage": "/images/curated/paris-highlights.webp",
-    "summary": "See the Paris you came for, with time to enjoy it. A small-group ride linking the city's great landmarks, bridges and riverside streets.",
+    "summary": "Follow the Seine from medieval Paris to its great monuments on a three-hour ride with a local guide.",
     "departureTime": "09:00",
     "format": "bike",
     "practicalInfo": [
       {
-        "title": "Departure",
-        "text": "09:00 Paris local time on selected dates. Contact us to confirm your preferred day."
-      },
-      {
         "title": "Before you ride",
-        "text": "Ask us about bicycle fit, riding confidence, equipment and any access needs before arranging your tour."
+        "text": "Let us know if you have questions about bicycle fit or accessibility."
       }
     ],
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "galleryImages": [
+      "/images/editorial/bike-rivoli.webp"
+    ]
   },
   {
     "slug": "versailles-walking-tour",
@@ -60,7 +59,7 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published",
+    "publicationStatus": "hidden",
     "coverImage": "/images/curated/versailles-gardens.webp",
     "historicalImages": [
       {
@@ -101,7 +100,7 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published",
+    "publicationStatus": "hidden",
     "coverImage": "/images/curated/louvre-palace.webp"
   },
   {
@@ -146,8 +145,8 @@
     "priceEur": null,
     "groupSize": "Group size on request",
     "neighborhood": "Montmartre",
-    "summary": "Artists, cabarets and hillside streets: explore the neighbourhood behind one of Paris’s most familiar views.",
-    "description": "Montmartre has been a village, a place of entertainment and a home to artists trying to make a living. Walk its slopes with a guide to connect those different lives of the neighbourhood. Around the Moulin Rouge, the story starts with performance and nightlife; further up, smaller streets lead into the world of studios, cafés and painters. Place du Tertre and the exterior of Sacré-Cœur belong in that story too, alongside the corners that are easiest to miss when you follow the crowds straight to the top.",
+    "summary": "Walk uphill from the cabaret district through artists’ streets and see Montmartre beyond the view from Sacré-Cœur.",
+    "description": "Montmartre looks like a village in the middle of Paris, but the hill has made a living in all sorts of ways. The Moulin Rouge is a good place to start the story: who came for a night out, who worked on the stage and how the cabarets made a name for the neighbourhood. Up the slope, smaller streets bring the story closer to the artists, cafés and studio life that shaped its reputation.\n\nPlace du Tertre and the exterior of Sacré-Cœur are part of the walk, but the view isn’t the whole point. Look back at the streets you’ve just climbed and you’ll see why a single postcard never quite captures Montmartre. Expect slopes, cobbles and some steps; tell us if a gentler route would suit you better.",
     "highlights": [
       "Moulin Rouge exterior and the history of the cabarets",
       "Artists’ streets and the area around Place du Tertre",
@@ -156,11 +155,7 @@
     "practicalInfo": [
       {
         "title": "Walking",
-        "text": "Montmartre is hilly, with cobbles and steps. Let us know about mobility needs so the guide can discuss an alternative route."
-      },
-      {
-        "title": "What the outline covers",
-        "text": "This is a neighbourhood walk. Basilica interiors, dome access, cabaret shows, food and drink are not included in the outline."
+        "text": "Montmartre is hilly, with cobbles and steps. Let us know if you’d prefer a gentler route."
       }
     ],
     "onRequest": true,
@@ -170,8 +165,11 @@
       {
         "src": "/images/curated/atget-rue-lepic-1925.webp",
         "caption": "Eugène Atget, Rue Lepic, 1925. Historical photograph.",
-        "context": "Atget’s view offers another way to look at Montmartre: a street, its windmill and the traces of everyday life. It is an archival image, rather than a promise that the scene survives unchanged."
+        "context": "Atget captures everyday life on Rue Lepic, with the windmill above the street."
       }
+    ],
+    "galleryImages": [
+      "/images/editorial/montmartre-abreuvoir.webp"
     ]
   },
   {
@@ -181,7 +179,7 @@
     "priceEur": null,
     "groupSize": "Group size on request",
     "neighborhood": "Canal Saint-Martin & La Villette",
-    "description": "Paris has a working waterfront as well as a famous river. This walk follows the canals through neighbourhoods shaped by trade, migration and the people who live here now. Start with the locks and iron footbridges of Canal Saint-Martin, then head towards the Bassin de la Villette and the Canal de l’Ourcq. Along the way, look at how warehouses and waterside streets have changed, where people gather and what survives of the city’s industrial past. It is a chance to slow down, ask questions and see a Paris that carries on beyond the monuments.",
+    "description": "Leave the Seine behind and follow a waterway most first-time visitors never see. Canal Saint-Martin is full of small things worth noticing: an iron footbridge, a lock gate, a street that suddenly opens up at the water. As the route heads north-east towards the Bassin de la Villette and the Canal de l’Ourcq, narrow banks give way to a broad basin and the neighbourhood takes on a different scale.\n\nThe canals once carried goods through a working city. Today people gather along banks built for boats and trade. At La Villette, the Rotonde and a painting of Charles X entering Paris open a window onto the old edge of the city. This is a walk about how places change, and what you can still see if someone shows you where to look.",
     "highlights": [
       "Canal Saint-Martin’s locks and footbridges",
       "The Bassin de la Villette and Rotonde exterior",
@@ -189,19 +187,16 @@
     ],
     "coverImage": "/images/curated/canal-saint-martin.webp",
     "galleryImages": [
-      "/images/curated/villette-rotonde.webp"
+      "/images/curated/villette-rotonde.webp",
+      "/images/editorial/canal-saint-martin-lock.webp"
     ],
-    "summary": "Follow the water into a different Paris: locks, footbridges, neighbourhood life and the wide-open Bassin de la Villette.",
+    "summary": "Follow the locks and footbridges of Canal Saint-Martin to the Bassin de la Villette and Canal de l’Ourcq.",
     "format": "walk",
     "onRequest": true,
     "practicalInfo": [
       {
-        "title": "Route",
-        "text": "The exact stretch of canal and finishing point will be confirmed with your guide. This is a walking tour, not a canal cruise."
-      },
-      {
         "title": "Walking",
-        "text": "Expect an outdoor walk with waterside paths, street crossings and some uneven surfaces. Tell us about access needs when enquiring."
+        "text": "An outdoor walk along canals and neighbourhood streets, with some uneven paths."
       }
     ],
     "publicationStatus": "published",
@@ -222,8 +217,8 @@
     "priceEur": null,
     "groupSize": "Group size on request",
     "neighborhood": "Île de la Cité & Left Bank",
-    "summary": "From the island at the heart of Paris to the streets of students, booksellers and Left Bank life.",
-    "description": "Begin with the island where the history of Paris comes into focus, then cross to a neighbourhood shaped by study, argument and the written word. Around Notre-Dame, the river and the old university streets, your guide links the medieval city to the Paris you see today. The walk moves through the Latin Quarter towards the Panthéon area, with room for stories of education, belief and public life. It is a way to understand the centre on foot without trying to turn every stop into another ticketed attraction.",
+    "summary": "Cross from Notre-Dame and the old island to the university streets, bookshops and big ideas of the Left Bank.",
+    "description": "Begin on the Île de la Cité, where the river makes the geography of early Paris unusually easy to read. From outside Notre-Dame, look at how a medieval cathedral shaped the streets and public life around it. Then cross to the Left Bank, where the story becomes less about a single monument and more about the people who came here to study, teach, publish and argue.\n\nOld university streets and bookshops sit in the shadow of grand buildings such as the Panthéon. The route brings those everyday and monumental sides together: what it meant to belong to the university world, why books mattered here, and how Paris chose to remember its public figures. It’s an outdoor walk with time to ask questions.",
     "highlights": [
       "Île de la Cité and Notre-Dame exterior",
       "The Latin Quarter’s university and bookshop streets",
@@ -231,17 +226,16 @@
     ],
     "practicalInfo": [
       {
-        "title": "A walk through the neighbourhoods",
-        "text": "Notre-Dame, Sainte-Chapelle, the Conciergerie and the Panthéon are exterior stops only in this outline. Interior visits need a separately agreed itinerary and admission arrangements."
-      },
-      {
-        "title": "Route and access",
-        "text": "The start, finish and walking distance will be agreed with your guide. Tell us if you would like a shorter or more accessible route."
+        "title": "The route",
+        "text": "An outdoor walk through the historic centre. Ask us about shorter or more accessible routes."
       }
     ],
     "onRequest": true,
     "publicationStatus": "published",
-    "coverImage": "/images/curated/notre-dame-seine.webp"
+    "coverImage": "/images/curated/notre-dame-seine.webp",
+    "galleryImages": [
+      "/images/editorial/latin-quarter-saint-etienne.webp"
+    ]
   },
   {
     "slug": "marais-walking-tour",
@@ -252,8 +246,8 @@
     "priceEur": null,
     "groupSize": "Group size on request",
     "neighborhood": "Le Marais",
-    "summary": "Courtyards, Jewish history, grand townhouses and a neighbourhood that keeps finding new ways to be Parisian.",
-    "description": "In the Marais, grand façades sit a few streets from small shops, busy cafés and places shaped by generations of Jewish life. Explore how the district changed from an aristocratic address to a neighbourhood of workshops, migration, preservation and new arrivals. Your guide connects Place des Vosges, the streets around Rue des Rosiers and the area’s historic townhouses with the people who used them. There is room for the present as well as the past: this is still a place to live, meet and spend an afternoon.",
+    "summary": "From the arcades of Place des Vosges to Rue des Rosiers, follow the people and trades that made the Marais.",
+    "description": "In the Marais, a grand townhouse façade and a busy shopfront can tell completely different stories about streets only a few minutes apart. We look at the deliberate symmetry of Place des Vosges, the scale of the old townhouses and, where open, courtyards whose quiet takes you by surprise.\n\nAround Rue des Rosiers, the history of Jewish life brings trade, migration and memory into focus. Elsewhere, the neighbourhood’s layers are visible in ordinary city life: how a shop uses an old building or how a public square changes when you step out of the traffic. You’ll leave with a way to read the Marais for yourself, not just a list of places you’ve passed.",
     "highlights": [
       "Place des Vosges and historic townhouse exteriors",
       "Rue des Rosiers and Jewish heritage",
@@ -261,17 +255,16 @@
     ],
     "practicalInfo": [
       {
-        "title": "Scope",
-        "text": "This is a history and neighbourhood walk, not a food-tasting package. Purchases, museum admission and private-building access are not included in the outline."
-      },
-      {
-        "title": "Access and timing",
-        "text": "Routes adapt to opening times, local activity and the needs of the group. Any courtyard access is subject to permission and opening."
+        "title": "Walking",
+        "text": "A neighbourhood history walk, with courtyards when open."
       }
     ],
     "onRequest": true,
     "publicationStatus": "published",
-    "coverImage": "/images/curated/place-des-vosges.webp"
+    "coverImage": "/images/curated/place-des-vosges.webp",
+    "galleryImages": [
+      "/images/editorial/marais-rue-des-rosiers.webp"
+    ]
   },
   {
     "slug": "orsay-museum-tour",
@@ -300,7 +293,7 @@
       }
     ],
     "onRequest": true,
-    "publicationStatus": "published",
+    "publicationStatus": "hidden",
     "coverImage": "/images/curated/orsay-hall.webp",
     "historicalImages": [
       {
@@ -318,8 +311,8 @@
     "priceEur": null,
     "groupSize": "Group size on request",
     "neighborhood": "Paris & beyond",
-    "summary": "Tell us what you want. We’ll make it happen—within reason.",
-    "description": "A first visit with a few must-sees? A family afternoon with more stops and fewer stairs? A particular artist, neighbourhood or chapter of history? Tell us what you are interested in, how much time you have and what would make the day work for your group. We will match the request with a suitable guide and suggest a route, pace and price. Keep it simple or combine a few ideas: the point is to build a day you want to have, with honest advice about what fits and what does not.",
+    "summary": "Tell us what you’re curious about and we’ll suggest an outdoor Paris itinerary that fits your group, pace and budget.",
+    "description": "Start with something you actually want to see or understand. It could be the architecture of one neighbourhood, the places behind a chapter of French history, or just a first day that leaves enough time to stop for lunch. If you’re travelling with children, have mobility needs or want to spend less time on your feet, say so at the start; it makes for a better route.\n\nSend your dates, group size, interests and the time you have. We’ll suggest what fits and agree the route, price and inclusions with you before you decide. Right now we’re planning outdoor itineraries around Paris.",
     "highlights": [
       "An itinerary shaped around your interests",
       "A pace and duration suited to your group",
@@ -327,16 +320,58 @@
     ],
     "practicalInfo": [
       {
-        "title": "Tell us the essentials",
-        "text": "Share your dates, group size, interests, time available, budget and any access needs. Let us know where you would like to start and finish."
+        "title": "Tell us what you like",
+        "text": "Share your dates, group size, interests, time available and budget."
       },
       {
-        "title": "Agree the plan",
-        "text": "We will propose what is practical and confirm the guide, route, price, admission and transport arrangements before you commit. Special access and unavailable tickets cannot be guaranteed."
+        "title": "Our current tours",
+        "text": "We’re currently offering outdoor itineraries around Paris."
       }
     ],
     "onRequest": true,
     "publicationStatus": "published",
-    "coverImage": "/images/curated/paris-pont-neuf.webp"
+    "coverImage": "/images/curated/paris-pont-neuf.webp",
+    "galleryImages": [
+      "/images/editorial/pont-neuf-sunset.webp"
+    ]
+  },
+  {
+    "slug": "notre-dame-cathedral-tour",
+    "title": "Notre-Dame: Inside the Cathedral",
+    "duration": "Around 1.5 hours",
+    "durationEstimate": true,
+    "format": "walk",
+    "priceEur": null,
+    "groupSize": "Small group · size to be confirmed",
+    "neighborhood": "Île de la Cité",
+    "summary": "Discover the architecture, art and extraordinary history of Notre-Dame, from its Gothic façade to the restored cathedral interior, with a licensed guide.",
+    "description": "Notre-Dame is more than a landmark: it is a record of centuries of Parisian history, craftsmanship and faith. Begin outside the cathedral, reading the stories carved into its portals and discovering how medieval builders transformed stone into an architecture of light. Inside, your guide introduces the soaring nave, stained glass and the artistic and spiritual traditions that have shaped the building. Explore the cathedral’s survival, the fire of 2019 and the restoration that made its reopening possible. The visit respects Notre-Dame as an active place of worship, with time to appreciate the building quietly.",
+    "highlights": [
+      "The Gothic façade, sculpted portals and medieval architecture",
+      "The nave, rose windows and stained glass",
+      "The 2019 fire, restoration and reopening of the cathedral",
+      "The cathedral’s continuing role in Parisian religious and cultural life"
+    ],
+    "practicalInfo": [
+      {
+        "title": "Admission",
+        "text": "Entry to Notre-Dame is free. The tour price covers the licensed guide and required audio headsets."
+      },
+      {
+        "title": "Timing",
+        "text": "Around 90 minutes, including the exterior and up to an hour inside."
+      },
+      {
+        "title": "What to wear",
+        "text": "Cover shoulders, midriff and thighs; men should remove hats inside."
+      },
+      {
+        "title": "The visit",
+        "text": "Cathedral interior and exterior; the towers are not included."
+      }
+    ],
+    "onRequest": true,
+    "publicationStatus": "hidden",
+    "coverImage": "/images/curated/notre-dame-seine.webp"
   }
 ]

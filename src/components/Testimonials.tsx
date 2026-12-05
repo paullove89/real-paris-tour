@@ -1,15 +1,15 @@
 const feedbackPrinciples = [
   {
-    title: "Every guest has a voice",
-    copy: "We welcome feedback whether your experience was wonderful, disappointing or somewhere in between. Contact us directly to tell us how it went.",
+    title: "Tell us how it went",
+    copy: "Tell us what you loved and what we could have done better. We want to hear both.",
   },
   {
-    title: "Problems help us improve",
-    copy: "We listen to guests and guides, look for underlying causes and improve how tours are organised. Safety and conduct concerns receive appropriate attention.",
+    title: "Fix what went wrong",
+    copy: "An unclear meeting point or a rushed route is worth fixing. We listen to guests and guides before deciding what needs to change.",
   },
   {
-    title: "Guides focus on guests",
-    copy: "We do not allocate work or award bonuses based on five-star review counts. Good guiding starts with time and attention for the people on the tour.",
+    title: "No chasing stars",
+    copy: "We don’t tie shifts or bonuses to five-star reviews. A guide’s attention belongs with the people in front of them.",
   },
 ];
 

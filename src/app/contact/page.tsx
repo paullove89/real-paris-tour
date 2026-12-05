@@ -4,15 +4,15 @@ import { TourEnquiry } from "@/components/TourEnquiry";
 
 export const metadata: Metadata = {
   title: "Contact | Real Paris Tours",
-  description: "Contact Real Paris Tours for private tours, custom requests, and support.",
+  description: "Ask Real Paris Tours about the routes we’re preparing, or tell us what you’d like to see.",
 };
 
 export default function ContactPage() {
   return (
     <section className="py-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl font-bold tracking-tight text-zinc-900">Contact</h1>
-        <p className="mt-3 text-zinc-600">Questions or private tour requests? Send us a message.</p>
+        <h1 className="text-4xl font-bold tracking-tight text-zinc-900">Let’s talk about your visit</h1>
+        <p className="mt-3 text-zinc-600">Not sure which tour would suit you? Tell us when you’ll be in Paris, how many are coming and what you’d like to see. We’re not taking bookings yet.</p>
         <p className="mt-2 text-zinc-700">
           Prefer email? Reach us at{" "}
           <a className="font-semibold text-zinc-900 underline decoration-amber-300 underline-offset-4" href="mailto:info@realparis.tours">

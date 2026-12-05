@@ -14,7 +14,7 @@ export default function ImageCreditsPage() {
         <p className="font-label text-sm uppercase text-zinc-600">The people behind the pictures</p>
         <h1 className="mt-3 text-5xl uppercase leading-none text-zinc-900 sm:text-6xl">Photography & image credits</h1>
         <p className="mt-5 max-w-3xl text-lg leading-7 text-zinc-700">
-          Our collection brings together photographs of Paris and historical images. Each image below links to its source and stated reuse licence. Historical scenes are identified as such; they do not represent current conditions or guarantee that a work will be on display during a tour.
+          Here are the photographs and historical images we use, with their creators, sources and reuse licences.
         </p>
         <div className="mt-10 space-y-6">
           {media.map((asset) => (

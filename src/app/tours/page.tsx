@@ -4,7 +4,7 @@ import { tours } from "@/data/tours";
 
 export const metadata: Metadata = {
   title: "Tours | Real Paris Tours",
-  description: "Explore Paris bike and walking tours, the Louvre, Orsay, Versailles and custom tours with Real Paris Tours.",
+  description: "Explore outdoor Paris bike rides, neighbourhood walks and private tours with Real Paris Tours.",
 };
 
 export default function ToursPage() {
@@ -12,9 +12,9 @@ export default function ToursPage() {
     <section className="py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <p className="font-label text-[11px] uppercase text-zinc-500">Tours</p>
-        <h1 className="mt-2 text-6xl uppercase leading-none text-zinc-900">Find your tour</h1>
+        <h1 className="mt-2 text-6xl uppercase leading-none text-zinc-900">Paris by bike and on foot</h1>
         <p className="mt-3 max-w-2xl text-zinc-600">
-          The classics, the neighbourhoods and a little further afield. Choose a tour below or ask us to build one around you. Contact us for dates, prices and arrangements.
+          Ride the Seine for the big picture, or pick a neighbourhood and spend a little longer there. These are the outdoor tours we’re preparing for launch. You can ask about a route or tell us what you’d like to see on a private outing.
         </p>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {tours.map((tour) => (

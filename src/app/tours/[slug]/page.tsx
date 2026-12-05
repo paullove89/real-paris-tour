@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: TourDetailPageProps): Promise
 
   return {
     title: `${tour.title} | Real Paris Tours`,
-    description: tour.description,
+    description: tour.summary ?? tour.description,
   };
 }
 
@@ -52,7 +52,9 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
             dangerouslySetInnerHTML={{ __html: tour.descriptionHtml }}
           />
         ) : (
-          <p className="mt-4 max-w-3xl text-lg leading-7 text-zinc-700">{tour.description}</p>
+          <div className="mt-4 max-w-3xl space-y-4 text-lg leading-7 text-zinc-700">
+            {tour.description.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
         )}
 
         {tour.coverImage ? (
@@ -81,7 +83,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
         </div>
 
         {tour.departureTime ? (
-          <p className="mt-4 text-zinc-700"><strong>Departure:</strong> {tour.departureTime} (Paris local time), on available dates.</p>
+          <p className="mt-4 text-zinc-700"><strong>Departure:</strong> {tour.departureTime} (Paris local time), planned for selected dates.</p>
         ) : null}
 
         <h2 className="mt-8 text-4xl uppercase leading-none text-zinc-900">Highlights</h2>

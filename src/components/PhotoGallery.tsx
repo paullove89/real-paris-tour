@@ -6,9 +6,9 @@ export function PhotoGallery() {
     <section className="border-y-2 border-zinc-300 bg-[linear-gradient(180deg,_#f3ead3_0%,_#efe5c8_100%)] py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <p className="font-label text-[11px] uppercase text-zinc-500">Field notes</p>
-        <h2 className="mt-2 text-5xl uppercase leading-none text-zinc-900">From the route</h2>
+        <h2 className="mt-2 text-5xl uppercase leading-none text-zinc-900">A closer look</h2>
         <p className="mt-3 max-w-3xl text-zinc-600">
-          A glimpse of the places we explore: palace gardens, great museums and neighbourhood streets worth slowing down for.
+          The river, the canals and the streets between them. Here’s what you might notice when there’s time to stop.
         </p>
         <div className="mt-8 columns-1 gap-4 sm:columns-2 lg:columns-3">
           {walkGallery.map((photo) => (
