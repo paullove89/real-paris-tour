@@ -3,10 +3,10 @@ import { TourPhoto } from "@/components/TourPhoto";
 
 export function PhotoGallery() {
   return (
-    <section className="border-y-2 border-zinc-300 bg-[linear-gradient(180deg,_#f3ead3_0%,_#efe5c8_100%)] py-16">
+    <section className="border-y-2 border-zinc-300 bg-[linear-gradient(180deg,_#f3ead3_0%,_#efe5c8_100%)] py-10 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <p className="font-label text-[11px] uppercase text-zinc-500">Field notes</p>
-        <h2 className="mt-2 text-5xl uppercase leading-none text-zinc-900">A closer look</h2>
+        <h2 className="mt-2 text-4xl uppercase sm:text-5xl leading-none text-zinc-900">A closer look</h2>
         <p className="mt-3 max-w-3xl text-zinc-600">
           The river, the canals and the streets between them. Here’s what you might notice when there’s time to stop.
         </p>

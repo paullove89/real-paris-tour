@@ -38,14 +38,46 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
   }
 
   return (
-    <section className="py-16">
+    <section className="py-8 sm:py-14">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <p className="font-label text-[11px] uppercase text-amber-700">{tour.neighborhood}</p>
-        <h1 className="mt-2 text-6xl uppercase leading-none text-zinc-900">{tour.title}</h1>
-        {tour.onRequest ? (
-          <p className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-zinc-800">Contact us for dates, prices and the right guide for your visit. Tickets, transport and any extras will be agreed before confirmation.</p>
+        <h1 className="mt-2 text-[clamp(2.45rem,9vw,4rem)] uppercase leading-[1.03] text-zinc-900">{tour.title}</h1>
+        {tour.summary ? <p className="mt-3 max-w-2xl text-xl leading-snug text-zinc-700">{tour.summary}</p> : null}
+        <div className="mt-5 grid grid-cols-3 gap-1.5 rounded-xl border border-zinc-300 bg-zinc-50 p-2 sm:gap-3 sm:p-3">
+          <p className="rounded-2xl border border-zinc-200 bg-white/70 p-2 text-sm sm:p-3 text-zinc-700">
+            <span className="font-label block text-[10px] uppercase text-zinc-500">{tour.durationEstimate ? "Typical duration" : "Duration"}</span>
+            <span className="mt-1 block font-semibold">{tour.duration}</span>
+          </p>
+          <p className="rounded-2xl border border-zinc-200 bg-white/70 p-2 text-sm sm:p-3 text-zinc-700">
+            <span className="font-label block text-[10px] uppercase text-zinc-500">Price</span>
+            <span className="mt-1 block font-semibold">{formatTourPriceEur(tour.priceEur)}</span>
+          </p>
+          <p className="rounded-2xl border border-zinc-200 bg-white/70 p-2 text-sm sm:p-3 text-zinc-700">
+            <span className="font-label block text-[10px] uppercase text-zinc-500">Group</span>
+            <span className="mt-1 block font-semibold">{tour.groupSize}</span>
+          </p>
+        </div>
+
+        {tour.departureTime ? (
+          <p className="mt-4 text-zinc-700"><strong>Planned start:</strong> {tour.departureTime} (Paris local time), on selected dates.</p>
         ) : null}
-        <p className="mt-3 text-zinc-600">Prices and tour details are provisional. Contact us to confirm arrangements; an enquiry does not reserve places.</p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link href={getPrimaryBookingUrl(tour.slug)} className="inline-flex min-h-11 items-center rounded-full bg-[#305135] px-5 py-2 font-bold text-white hover:bg-[#243d28]">{tour.format === "custom" ? "Tell us what you have in mind" : "Ask about this tour"}</Link>
+          <span className="text-sm text-zinc-700">Preview only. No bookings yet.</span>
+        </div>
+
+        {tour.coverImage ? (
+          <TourPhoto
+            src={tour.coverImage}
+            className="mt-6"
+            imageClassName="h-52 w-full rounded-[1.5rem] border-2 border-zinc-300 object-cover sm:h-96"
+            sizes="(min-width: 900px) 830px, 95vw"
+            loading="eager"
+          />
+        ) : null}
+
+        <h2 className="mt-8 text-3xl uppercase leading-none text-zinc-900 sm:text-4xl">What to expect</h2>
         {tour.descriptionHtml ? (
           <div
             className="mt-4 max-w-3xl text-lg leading-7 text-zinc-700 [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mb-2"
@@ -56,35 +88,6 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
             {tour.description.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         )}
-
-        {tour.coverImage ? (
-          <TourPhoto
-            src={tour.coverImage}
-            className="mt-6"
-            imageClassName="h-72 w-full rounded-[2rem] border-2 border-zinc-300 object-cover sm:h-96"
-            sizes="(min-width: 900px) 830px, 95vw"
-            loading="eager"
-          />
-        ) : null}
-
-        <div className="mt-6 grid gap-3 rounded-[2rem] border-2 border-zinc-300 bg-zinc-50 p-4 sm:grid-cols-3">
-          <p className="rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm text-zinc-700">
-            <span className="font-label block text-[10px] uppercase text-zinc-500">{tour.durationEstimate ? "Typical duration" : "Duration"}</span>
-            <span className="mt-1 block font-semibold">{tour.duration}</span>
-          </p>
-          <p className="rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm text-zinc-700">
-            <span className="font-label block text-[10px] uppercase text-zinc-500">Price</span>
-            <span className="mt-1 block font-semibold">{formatTourPriceEur(tour.priceEur)}</span>
-          </p>
-          <p className="rounded-2xl border border-zinc-200 bg-white/70 p-3 text-sm text-zinc-700">
-            <span className="font-label block text-[10px] uppercase text-zinc-500">Group</span>
-            <span className="mt-1 block font-semibold">{tour.groupSize}</span>
-          </p>
-        </div>
-
-        {tour.departureTime ? (
-          <p className="mt-4 text-zinc-700"><strong>Departure:</strong> {tour.departureTime} (Paris local time), planned for selected dates.</p>
-        ) : null}
 
         <h2 className="mt-8 text-4xl uppercase leading-none text-zinc-900">Highlights</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-zinc-700">

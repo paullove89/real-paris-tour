@@ -41,6 +41,20 @@ section {
   position: relative;
 }
 
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 3px solid #583c69;
+  outline-offset: 3px;
+}
+
+#main-content {
+  scroll-margin-top: 7rem;
+}
+
+@media (max-width: 1023px) {
+  #main-content { scroll-margin-top: 0; }
+}
+
+
 h1,
 h2,
 h3,

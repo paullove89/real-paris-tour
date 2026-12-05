@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="py-16">
+    <section className="py-10 sm:py-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl font-bold tracking-tight text-zinc-900">Let’s talk about your visit</h1>
         <p className="mt-3 text-zinc-600">Not sure which tour would suit you? Tell us when you’ll be in Paris, how many are coming and what you’d like to see. We’re not taking bookings yet.</p>

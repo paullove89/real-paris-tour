@@ -40,7 +40,7 @@ export default function RootLayout({
         className={`${bodyFont.variable} ${displayFont.variable} ${labelFont.variable} min-h-screen bg-white text-zinc-900 antialiased`}
       >
         <Navbar />
-        <main>{children}</main>
+        <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
       </body>
     </html>

@@ -3,6 +3,7 @@ import { GuideSpotlight } from "@/components/GuideSpotlight";
 import { Hero } from "@/components/Hero";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { Testimonials } from "@/components/Testimonials";
+import { StoryLinks } from "@/components/StoryLinks";
 import { TourCard } from "@/components/TourCard";
 import Link from "next/link";
 import { tours } from "@/data/tours";
@@ -15,18 +16,19 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <section className="py-16">
+      <StoryLinks />
+      <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-label text-[11px] uppercase text-zinc-500">Tours in the works</p>
-              <h2 className="mt-2 text-5xl uppercase leading-none text-zinc-900">{programHeadline}</h2>
+              <h2 className="mt-2 text-4xl uppercase sm:text-5xl leading-none text-zinc-900">{programHeadline}</h2>
             </div>
             <p className="max-w-xl text-lg text-zinc-700">
               Get your bearings on two wheels, spend a morning in one neighbourhood, or tell us what you’d like to see.
             </p>
           </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
             {featuredTours.map((tour) => (
               <TourCard key={tour.slug} tour={tour} />
             ))}

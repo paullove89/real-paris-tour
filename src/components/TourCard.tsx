@@ -25,7 +25,7 @@ export function TourCard({ tour }: TourCardProps) {
         : tour.description;
 
   return (
-    <article className="relative flex h-full flex-col rounded-[2rem] border-2 border-zinc-300 bg-[rgba(255,250,239,0.92)] p-5 shadow-[0_12px_30px_rgba(84,73,34,0.12)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(84,73,34,0.18)]">
+    <article className="relative flex h-full min-w-0 flex-col rounded-[2rem] border-2 border-zinc-300 bg-[rgba(255,250,239,0.92)] p-4 sm:p-5 shadow-[0_12px_30px_rgba(84,73,34,0.12)] transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(84,73,34,0.18)]">
       {tour.onRequest && (
         <p className="font-label mb-3 w-fit rounded-full bg-amber-100 px-4 py-2 text-sm uppercase text-amber-900">Dates on request</p>
       )}
@@ -42,8 +42,8 @@ export function TourCard({ tour }: TourCardProps) {
         {tour.neighborhood}
       </p>
       <div className="mt-4 flex items-center gap-3">
-        <h3 className="font-display flex-1 text-3xl uppercase leading-none text-zinc-900">{tour.title}</h3>
-        <BrandArt art={tourPidge[tour.slug] ?? "croissant"} decorative className="h-16 w-16 shrink-0" />
+        <h3 className="font-display min-w-0 flex-1 break-words text-[clamp(1.55rem,7vw,1.875rem)] uppercase leading-none text-zinc-900">{tour.title}</h3>
+        <BrandArt art={tourPidge[tour.slug] ?? "croissant"} decorative className="h-12 w-12 shrink-0 sm:h-16 sm:w-16" />
       </div>
       <p className="mt-3 text-base leading-6 text-zinc-700">{summaryText}</p>
       <div className="mt-5 grid grid-cols-2 gap-3 text-sm text-zinc-700">
@@ -59,7 +59,7 @@ export function TourCard({ tour }: TourCardProps) {
       <p className="font-label mt-4 text-[11px] uppercase text-zinc-600">{tour.departureTime ? `${tour.departureTime} · ` : ""}{tour.groupSize}</p>
       <Link
         href={`/tours/${tour.slug}`}
-        className="font-label mt-5 inline-flex w-fit rounded-full bg-zinc-900 px-4 py-2.5 text-sm uppercase text-white transition hover:bg-zinc-700"
+        className="font-label mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-zinc-900 px-4 py-2.5 text-sm uppercase text-white transition hover:bg-zinc-700"
       >
         View details
       </Link>

@@ -2,11 +2,11 @@ import Link from "next/link";
 
 export function GuideSpotlight() {
   return (
-    <section className="py-16">
+    <section className="py-10 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-[2rem] border-2 border-zinc-300 bg-white/70 p-6 lg:p-8">
           <p className="font-label text-[11px] uppercase text-amber-700">Why we do it differently</p>
-          <h2 className="mt-2 max-w-4xl text-5xl uppercase leading-none text-zinc-900">
+          <h2 className="mt-2 max-w-4xl text-4xl uppercase sm:text-5xl leading-none text-zinc-900">
             A better tour starts with the guide
           </h2>
           <div className="mt-6 grid gap-6 lg:grid-cols-[1.3fr_0.9fr]">

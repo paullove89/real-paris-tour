@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ImageCreditsPage() {
   return (
-    <section className="py-16">
+    <section className="py-10 sm:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <p className="font-label text-sm uppercase text-zinc-600">The people behind the pictures</p>
         <h1 className="mt-3 text-5xl uppercase leading-none text-zinc-900 sm:text-6xl">Photography & image credits</h1>
