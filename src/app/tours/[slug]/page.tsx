@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getMediaByPath } from "@/data/media";
 import { getPrimaryBookingUrl } from "@/data/booking";
 import { TourPhoto } from "@/components/TourPhoto";
 import { formatTourPriceEur, getTourBySlug, tours } from "@/data/tours";
@@ -36,6 +37,18 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
   if (!tour) {
     notFound();
   }
+
+  const seenImages = new Set([tour.coverImage]);
+  const historicalImages = (tour.historicalImages ?? []).filter(({ src }) => {
+    if (seenImages.has(src)) return false;
+    seenImages.add(src);
+    return true;
+  });
+  const galleryImages = (tour.galleryImages ?? []).filter((src) => {
+    if (seenImages.has(src)) return false;
+    seenImages.add(src);
+    return true;
+  });
 
   return (
     <section className="py-8 sm:py-14">
@@ -73,6 +86,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
             className="mt-6"
             imageClassName="h-52 w-full rounded-[1.5rem] border-2 border-zinc-300 object-cover sm:h-96"
             sizes="(min-width: 900px) 830px, 95vw"
+            caption={getMediaByPath(tour.coverImage)?.title}
             loading="eager"
           />
         ) : null}
@@ -96,6 +110,29 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
           ))}
         </ul>
 
+        {galleryImages.length > 0 ? (
+          <section aria-labelledby="tour-gallery-title" className="mt-10 border-t border-zinc-300 pt-7 sm:mt-12">
+            <h2 id="tour-gallery-title" className="text-3xl uppercase leading-none text-zinc-900 sm:text-4xl">
+              {tour.format === "custom" ? "Ideas for your route" : "In pictures"}
+            </h2>
+            <p className="mt-2 text-base text-zinc-600">
+              {tour.format === "custom" ? "A few places to start planning. We’ll shape the route around you." : "Views from the area. Exact stops can vary on the day."}
+            </p>
+            <div className="mt-5 grid gap-5 sm:grid-cols-2 sm:gap-6">
+              {galleryImages.map((src) => (
+                <TourPhoto
+                  key={src}
+                  src={src}
+                  className="overflow-hidden rounded-[1.5rem] border border-zinc-300 bg-white/70 pb-3 [&_figcaption]:px-3"
+                  imageClassName="aspect-[3/2] w-full border-b border-zinc-200 object-cover"
+                  sizes="(min-width: 900px) 410px, (min-width: 640px) 46vw, 92vw"
+                  caption={getMediaByPath(src)?.title}
+                />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {tour.practicalInfo?.length ? (
           <div className="mt-8 rounded-[2rem] border-2 border-zinc-300 bg-zinc-50 p-6">
             <h2 className="text-4xl uppercase leading-none text-zinc-900">Good to know</h2>
@@ -110,24 +147,11 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
           </div>
         ) : null}
 
-        {tour.galleryImages?.length ? (
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {tour.galleryImages.map((image) => (
-              <TourPhoto
-                key={image}
-                src={image}
-                imageClassName="h-56 w-full rounded-[1.75rem] border-2 border-zinc-300 object-cover"
-                sizes="(min-width: 640px) 400px, 90vw"
-              />
-            ))}
-          </div>
-        ) : null}
-
-        {tour.historicalImages?.length ? (
+        {historicalImages.length > 0 ? (
           <section className="mt-10">
             <h2 className="text-4xl uppercase leading-none text-zinc-900">Paris through time</h2>
             <div className="mt-6 space-y-8">
-              {tour.historicalImages.map((item) => (
+              {historicalImages.map((item) => (
                 <div key={item.src} className="rounded-[2rem] border-2 border-zinc-300 bg-zinc-50 p-4 sm:p-6">
                   <TourPhoto src={item.src} imageClassName="max-h-[42rem] h-auto w-full rounded-2xl object-contain" sizes="(min-width: 900px) 780px, 90vw" caption={item.caption} />
                   <p className="mt-4 text-lg leading-7 text-zinc-700">{item.context}</p>

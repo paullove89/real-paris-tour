@@ -25,7 +25,10 @@
     ],
     "publicationStatus": "published",
     "galleryImages": [
-      "/images/editorial/bike-rivoli.webp"
+      "/images/editorial/bike-rivoli.webp",
+      "/images/gallery/bike-dome-invalides.webp",
+      "/images/gallery/bike-ecole-militaire.webp",
+      "/images/curated/louvre-palace.webp"
     ]
   },
   {
@@ -169,7 +172,9 @@
       }
     ],
     "galleryImages": [
-      "/images/editorial/montmartre-abreuvoir.webp"
+      "/images/editorial/montmartre-abreuvoir.webp",
+      "/images/gallery/montmartre-lapin-agile.webp",
+      "/images/gallery/montmartre-moulin-galette.webp"
     ]
   },
   {
@@ -188,7 +193,9 @@
     "coverImage": "/images/curated/canal-saint-martin.webp",
     "galleryImages": [
       "/images/curated/villette-rotonde.webp",
-      "/images/editorial/canal-saint-martin-lock.webp"
+      "/images/editorial/canal-saint-martin-lock.webp",
+      "/images/gallery/canals-bassin-villette.webp",
+      "/images/gallery/canals-pont-ourcq.webp"
     ],
     "summary": "Follow the locks and footbridges of Canal Saint-Martin to the Bassin de la Villette and Canal de l’Ourcq.",
     "format": "walk",
@@ -234,7 +241,9 @@
     "publicationStatus": "published",
     "coverImage": "/images/curated/notre-dame-seine.webp",
     "galleryImages": [
-      "/images/editorial/latin-quarter-saint-etienne.webp"
+      "/images/editorial/latin-quarter-saint-etienne.webp",
+      "/images/gallery/latin-place-dauphine.webp",
+      "/images/gallery/latin-place-sorbonne.webp"
     ]
   },
   {
@@ -263,7 +272,9 @@
     "publicationStatus": "published",
     "coverImage": "/images/curated/place-des-vosges.webp",
     "galleryImages": [
-      "/images/editorial/marais-rue-des-rosiers.webp"
+      "/images/editorial/marais-rue-des-rosiers.webp",
+      "/images/gallery/marais-hotel-sully.webp",
+      "/images/gallery/marais-hotel-sens.webp"
     ]
   },
   {
@@ -332,7 +343,9 @@
     "publicationStatus": "published",
     "coverImage": "/images/curated/paris-pont-neuf.webp",
     "galleryImages": [
-      "/images/editorial/pont-neuf-sunset.webp"
+      "/images/gallery/custom-palais-royal.webp",
+      "/images/gallery/custom-buttes-chaumont.webp",
+      "/images/gallery/custom-passage-panoramas.webp"
     ]
   },
   {

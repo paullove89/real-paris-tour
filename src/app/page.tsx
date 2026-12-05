@@ -1,7 +1,6 @@
 import { BookingCTA } from "@/components/BookingCTA";
 import { GuideSpotlight } from "@/components/GuideSpotlight";
 import { Hero } from "@/components/Hero";
-import { PhotoGallery } from "@/components/PhotoGallery";
 import { Testimonials } from "@/components/Testimonials";
 import { StoryLinks } from "@/components/StoryLinks";
 import { TourCard } from "@/components/TourCard";
@@ -36,7 +35,6 @@ export default function Home() {
           <Link href="/tours" className="font-label mt-8 inline-flex rounded-full bg-zinc-900 px-5 py-3 text-sm uppercase text-white transition hover:bg-zinc-700">Explore all tours</Link>
         </div>
       </section>
-      <PhotoGallery />
       <GuideSpotlight />
       <Testimonials />
       <BookingCTA />

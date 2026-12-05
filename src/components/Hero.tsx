@@ -45,16 +45,18 @@ export function Hero() {
             </div>
           </div>
         </div>
-        <div className="relative">
-          <div className="grid grid-cols-[90px_1fr] overflow-hidden rounded-[1.25rem] border-2 border-[#305135] bg-[#f1ead8] shadow-[0_12px_30px_rgba(36,71,44,0.15)] sm:grid-cols-1 sm:rounded-[2rem]">
-            <BrandArt art="logo" eager className="m-auto h-auto w-full max-w-[210px] p-2 sm:max-w-[300px] sm:p-4 lg:max-w-[420px]" />
-            <div className="bg-[#305135] px-3.5 py-3 text-white sm:px-6 sm:py-5">
-              <p className="font-label text-[10px] uppercase text-white/75">A local point of view</p>
-              <p className="mt-1 text-base leading-tight sm:mt-2 sm:text-lg sm:leading-6">Meet Pidge. Parisian. Opinionated. Very protective of his croissant.</p>
-              <p className="mt-3 hidden border-t border-white/20 pt-3 text-sm leading-6 text-white/90 sm:block">On a first visit? Start with the morning bike ride. Ready to slow down? Pick a neighbourhood and go on foot.</p>
+        <aside aria-labelledby="meet-pidge" className="self-center rounded-[1.4rem] border-2 border-[#305135] bg-[#305135] p-4 text-white shadow-[0_12px_30px_rgba(36,71,44,0.15)] sm:rounded-[2rem] sm:p-6">
+          <div className="grid grid-cols-[76px_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[112px_minmax(0,1fr)] sm:gap-5 lg:grid-cols-1 lg:justify-items-center lg:gap-5 lg:text-center">
+            <div className="flex aspect-square w-full max-w-[190px] items-center justify-center rounded-full border-2 border-[#dec9e4] bg-[#f7efdb] p-[9%]">
+              <BrandArt art="pidge" eager className="h-auto w-full object-contain" />
+            </div>
+            <div>
+              <p className="font-label text-[10px] uppercase tracking-wide text-white/85">The mascot</p>
+              <h2 id="meet-pidge" className="font-display mt-1 text-[1.7rem] uppercase leading-none sm:text-4xl">Meet Pidge</h2>
+              <p className="mt-1.5 text-base leading-tight sm:mt-2 sm:text-lg sm:leading-6">Parisian. Opinionated. Very protective of his croissant.</p>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   );

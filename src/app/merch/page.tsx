@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const ideas = [
   { name: "Postcards from the route", type: "Postcard idea", copy: "A small set of Paris views worth taking a second look at.", art: "canal", colour: "#dbccb0" },
-  { name: "Pidge stickers", type: "Sticker idea", copy: "Our pigeon and his croissant, in a size that could go on a notebook or a bike bottle.", art: "pidge", colour: "#dbc9e4" },
+  { name: "Pidge stickers", type: "Sticker idea", copy: "Our pigeon and his croissant, in a size that could go on a notebook or a bike bottle.", art: "croissant", colour: "#dbc9e4" },
 ] as const;
 
 export default function MerchPage() {
