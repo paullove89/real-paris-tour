@@ -51,14 +51,16 @@ export default function MerchPage() {
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {ideas.map((idea) => (
             <article key={idea.name} className="grid grid-cols-[90px_1fr] items-center gap-4 rounded-xl border border-zinc-300 bg-[#fff9eb] p-4 sm:grid-cols-[104px_1fr]">
-              <div className="grid aspect-square place-items-center rounded-lg" style={{ backgroundColor: idea.colour }}>
-                {idea.art === "music" ? (
+              <div className="grid aspect-square place-items-center overflow-hidden rounded-lg" style={{ backgroundColor: idea.colour }}>
+                {idea.art === "pidge" ? (
+                  <Image src={withBasePath("/images/merch/pidge-plush-v5.webp")} alt="Original v5 plush render: green Pidge in his beret, clutching a lilac croissant in his beak" width={800} height={800} className="h-full w-full object-contain" unoptimized />
+                ) : (
                   <svg viewBox="0 0 64 64" aria-hidden="true" className="h-14 w-14 text-[#583c69]">
                     <path d="M25 42V18l24-6v24M25 25l24-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                     <ellipse cx="19" cy="44" rx="8" ry="5" transform="rotate(-18 19 44)" fill="currentColor" />
                     <ellipse cx="43" cy="38" rx="8" ry="5" transform="rotate(-18 43 38)" fill="currentColor" />
                   </svg>
-                ) : <BrandArt art={idea.art} decorative className="h-16 w-16 object-contain" />}
+                )}
               </div>
               <div>
                 <p className="font-label text-[9px] uppercase text-amber-900">{idea.type}</p>
