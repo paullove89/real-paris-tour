@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMediaByPath } from "@/data/media";
-import { getPrimaryBookingUrl } from "@/data/booking";
+import { getPrimaryBookingUrl, pilotWalkSlug, walkingBookingPreview } from "@/data/booking";
 import { TourPhoto } from "@/components/TourPhoto";
 import { formatTourPriceEur, getTourBySlug, tours } from "@/data/tours";
 
@@ -38,6 +38,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
     notFound();
   }
 
+  const pilot = walkingBookingPreview && tour.slug === pilotWalkSlug;
   const seenImages = new Set([tour.coverImage]);
   const historicalImages = (tour.historicalImages ?? []).filter(({ src }) => {
     if (seenImages.has(src)) return false;
@@ -72,11 +73,11 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
         </div>
 
         {tour.departureTime ? (
-          <p className="mt-4 text-zinc-700"><strong>Planned start:</strong> {tour.departureTime} (Paris local time), on selected dates.</p>
+          <p className="mt-4 text-zinc-700"><strong>Planned start:</strong> {tour.departureTime} (Paris local time), on selected dates.{tour.format === "bike" ? " English only for now." : ""}</p>
         ) : null}
 
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Link href={getPrimaryBookingUrl(tour.slug)} className="inline-flex min-h-11 items-center rounded-full bg-[#305135] px-5 py-2 font-bold text-white hover:bg-[#243d28]">{tour.format === "custom" ? "Tell us what you have in mind" : "Ask about this tour"}</Link>
+          <Link href={getPrimaryBookingUrl(tour.slug)} className="inline-flex min-h-11 items-center rounded-full bg-[#305135] px-5 py-2 font-bold text-white hover:bg-[#243d28]">{pilot ? "Try the walk booking preview" : tour.format === "custom" ? "Tell us what you have in mind" : "Ask about this tour"}</Link>
           <span className="text-sm text-zinc-700">Preview only. No bookings yet.</span>
         </div>
 
@@ -166,7 +167,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
             href={getPrimaryBookingUrl(tour.slug)}
             className="font-label inline-flex rounded-full bg-zinc-900 px-5 py-3 text-sm uppercase text-white transition hover:bg-zinc-700"
           >
-            {tour.format === "custom" ? "Tell us what you have in mind" : "Enquire about this tour"}
+            {pilot ? "Try the walk booking preview" : tour.format === "custom" ? "Tell us what you have in mind" : "Enquire about this tour"}
           </Link>
         </div>
       </div>

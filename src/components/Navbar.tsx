@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { walkingBookingPreview } from "@/data/booking";
 import { BrandArt } from "@/components/BrandArt";
 import { MobileMenu } from "@/components/MobileMenu";
 
@@ -12,6 +13,7 @@ const otherLinks = [
   { href: "/tours", label: "Tours" },
   { href: "/merch", label: "Merch" },
   { href: "/faq", label: "FAQ" },
+  ...(walkingBookingPreview ? [{ href: "/book/", label: "Book a walk" }] : []),
   { href: "/contact", label: "Contact" },
 ];
 
