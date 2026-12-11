@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { BrandArt } from "@/components/BrandArt";
-import { TourPhoto } from "@/components/TourPhoto";
+import { PidgePostcards } from "./pidge-postcards";
 import { withBasePath } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -68,36 +68,24 @@ export default function MerchPage() {
             </article>
           ))}
         </div>
-        <article className="mt-4 rounded-[1.5rem] border border-zinc-300 bg-[#fff9eb] p-5 sm:p-7">
-          <p className="font-label text-[10px] uppercase text-amber-900">Three-card set</p>
-          <h2 className="mt-1 text-2xl">Postcards from the route</h2>
-          <p className="mt-2 text-zinc-700">A footbridge on Canal Saint-Martin, a quiet corner of the Marais and Notre-Dame from across the Seine. Three Paris views to send home.</p>
-          <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            {[
-              ["/images/curated/canal-saint-martin.webp", "Canal Saint-Martin"],
-              ["/images/curated/place-des-vosges.webp", "Place des Vosges"],
-              ["/images/curated/notre-dame-seine.webp", "Notre-Dame from the Seine"],
-            ].map(([src, caption]) => (
-              <div key={src} className="min-w-0 rounded-sm border border-[#d1c5a5] bg-white p-2.5 shadow-sm">
-                <TourPhoto src={src} caption={caption} imageClassName="aspect-[3/2] w-full object-cover" sizes="(min-width: 640px) 28vw, 88vw" />
-              </div>
-            ))}
-          </div>
-        </article>
+        <PidgePostcards />
 
         <article className="mt-4 rounded-[1.5rem] border border-zinc-300 bg-[#fff9eb] p-5 sm:p-7">
           <p className="font-label text-[10px] uppercase text-amber-900">Three-sticker sheet</p>
           <h2 className="mt-1 text-2xl">Pidge stickers</h2>
-          <p className="mt-2 text-zinc-700">Pidge with his croissant, over a coffee and down by the canal. Three little Pidges for a notebook, bottle or bike.</p>
-          <ul className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-[#e8d9ef] p-2 sm:gap-4 sm:p-4">
-            {([["croissant", "Croissant"], ["cafe", "Café"], ["canal", "Canal"]] as const).map(([art, label]) => (
-              <li key={art} className="flex min-w-0 flex-col items-center gap-2 text-center">
-                <div className="grid aspect-square w-full max-w-36 place-items-center rounded-[28%] border-2 border-white bg-[#f7efdb] p-2 shadow-sm sm:p-4">
-                  <BrandArt art={art} decorative className="h-full w-full object-contain" />
-                </div>
-                <span className="text-sm font-bold text-[#305135]">{label}</span>
-              </li>
-            ))}
+          <p className="mt-2 text-zinc-700">One grumpy pigeon, one 19e badge and one warning about his croissant.</p>
+          <ul className="mt-4 grid grid-cols-2 items-center gap-3 rounded-xl bg-[#e8d9ef] p-4 sm:grid-cols-3 sm:gap-6 sm:p-6">
+            <li className="mx-auto w-full max-w-36 -rotate-6">
+              <BrandArt art="pidge" className="h-auto w-full drop-shadow-[2px_0_0_white] drop-shadow-[-2px_0_0_white] drop-shadow-[0_3px_0_white]" />
+            </li>
+            <li className="mx-auto flex aspect-square w-full max-w-36 rotate-6 flex-col items-center justify-center rounded-full border-4 border-white bg-[#305135] p-2 text-center text-[#f1ead8] shadow">
+              <span className="font-label text-[10px] uppercase">Pidge</span>
+              <span className="font-display text-4xl leading-none sm:text-5xl">19e</span>
+              <span className="font-label text-[10px] uppercase">Paris</span>
+            </li>
+            <li className="col-span-2 mx-auto w-full max-w-48 -rotate-3 rounded-2xl border-4 border-white bg-[#f1ead8] p-2 text-center font-display text-base font-bold uppercase leading-tight text-[#305135] shadow sm:col-span-1 sm:p-3 sm:text-xl">
+              Ne touche pas<br />à mon croissant.
+            </li>
           </ul>
         </article>
         <Link href="/tours" className="mt-6 inline-flex min-h-11 items-center rounded-full border border-zinc-300 px-5 py-2 font-bold hover:bg-white">Back to the tours</Link>
