@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPrimaryBookingUrl } from "@/data/booking";
 import { TourPhoto } from "@/components/TourPhoto";
 import { formatTourPriceEur, type Tour } from "@/data/tours";
 
@@ -44,12 +45,10 @@ export function TourCard({ tour }: TourCardProps) {
         </p>
       </div>
       <p className="font-label mt-4 text-[11px] uppercase text-zinc-600">{tour.departureTime ? `${tour.departureTime} · ` : ""}{tour.groupSize}</p>
-      <Link
-        href={`/tours/${tour.slug}`}
-        className="font-label mt-5 inline-flex min-h-11 w-fit items-center rounded-full bg-zinc-900 px-4 py-2.5 text-sm uppercase text-white transition hover:bg-zinc-700"
-      >
-        View details
-      </Link>
+      <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
+        <Link href={getPrimaryBookingUrl(tour.slug)} aria-label={`Book ${tour.title}`} className="font-label inline-flex min-h-11 items-center rounded-full bg-zinc-900 px-4 py-2.5 text-sm uppercase text-white transition hover:bg-zinc-700">Book this tour</Link>
+        <Link href={`/tours/${tour.slug}/`} aria-label={`View details for ${tour.title}`} className="inline-flex min-h-11 items-center font-semibold text-[#305135] underline underline-offset-4">View details</Link>
+      </div>
     </article>
   );
 }

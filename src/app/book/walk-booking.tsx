@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import Link from "next/link";
-import { rehearse } from "./browser-rehearsal";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import type { BookingTour } from "@/data/booking";
+import { rehearse, tourStorageKey } from "./browser-rehearsal";
 
-type Config = { title:string; min:number; capacity:number; durationMinutes:number; priceCents:number; languages:Record<string,string> };
-type Walk = { id:string; startsAt:number; date:string; language:string; deadline:number; min:number; remaining:number; requested:number; priceCents:number;
+type Config = { min:number; capacity:number; priceCents:number|null; languages:Record<string,string> };
+type Walk = { id:string; startsAt:number; date:string; language:string; deadline:number; min:number; remaining:number; requested:number; priceCents:number|null;
  state:"forming"|"awaiting-guide"|"guide-assigned"|"cover"|"closed"|"withdrawn" };
 type Results = { config:Config; earliest:string; latest:string; walks:Walk[] };
 type Review = { walk?:Walk; date?:string; time?:string; quote?:{startsAt:number;deadline:number} };
@@ -19,9 +19,9 @@ const actions="flex flex-col gap-2 sm:flex-row sm:flex-wrap";
 const input="mt-1 block min-h-11 w-full min-w-0 max-w-full rounded-lg border border-zinc-400 bg-white px-2 py-2 text-base";
 const statuses={forming:"Forming", "awaiting-guide":"Waiting for a guide", "guide-assigned":"Guide assigned", cover:"Finding a replacement guide", closed:"Didn’t go ahead", withdrawn:"Withdrawn"};
 const generateCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,"0")).join("");
-const call = rehearse;
-
-export function WalkBooking(){
+export function WalkBooking({tour}:{tour:BookingTour}){
+  const call=useCallback(<T,>(endpoint:string,data?:unknown)=>rehearse<T>(tour,endpoint,data),[tour]);
+  const codeKey=tourStorageKey("rpt-public-rehearsal-code",tour.slug);
   const [language,setLanguage]=useState("en"),[party,setParty]=useState(2);
   const [arrive,setArrive]=useState(""),[leave,setLeave]=useState("");
   const [stay,setStay]=useState<{from:string;to:string}|null>(null),[editing,setEditing]=useState(true),[browse,setBrowse]=useState(false);
@@ -35,11 +35,11 @@ export function WalkBooking(){
     let mounted=true;
     async function readLast(){
       await Promise.resolve();
-      if(mounted){try{setSavedCode(localStorage.getItem("rpt-public-rehearsal-code")||"");}catch{}}
+      if(mounted){try{setSavedCode(localStorage.getItem(codeKey)||"");}catch{}}
     }
     void readLast();
     return()=>{mounted=false;};
-  },[]);
+  },[codeKey]);
   useEffect(()=>{
     let current=true;
     async function refresh(){
@@ -50,7 +50,7 @@ export function WalkBooking(){
     }
     void refresh();
     return()=>{current=false;};
-  },[language,reloadCount]);
+  },[call,language,reloadCount]);
   const cfg=data?.config, label=labels[language as keyof typeof labels];
   const possible=data?.walks.filter(w=>w.remaining>=party)||[];
   const eligible=stay?possible.filter(w=>w.date>=stay.from&&w.date<=stay.to):[];
@@ -104,7 +104,7 @@ export function WalkBooking(){
     try{
       const r=await call<Walk&{party?:number}>("request",{...details,code:requestCode});
       setCode(requestCode);setSavedCode(requestCode);setStatus(r);setStep("status");requestDraft.current=null;
-      try{localStorage.setItem("rpt-public-rehearsal-code",requestCode);}catch{}
+      try{localStorage.setItem(codeKey,requestCode);}catch{}
     }catch(e){setError((e as Error).message);}
     finally{setBusy(false);}
   }
@@ -120,11 +120,12 @@ export function WalkBooking(){
   }
   async function reset(){
     await call("reset");
-    try{localStorage.removeItem("rpt-public-rehearsal-code");}catch{}
+    try{localStorage.removeItem(codeKey);}catch{}
     setSavedCode("");setCode("");setStay(null);setArrive("");setLeave("");
     setEditing(true);setBrowse(false);setParty(2);setLanguage("en");
     setReview(null);setStatus(null);setStep("search");setError("");bumpReload(n=>n+1);
   }
+  const price=review?.walk?.priceCents??cfg?.priceCents;
   const goBack=()=>{setError("");setStep(review?.walk?"search":"time");};
 
   return (
@@ -133,7 +134,7 @@ export function WalkBooking(){
         {error&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-red-950">{error}</p>}
         {step==="search"&&<>
           <section className={box}>
-            <h2 className="text-2xl">Choose your walk</h2>
+            <h2 className="text-2xl">{tour.privateTour?"Your group":"Choose your walk"}</h2>
             <div className="mt-3 grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-3 sm:grid-cols-2">
               <label>Tour language<select className={input} value={language} disabled={busy} onChange={(e)=>{setData(null);setLoading(true);setLanguage(e.target.value);}}>
                 {Object.entries(labels).map(([v,l])=><option key={v} value={v}>{l}</option>)}
@@ -155,7 +156,7 @@ export function WalkBooking(){
                 <button type="button" className={secondary+wide} onClick={()=>{setBrowse(true);setEditing(true);if(!possible.length)setStay(null);}}>Change stay dates</button>
               </div>}
               {direct&&canPick&&<div className="space-y-2">
-                <p>{party>=cfg.min?"Your party already meets the guest minimum.":stay?"No existing walk fits those dates and party size.":"No existing walk fits your choices yet."}</p>
+                {!tour.privateTour&&<p>{party>=cfg.min?"Your party already meets the guest minimum.":stay?"No existing walk fits those dates and party size.":"No existing walk fits your choices yet."}</p>}
                 <button className={btn+wide} type="button" onClick={startPicking}>Choose a date and time</button>
               </div>}
               {!stay&&possible.length>0&&!canSearch&&<button type="button" className={secondary+wide} onClick={()=>{setBrowse(true);setEditing(true);}}>Look for existing walks</button>}
@@ -191,12 +192,12 @@ export function WalkBooking(){
           <div className={actions}><button className={btn} disabled={busy}>Review my request</button><button type="button" className={secondary} onClick={()=>setStep("search")}>Back</button></div>
         </form>}
         {step==="review"&&review&&cfg&&<form className={box+" space-y-3"} onSubmit={requestWalk}>
-          <h2 className="text-2xl">Review your walk request</h2>
+          <h2 className="text-2xl">{tour.privateTour?"Review your tour request":"Review your walk request"}</h2>
           <p>{review.walk?fmt(review.walk.startsAt):`${review.date} at ${review.time} Paris time`}</p>
-          <p>{label} · {party} guests · {euros((review.walk?.priceCents??cfg.priceCents)*party)} total</p>
-          <p>{review.walk?.state==="guide-assigned"?"A guide is already assigned.":`The walk needs ${review.walk?.min??cfg.min} guests and an available guide.`}</p>
+          <p>{label} · {party} guests · {price==null?"Price on request":euros(price*party)+" total"}</p>
+          <p>{review.walk?.state==="guide-assigned"?"A guide is already assigned.":tour.privateTour?"We’ll check for an available guide for your group.":`The walk needs ${review.walk?.min??cfg.min} guests and an available guide.`}</p>
           {(review.walk||review.quote)&&<p>Decision deadline: {fmt((review.walk||review.quote)!.deadline)}.</p>}
-          <div className={actions}><button className={btn} disabled={busy}>{review.walk?"Request places":"Start this walk"}</button><button type="button" className={secondary} disabled={busy} onClick={goBack}>Back</button></div>
+          <div className={actions}><button className={btn} disabled={busy}>{review.walk?"Request places":tour.privateTour?"Request this tour":"Start this walk"}</button><button type="button" className={secondary} disabled={busy} onClick={goBack}>Back</button></div>
         </form>}
         {step==="status"&&status&&<section className={box+" space-y-3"}>
           <h2 className="text-2xl">{statuses[status.state]}</h2>
@@ -215,9 +216,9 @@ export function WalkBooking(){
         {step==="status"&&status&&!["closed","withdrawn"].includes(status.state)&&
           <section className={box+" space-y-3"} aria-label="Demo controls">
             <h2 className="text-xl">Try the guide side</h2>
-            <p>Add another guest until the walk reaches its minimum. Then accept it as a guide to see the guest’s status change.</p>
+            <p>{tour.privateTour?"Accept the request as a guide to see the guest’s status change.":"Add another guest until the walk reaches its minimum. Then accept it as a guide to see the guest’s status change."}</p>
             <div className={actions}>
-              <button type="button" className={secondary} disabled={status.remaining===0} onClick={()=>void simulate("add")}>Add a demo guest</button>
+              {!tour.privateTour&&<button type="button" className={secondary} disabled={status.remaining===0} onClick={()=>void simulate("add")}>Add a demo guest</button>}
               {status.state==="awaiting-guide"&&<button type="button" className={btn} onClick={()=>void simulate("accept")}>Accept as a guide</button>}
               {status.state!=="guide-assigned"&&<button type="button" className={secondary} onClick={()=>void simulate("expire")}>Simulate the deadline</button>}
             </div>
@@ -225,16 +226,9 @@ export function WalkBooking(){
         <button type="button" className={secondary} onClick={()=>void reset()}>Reset this demo</button>
       </div>
       <aside className="space-y-4 border-t border-zinc-200 pt-4 lg:border-t-0 lg:pl-2 lg:pt-0">
-        <div>
-          <h2 className="text-xl">The Real Paris Tour</h2>
-          <p className="mt-2">Around three hours on foot. Join a walk during your stay or start one at a time that suits you.</p>
-          {cfg&&<p className="mt-2">{cfg.min}–{cfg.capacity} guests.</p>}
-        </div>
-        <div className="border-t border-zinc-200 pt-4">
-          <h2 className="text-xl">Looking for a bike tour?</h2>
-          <p className="my-2">For now, bike tours are in English at 9am Paris time.</p>
-          <Link className="underline" href="/tours/bike-highlights-paris/">See the bike tour</Link>
-        </div>
+        <h2 className="text-xl">{tour.privateTour?"Private tour":"About this walk"}</h2>
+        {tour.summary&&<p>{tour.summary}</p>}
+        {!tour.privateTour&&<p>{tour.duration} on foot.</p>}
       </aside>
     </div>
   );

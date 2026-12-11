@@ -1,5 +1,7 @@
+import { pilotWalkSlug, type BookingTour } from "@/data/booking";
+
 const DAY=86400000,HOUR=3600000;
-const config={title:"The Real Paris Tour: Canals & Neighbourhoods",min:4,capacity:10,durationMinutes:180,priceCents:3500,languages:{en:"English",es:"Español",zh:"普通话"}};
+const languages={en:"English",es:"Español",zh:"普通话"};
 type Run={id:string;startsAt:number;language:string;samples:number;assigned:boolean;closed:boolean};
 type Request={id:string;party:number;withdrawn?:boolean};
 type State={runs:Run[];requests:Record<string,Request>};
@@ -13,18 +15,23 @@ function parisTime(date:string,time:string){
  if(matches.length!==1)throw Error("Choose a valid Paris date and time.");
  return matches[0];
 }
-function seed(now:number):State {
+function seed(now:number, privateTour:boolean):State {
+ if(privateTour)return {runs:[],requests:{}};
  const run=(id:string,d:number,time:string,language:string,samples:number)=>({id,startsAt:parisTime(day(now+d*DAY),time),language,samples,assigned:false,closed:false});
  return {runs:[run("sample-en-1",7,"10:00","en",2),run("sample-en-2",9,"14:00","en",1),run("sample-es",8,"10:00","es",3)],requests:{}};
 }
-const key="rpt-public-walk-rehearsal-v1";
-let backup:State|null=null;
-function load(now:number):State{
- try{return JSON.parse(localStorage.getItem(key)||"null")||backup||seed(now);}catch{return backup||seed(now);}
+const backup=new Map<string,State>();
+export function tourStorageKey(base:string,slug:string){
+ return slug===pilotWalkSlug?base:`${base}:${slug}`;
 }
-function save(state:State){backup=state;try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
-export async function rehearse<T>(endpoint:string,data?:unknown):Promise<T>{
- const now=Date.now(),state=load(now),b=(data||{}) as Body;
+function load(key:string, now:number, privateTour:boolean):State{
+ try{return JSON.parse(localStorage.getItem(key)||"null")||backup.get(key)||seed(now,privateTour);}catch{return backup.get(key)||seed(now,privateTour);}
+}
+function save(key:string,state:State){backup.set(key,state);try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
+export async function rehearse<T>(tour:BookingTour,endpoint:string,data?:unknown):Promise<T>{
+ const key=tourStorageKey("rpt-public-walk-rehearsal-v1",tour.slug);
+ const config={min:tour.privateTour?1:4,capacity:10,priceCents:tour.priceCents,languages};
+ const now=Date.now(),state=load(key,now,tour.privateTour),b=(data||{}) as Body;
  const earliest=day(now+3*DAY),latest=day(now+120*DAY);
  const guests=(r:Run)=>r.samples+Object.values(state.requests).filter(x=>x.id===r.id&&!x.withdrawn).reduce((sum,x)=>sum+x.party,0);
  const deadline=(r:Run)=>r.startsAt-48*HOUR;
@@ -43,34 +50,35 @@ export async function rehearse<T>(endpoint:string,data?:unknown):Promise<T>{
  };
  if(endpoint.startsWith("walks?")){
   const language=new URLSearchParams(endpoint.split("?")[1]).get("language");
-  return {config,earliest,latest,walks:state.runs.filter(r=>r.language===language&&r.startsAt>now&&!closed(r)&&guests(r)>0&&guests(r)<config.capacity).sort((a,b)=>a.startsAt-b.startsAt).map(r=>pack(r))} as T;
+  return {config,earliest,latest,walks:tour.privateTour?[]:state.runs.filter(r=>r.language===language&&r.startsAt>now&&!closed(r)&&guests(r)>0&&guests(r)<config.capacity).sort((a,b)=>a.startsAt-b.startsAt).map(r=>pack(r))} as T;
  }
  if(endpoint==="quote")return quote() as T;
- if(endpoint==="reset"){save(seed(now));return {} as T;}
+ if(endpoint==="reset"){save(key,seed(now,tour.privateTour));return {} as T;}
  if(endpoint==="status"){const {entry,r}=result();return pack(r,entry);}
  if(endpoint==="withdraw"){
   const {entry,r}=result();
   if(closed(r)||r.assigned||entry.withdrawn)throw Error("This demo request can no longer be withdrawn.");
-  entry.withdrawn=true;save(state);return pack(r,entry);
+  entry.withdrawn=true;save(key,state);return pack(r,entry);
  }
  if(endpoint==="simulate"){
   const {entry,r}=result();
   if(entry.withdrawn||closed(r))throw Error("This rehearsal is closed.");
-  if(b.event==="add"&&guests(r)<config.capacity)r.samples++;
+  if(b.event==="add"&&!tour.privateTour&&guests(r)<config.capacity)r.samples++;
   if(b.event==="accept"&&guests(r)>=config.min)r.assigned=true;
   if(b.event==="expire"&&!r.assigned)r.closed=true;
-  save(state);return pack(r,entry);
+  save(key,state);return pack(r,entry);
  }
  if(endpoint!=="request"||!b.code||!/^[a-f0-9]{64}$/.test(b.code))throw Error("Invalid demo request.");
  if(state.requests[b.code]){const {entry,r}=result();return pack(r,entry);}
  const party=b.party||0;
  if(!Number.isInteger(party)||party<1||party>config.capacity||!b.language||!Object.hasOwn(config.languages,b.language))throw Error("Check the party size and language.");
+ if(tour.privateTour&&b.walkId)throw Error("Choose a date and time for your group.");
  let r=b.walkId?state.runs.find(x=>x.id===b.walkId):undefined;
  if(!b.walkId){
   const startsAt=quote().startsAt;
-  r=state.runs.find(x=>x.startsAt===startsAt&&x.language===b.language&&!closed(x));
+  r=tour.privateTour?undefined:state.runs.find(x=>x.startsAt===startsAt&&x.language===b.language&&!closed(x));
   if(!r){r={id:crypto.randomUUID(),startsAt,language:b.language,samples:0,assigned:false,closed:false};state.runs.push(r);}
  }
  if(!r||r.language!==b.language||closed(r)||guests(r)+party>config.capacity)throw Error("That walk is no longer available for your party.");
- const entry={id:r.id,party};state.requests[b.code]=entry;save(state);return pack(r,entry);
+ const entry={id:r.id,party};state.requests[b.code]=entry;save(key,state);return pack(r,entry);
 }

@@ -5,7 +5,7 @@ import { GuidePage, link, subtitle } from "./shared";
 
 export const metadata: Metadata = {
   title: "Meet our guides | Real Paris Tours",
-  description: "Meet the people who bring Real Paris Tours to life, from bike rides along the Seine to neighbourhood walks.",
+  description: "Meet the people who bring Real Paris Tours to life, on neighbourhood walks across Paris.",
 };
 
 export default function MeetOurGuides() {

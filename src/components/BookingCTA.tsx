@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPrimaryBookingUrl } from "@/data/booking";
 
 export function BookingCTA() {
   return (
@@ -12,10 +13,10 @@ export function BookingCTA() {
           A family afternoon, a favourite subject or a few places you’ve always wanted to see? Tell us what matters and we’ll suggest a route that fits.
         </p>
         <Link
-          href="/tours/custom-paris-tour"
+          href={getPrimaryBookingUrl("custom-paris-tour")}
           className="font-label mt-6 inline-flex rounded-full bg-white px-5 py-3 text-sm uppercase text-zinc-900 transition hover:bg-zinc-100"
         >
-          Plan a custom tour
+          Book a custom tour
         </Link>
       </div>
     </section>

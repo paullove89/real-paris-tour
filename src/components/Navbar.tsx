@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { walkingBookingPreview } from "@/data/booking";
 import { BrandArt } from "@/components/BrandArt";
 import { MobileMenu } from "@/components/MobileMenu";
 
@@ -13,7 +12,7 @@ const otherLinks = [
   { href: "/tours", label: "Tours" },
   { href: "/merch", label: "Merch" },
   { href: "/faq", label: "FAQ" },
-  ...(walkingBookingPreview ? [{ href: "/book/", label: "Book a walk" }] : []),
+  { href: "/book/", label: "Book a tour" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -26,7 +25,7 @@ export function Navbar() {
         <Link href="/" aria-label="Real Paris Tours home" className="flex min-h-11 min-w-0 items-center gap-2 text-zinc-900 sm:gap-3">
           <BrandArt art="logo" decorative eager className="h-11 w-11 shrink-0 rounded-md sm:h-14 sm:w-14" />
           <span className="font-display whitespace-nowrap text-xl uppercase leading-none sm:text-2xl">Real Paris
-            <span className="font-label mt-1.5 block text-[9px] font-medium tracking-wide text-[#305135] sm:text-[10px]">Rides · walks</span>
+            <span className="font-label mt-1.5 block text-[9px] font-medium tracking-wide text-[#305135] sm:text-[10px]">Paris on foot</span>
           </span>
         </Link>
         <MobileMenu items={otherLinks} />
