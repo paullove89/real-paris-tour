@@ -12,9 +12,11 @@ const labels = { en:"English", es:"Español", zh:"普通话" };
 const fmt=(ms:number)=>new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",dateStyle:"medium",timeStyle:"short"}).format(ms)+" Paris time";
 const euros=(cents:number)=>new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(cents/100);
 const box="rounded-2xl border border-zinc-300 bg-white p-4 sm:p-5";
-const btn="inline-flex min-h-11 items-center rounded-full bg-[var(--brand-primary)] px-4 py-2 font-semibold text-white disabled:opacity-50";
-const secondary="inline-flex min-h-11 items-center rounded-full border border-zinc-400 px-4 py-2 font-semibold text-zinc-900 disabled:opacity-50";
-const input="block min-h-11 w-full min-w-0 rounded-lg border border-zinc-400 bg-white px-2 py-2 text-base";
+const btn="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--brand-primary)] px-4 py-2 text-center font-semibold text-white hover:bg-[var(--brand-primary-hover)] disabled:opacity-50";
+const secondary="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-400 px-4 py-2 text-center font-semibold text-zinc-900 hover:bg-zinc-50 disabled:opacity-50";
+const wide=" w-full sm:w-auto";
+const actions="flex flex-col gap-2 sm:flex-row sm:flex-wrap";
+const input="mt-1 block min-h-11 w-full min-w-0 max-w-full rounded-lg border border-zinc-400 bg-white px-2 py-2 text-base";
 const statuses={forming:"Forming", "awaiting-guide":"Waiting for a guide", "guide-assigned":"Guide assigned", cover:"Finding a replacement guide", closed:"Didn’t go ahead", withdrawn:"Withdrawn"};
 const generateCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,"0")).join("");
 const call = rehearse;
@@ -126,14 +128,14 @@ export function WalkBooking(){
   const goBack=()=>{setError("");setStep(review?.walk?"search":"time");};
 
   return (
-    <div className="mt-5 grid gap-5 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-      <div className="space-y-4">
-        <p className="rounded-xl bg-amber-50 p-3 text-zinc-900"><strong>Try the booking demo.</strong> Test requests stay in this browser. No real reservations, payments or emails.</p>
+    <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-6 lg:mt-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="min-w-0 space-y-4">
+        <p className="border-l-4 border-amber-300 pl-3 text-sm text-zinc-700"><strong>Booking demo.</strong> No real reservations, payments or emails. Test requests stay in this browser.</p>
         {error&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-red-950">{error}</p>}
         {step==="search"&&<>
           <section className={box}>
             <h2 className="text-2xl">Choose your walk</h2>
-            <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="mt-3 grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-3 sm:grid-cols-2">
               <label>Tour language<select className={input} value={language} disabled={busy} onChange={(e)=>{setData(null);setLoading(true);setLanguage(e.target.value);}}>
                 {Object.entries(labels).map(([v,l])=><option key={v} value={v}>{l}</option>)}
               </select></label>
@@ -143,36 +145,36 @@ export function WalkBooking(){
             </div>
             {loading&&<p className="mt-3" role="status">Checking walks…</p>}
             {data&&cfg&&<div className="mt-4 space-y-4">
-              {canSearch&&editing?<form onSubmit={checkStay} className="space-y-3 rounded-xl border border-zinc-200 p-3">
+              {canSearch&&editing?<form onSubmit={checkStay} className="space-y-3 border-t border-zinc-200 pt-4">
                 <h3 className="text-lg">When are you in Paris?</h3>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <label>From<input type="date" name="arrive" className={input} value={arrive} onInput={(e)=>setArrive(e.currentTarget.value)} required /></label>
-                  <label>Until<input type="date" name="leave" className={input} value={leave} onInput={(e)=>setLeave(e.currentTarget.value)} required /></label>
+                  <label className="min-w-0">Arrival<input type="date" name="arrive" className={input} value={arrive} onInput={(e)=>setArrive(e.currentTarget.value)} required /></label>
+                  <label className="min-w-0">Departure<input type="date" name="leave" className={input} value={leave} onInput={(e)=>setLeave(e.currentTarget.value)} required /></label>
                 </div>
-                <button className={direct?secondary:btn} disabled={busy}>Check my stay dates</button>
+                <button className={(direct?secondary:btn)+wide} disabled={busy}>See walks during my stay</button>
               </form>:stay&&<div className="space-y-2"><p>Your stay: {stay.from} to {stay.to}</p>
-                <button type="button" className={secondary} onClick={()=>{setBrowse(true);setEditing(true);if(!possible.length)setStay(null);}}>Change stay dates</button>
+                <button type="button" className={secondary+wide} onClick={()=>{setBrowse(true);setEditing(true);if(!possible.length)setStay(null);}}>Change stay dates</button>
               </div>}
               {direct&&canPick&&<div className="space-y-2">
                 <p>{party>=cfg.min?"Your party already meets the guest minimum.":stay?"No existing walk fits those dates and party size.":"No existing walk fits your choices yet."}</p>
-                <button className={btn} type="button" onClick={startPicking}>Choose your own time</button>
+                <button className={btn+wide} type="button" onClick={startPicking}>Choose a date and time</button>
               </div>}
-              {!stay&&possible.length>0&&!canSearch&&<button type="button" className={secondary} onClick={()=>{setBrowse(true);setEditing(true);}}>Check for walks during my stay</button>}
-              {stay&&eligible.length>0&&<div className="space-y-3">
+              {!stay&&possible.length>0&&!canSearch&&<button type="button" className={secondary+wide} onClick={()=>{setBrowse(true);setEditing(true);}}>Look for existing walks</button>}
+              {stay&&eligible.length>0&&<div className="space-y-3 border-t border-zinc-200 pt-4">
                 <h3 className="text-xl">Walks during your stay</h3>
-                {eligible.map(w=><article key={w.id} className={box}>
+                {eligible.map(w=><article key={w.id} className="border-b border-zinc-200 pb-3 last:border-b-0 last:pb-0">
                   <p><strong>{fmt(w.startsAt)}</strong></p><p>{statuses[w.state]} · {w.remaining} places left</p>
                   {w.state==="forming"&&<p>{Math.max(0,w.min-w.requested)} more guests needed.</p>}
-                  <button className={secondary+" mt-2"} type="button" onClick={()=>{setReview({walk:w});setStep("review");setError("");}}>Join this walk</button>
+                  <button className={secondary+wide+" mt-2"} type="button" onClick={()=>{setReview({walk:w});setStep("review");setError("");}}>Review this walk</button>
                 </article>)}
               </div>}
-              {!direct&&canPick&&<button type="button" className={secondary} onClick={startPicking}>{stay?"I want a different time":"Pick a time instead"}</button>}
+              {!direct&&canPick&&<button type="button" className={secondary+wide} onClick={startPicking}>I want a different time</button>}
               {!canPick&&<p>New walks need at least three days’ notice and can be requested up to 120 days ahead.</p>}
               <p className="sr-only" role="status">{stay?`${eligible.length} existing walks match your dates.`:""}</p>
             </div>}
           </section>
-          <details className={box}>
-            <summary>Check a request</summary>
+          <details className="border-t border-zinc-200">
+            <summary className="min-h-11 cursor-pointer py-3 font-semibold">Check an existing request</summary>
             {savedCode&&<button type="button" disabled={busy} className={secondary+" mt-2"} onClick={()=>void checkStatus(savedCode)}>Check my last request</button>}
             <form className="mt-2 space-y-2" onSubmit={(e)=>{e.preventDefault();void checkStatus(code);}}>
               <label>Request code<input className={input} value={code} onChange={(e)=>setCode(e.target.value)} required autoComplete="off" /></label>
@@ -187,7 +189,7 @@ export function WalkBooking(){
             <label>Date<input type="date" name="date" className={input} value={pickedDate} onInput={(e)=>setPickedDate(e.currentTarget.value)} min={firstDay} max={lastDay} required /></label>
             <label>Time in Paris<input type="time" name="time" className={input} value={pickedTime} onInput={(e)=>setPickedTime(e.currentTarget.value)} required /></label>
           </div>
-          <div className="flex flex-wrap gap-2"><button className={btn} disabled={busy}>Review this time</button><button type="button" className={secondary} onClick={()=>setStep("search")}>Back to walks</button></div>
+          <div className={actions}><button className={btn} disabled={busy}>Review my request</button><button type="button" className={secondary} onClick={()=>setStep("search")}>Back</button></div>
         </form>}
         {step==="review"&&review&&cfg&&<form className={box+" space-y-3"} onSubmit={requestWalk}>
           <h2 className="text-2xl">Review your walk request</h2>
@@ -195,7 +197,7 @@ export function WalkBooking(){
           <p>{label} · {party} guests · {euros((review.walk?.priceCents??cfg.priceCents)*party)} illustrative total</p>
           <p>{review.walk?.state==="guide-assigned"?"A guide is already assigned in this rehearsal.":`The walk needs ${review.walk?.min??cfg.min} guests and an available guide. This is not a confirmed booking.`}</p>
           {(review.walk||review.quote)&&<p>Decision deadline: {fmt((review.walk||review.quote)!.deadline)}.</p>}
-          <div className="flex flex-wrap gap-2"><button className={btn} disabled={busy}>{review.walk?"Request places":"Start a forming walk"}</button><button type="button" className={secondary} disabled={busy} onClick={goBack}>Back</button></div>
+          <div className={actions}><button className={btn} disabled={busy}>{review.walk?"Request places in the demo":"Start this walk in the demo"}</button><button type="button" className={secondary} disabled={busy} onClick={goBack}>Back</button></div>
         </form>}
         {step==="status"&&status&&<section className={box+" space-y-3"}>
           <h2 className="text-2xl">{statuses[status.state]}</h2>
@@ -206,7 +208,7 @@ export function WalkBooking(){
           {status.state==="guide-assigned"&&<p>The guide accepted in the rehearsal. This is not a confirmed booking.</p>}
           {status.state==="closed"&&<p>Nothing was charged. You can try another time; we won’t move you automatically.</p>}
           <label>Demo request code (this browser only)<input className={input} value={code} readOnly onFocus={(e)=>e.currentTarget.select()}/></label>
-          <div className="flex flex-wrap gap-2">
+          <div className={actions}>
             <button type="button" className={secondary} disabled={busy} onClick={()=>void checkStatus(code)}>Refresh status</button>
             {["forming","awaiting-guide"].includes(status.state)&&<button type="button" className={secondary} disabled={busy} onClick={()=>void withdraw()}>Withdraw request</button>}
             <button type="button" className={secondary} onClick={()=>{setStep("search");setError("");bumpReload(n=>n+1);}}>See other times</button>
@@ -216,7 +218,7 @@ export function WalkBooking(){
           <section className={box+" space-y-3"} aria-label="Demo controls">
             <h2 className="text-xl">Try the guide side</h2>
             <p>Add another guest until the walk reaches its minimum. Then accept it as a guide to see the guest’s status change.</p>
-            <div className="flex flex-wrap gap-2">
+            <div className={actions}>
               <button type="button" className={secondary} disabled={status.remaining===0} onClick={()=>void simulate("add")}>Add a demo guest</button>
               {status.state==="awaiting-guide"&&<button type="button" className={btn} onClick={()=>void simulate("accept")}>Accept as a guide</button>}
               {status.state!=="guide-assigned"&&<button type="button" className={secondary} onClick={()=>void simulate("expire")}>Simulate the deadline</button>}
@@ -224,13 +226,13 @@ export function WalkBooking(){
           </section>}
         <button type="button" className={secondary} onClick={()=>void reset()}>Reset this demo</button>
       </div>
-      <aside className="space-y-4">
-        <div className={box}>
+      <aside className="space-y-4 border-t border-zinc-200 pt-4 lg:mt-9 lg:border-t-0 lg:pl-2 lg:pt-0">
+        <div>
           <h2 className="text-xl">The Real Paris Tour</h2>
           <p className="mt-2">Around three hours on foot. Join a walk during your stay or start one at a time that suits you.</p>
           {cfg&&<p className="mt-2">{cfg.min}–{cfg.capacity} guests.</p>}
         </div>
-        <div className={box}>
+        <div className="border-t border-zinc-200 pt-4">
           <h2 className="text-xl">Looking for a bike tour?</h2>
           <p className="my-2">For now, bike tours are in English at 9am Paris time.</p>
           <Link className="underline" href="/tours/bike-highlights-paris/">See the bike tour</Link>

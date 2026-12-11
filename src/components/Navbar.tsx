@@ -13,7 +13,7 @@ const otherLinks = [
   { href: "/tours", label: "Tours" },
   { href: "/merch", label: "Merch" },
   { href: "/faq", label: "FAQ" },
-  ...(walkingBookingPreview ? [{ href: "/book/", label: "Book a walk" }] : []),
+  ...(walkingBookingPreview ? [{ href: "/book/", label: "Walk booking demo" }] : []),
   { href: "/contact", label: "Contact" },
 ];
 
