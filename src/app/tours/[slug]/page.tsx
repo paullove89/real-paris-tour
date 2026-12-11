@@ -77,8 +77,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
         ) : null}
 
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Link href={getPrimaryBookingUrl(tour.slug)} className="inline-flex min-h-11 items-center rounded-full bg-[#305135] px-5 py-2 font-bold text-white hover:bg-[#243d28]">{pilot ? "Try the booking demo" : tour.format === "custom" ? "Tell us what you have in mind" : "Ask about this tour"}</Link>
-          <span className="text-sm text-zinc-700">{pilot ? "No real reservations or payments." : "Preview only. No bookings yet."}</span>
+          <Link href={getPrimaryBookingUrl(tour.slug)} className="inline-flex min-h-11 items-center rounded-full bg-[#305135] px-5 py-2 font-bold text-white hover:bg-[#243d28]">{pilot ? "Find a walk" : tour.format === "custom" ? "Tell us what you have in mind" : "Ask about this tour"}</Link>
         </div>
 
         {tour.coverImage ? (
@@ -167,7 +166,7 @@ export default async function TourDetailPage({ params }: TourDetailPageProps) {
             href={getPrimaryBookingUrl(tour.slug)}
             className="font-label inline-flex rounded-full bg-zinc-900 px-5 py-3 text-sm uppercase text-white transition hover:bg-zinc-700"
           >
-            {pilot ? "Try the booking demo" : tour.format === "custom" ? "Tell us what you have in mind" : "Enquire about this tour"}
+            {pilot ? "Find a walk" : tour.format === "custom" ? "Tell us what you have in mind" : "Enquire about this tour"}
           </Link>
         </div>
       </div>

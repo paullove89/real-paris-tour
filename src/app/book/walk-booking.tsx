@@ -130,7 +130,6 @@ export function WalkBooking(){
   return (
     <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-6 lg:mt-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
       <div className="min-w-0 space-y-4">
-        <p className="border-l-4 border-amber-300 pl-3 text-sm text-zinc-700"><strong>Booking demo.</strong> No real reservations, payments or emails. Test requests stay in this browser.</p>
         {error&&<p role="alert" className="rounded-lg bg-red-50 p-3 text-red-950">{error}</p>}
         {step==="search"&&<>
           <section className={box}>
@@ -194,10 +193,10 @@ export function WalkBooking(){
         {step==="review"&&review&&cfg&&<form className={box+" space-y-3"} onSubmit={requestWalk}>
           <h2 className="text-2xl">Review your walk request</h2>
           <p>{review.walk?fmt(review.walk.startsAt):`${review.date} at ${review.time} Paris time`}</p>
-          <p>{label} · {party} guests · {euros((review.walk?.priceCents??cfg.priceCents)*party)} illustrative total</p>
-          <p>{review.walk?.state==="guide-assigned"?"A guide is already assigned in this rehearsal.":`The walk needs ${review.walk?.min??cfg.min} guests and an available guide. This is not a confirmed booking.`}</p>
+          <p>{label} · {party} guests · {euros((review.walk?.priceCents??cfg.priceCents)*party)} total</p>
+          <p>{review.walk?.state==="guide-assigned"?"A guide is already assigned.":`The walk needs ${review.walk?.min??cfg.min} guests and an available guide.`}</p>
           {(review.walk||review.quote)&&<p>Decision deadline: {fmt((review.walk||review.quote)!.deadline)}.</p>}
-          <div className={actions}><button className={btn} disabled={busy}>{review.walk?"Request places in the demo":"Start this walk in the demo"}</button><button type="button" className={secondary} disabled={busy} onClick={goBack}>Back</button></div>
+          <div className={actions}><button className={btn} disabled={busy}>{review.walk?"Request places":"Start this walk"}</button><button type="button" className={secondary} disabled={busy} onClick={goBack}>Back</button></div>
         </form>}
         {step==="status"&&status&&<section className={box+" space-y-3"}>
           <h2 className="text-2xl">{statuses[status.state]}</h2>
@@ -205,9 +204,8 @@ export function WalkBooking(){
           <p>{status.party?`${status.party} requested places. `:""}No money has been taken.</p>
           {status.state==="forming"&&<p>{Math.max(0,status.min-status.requested)} more guests needed.</p>}
           {["forming","awaiting-guide"].includes(status.state)&&<p>Decision by {fmt(status.deadline)}. Don’t plan around this walk.</p>}
-          {status.state==="guide-assigned"&&<p>The guide accepted in the rehearsal. This is not a confirmed booking.</p>}
-          {status.state==="closed"&&<p>Nothing was charged. You can try another time; we won’t move you automatically.</p>}
-          <label>Demo request code (this browser only)<input className={input} value={code} readOnly onFocus={(e)=>e.currentTarget.select()}/></label>
+          {status.state==="closed"&&<p>You can try another time; we won’t move you automatically.</p>}
+          <label>Request code (this browser only)<input className={input} value={code} readOnly onFocus={(e)=>e.currentTarget.select()}/></label>
           <div className={actions}>
             <button type="button" className={secondary} disabled={busy} onClick={()=>void checkStatus(code)}>Refresh status</button>
             {["forming","awaiting-guide"].includes(status.state)&&<button type="button" className={secondary} disabled={busy} onClick={()=>void withdraw()}>Withdraw request</button>}
@@ -226,7 +224,7 @@ export function WalkBooking(){
           </section>}
         <button type="button" className={secondary} onClick={()=>void reset()}>Reset this demo</button>
       </div>
-      <aside className="space-y-4 border-t border-zinc-200 pt-4 lg:mt-9 lg:border-t-0 lg:pl-2 lg:pt-0">
+      <aside className="space-y-4 border-t border-zinc-200 pt-4 lg:border-t-0 lg:pl-2 lg:pt-0">
         <div>
           <h2 className="text-xl">The Real Paris Tour</h2>
           <p className="mt-2">Around three hours on foot. Join a walk during your stay or start one at a time that suits you.</p>

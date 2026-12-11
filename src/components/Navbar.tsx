@@ -13,7 +13,7 @@ const otherLinks = [
   { href: "/tours", label: "Tours" },
   { href: "/merch", label: "Merch" },
   { href: "/faq", label: "FAQ" },
-  ...(walkingBookingPreview ? [{ href: "/book/", label: "Walk booking demo" }] : []),
+  ...(walkingBookingPreview ? [{ href: "/book/", label: "Book a walk" }] : []),
   { href: "/contact", label: "Contact" },
 ];
 
@@ -21,7 +21,7 @@ export function Navbar() {
   return (
     <header className="relative z-50 border-b-2 border-zinc-300 bg-[#f6eedb] lg:sticky lg:top-0">
       <a href="#main-content" className="sr-only z-20 rounded-lg bg-white px-4 py-3 text-zinc-900 focus:not-sr-only focus:absolute focus:left-2 focus:top-2">Skip to content</a>
-      <div className="bg-[#263e2b] px-3 py-1.5 text-center text-sm font-semibold text-white" role="note">Work in progress. We’re not open yet.</div>
+      <div className="bg-[#263e2b] px-3 py-1.5 text-center text-sm font-semibold text-white" role="note">Demo site. We’re not open for bookings yet.</div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:gap-6 lg:px-8 lg:py-3">
         <Link href="/" aria-label="Real Paris Tours home" className="flex min-h-11 min-w-0 items-center gap-2 text-zinc-900 sm:gap-3">
           <BrandArt art="logo" decorative eager className="h-11 w-11 shrink-0 rounded-md sm:h-14 sm:w-14" />
