@@ -52,15 +52,14 @@ export default function MerchPage() {
           {ideas.map((idea) => (
             <article key={idea.name} className="grid grid-cols-[90px_1fr] items-center gap-4 rounded-xl border border-zinc-300 bg-[#fff9eb] p-4 sm:grid-cols-[104px_1fr]">
               <div className="grid aspect-square place-items-center overflow-hidden rounded-lg" style={{ backgroundColor: idea.colour }}>
-                {idea.art === "pidge" ? (
-                  <Image src={withBasePath("/images/merch/pidge-plush-v5.webp")} alt="Original v5 plush render: green Pidge in his beret, clutching a lilac croissant in his beak" width={800} height={800} className="h-full w-full object-contain" unoptimized />
-                ) : (
-                  <svg viewBox="0 0 64 64" aria-hidden="true" className="h-14 w-14 text-[#583c69]">
-                    <path d="M25 42V18l24-6v24M25 25l24-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                    <ellipse cx="19" cy="44" rx="8" ry="5" transform="rotate(-18 19 44)" fill="currentColor" />
-                    <ellipse cx="43" cy="38" rx="8" ry="5" transform="rotate(-18 43 38)" fill="currentColor" />
-                  </svg>
-                )}
+                <Image
+                  src={withBasePath(idea.art === "pidge" ? "/images/merch/pidge-plush-v5.webp" : "/images/merch/pidgerina-original-mouthpiece.webp")}
+                  alt={idea.art === "pidge" ? "Original v5 plush render: green Pidge in his beret, clutching a lilac croissant in his beak" : "Pidgerina design render: green pigeon-shaped ocarina with cream wings, lilac croissant and a black beret"}
+                  width={800}
+                  height={800}
+                  className="h-full w-full object-contain"
+                  unoptimized
+                />
               </div>
               <div>
                 <p className="font-label text-[9px] uppercase text-amber-900">{idea.type}</p>
@@ -85,8 +84,8 @@ export default function MerchPage() {
               <span className="font-display text-4xl leading-none sm:text-5xl">19e</span>
               <span className="font-label text-[10px] uppercase">Paris</span>
             </li>
-            <li className="col-span-2 mx-auto w-full max-w-48 -rotate-3 rounded-2xl border-4 border-white bg-[#f1ead8] p-2 text-center font-display text-base font-bold uppercase leading-tight text-[#305135] shadow sm:col-span-1 sm:p-3 sm:text-xl">
-              Ne touche pas<br />à mon croissant.
+            <li lang="fr" className="col-span-2 mx-auto w-full max-w-48 -rotate-3 rounded-2xl border-4 border-white bg-[#f1ead8] p-2 text-center font-display text-base font-bold uppercase leading-tight text-[#305135] shadow sm:col-span-1 sm:p-3 sm:text-xl">
+              Touche pas<br />mon croissant.
             </li>
           </ul>
         </article>
