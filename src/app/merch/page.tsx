@@ -4,10 +4,12 @@ import { BrandArt } from "@/components/BrandArt";
 
 export const metadata: Metadata = {
   title: "Merch preview | Real Paris Tours",
-  description: "A first look at the Powered by Croissants tee and a few other ideas from Pidge. Nothing is on sale yet.",
+  description: "A first look at Pidge Plush, the Pidgerina ocarina and the Powered by Croissants tee.",
 };
 
 const ideas = [
+  { name: "Pidge Plush", type: "Plush in development", copy: "A soft version of our grumpy Parisian pigeon, with his lopsided beret and the croissant he refuses to share.", art: "pidge", colour: "#dbccb0" },
+  { name: "Pidgerina", type: "Ocarina in development", copy: "A little ocarina in the shape of Pidge. Turns out a pigeon can carry a tune.", art: "music", colour: "#dbc9e4" },
   { name: "Postcards from the route", type: "Postcard idea", copy: "A small set of Paris views worth taking a second look at.", art: "canal", colour: "#dbccb0" },
   { name: "Pidge stickers", type: "Sticker idea", copy: "Our pigeon and his croissant, in a size that could go on a notebook or a bike bottle.", art: "croissant", colour: "#dbc9e4" },
 ] as const;
@@ -18,7 +20,7 @@ export default function MerchPage() {
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <p className="font-label text-[11px] uppercase text-amber-900">Merch preview · Not on sale yet</p>
         <h1 className="mt-2 text-[clamp(2.75rem,10vw,4.25rem)] uppercase leading-none">Pidge has merch ideas.</h1>
-        <p className="mt-4 max-w-2xl text-xl leading-snug text-zinc-700">First up: one very Parisian pigeon and his croissant. These are mock-ups, not products you can order yet.</p>
+        <p className="mt-4 max-w-2xl text-xl leading-snug text-zinc-700">One very Parisian pigeon, his croissant and a few things we’re making.</p>
 
         <article className="mt-7 grid overflow-hidden rounded-[1.5rem] border-2 border-zinc-300 bg-[#fff9eb] md:grid-cols-[1.1fr_1fr]">
           <div role="img" aria-label="Concept mock-up of a cream T-shirt with a picture of Pidge and the words Powered by Croissants" className="relative grid min-h-60 place-items-center bg-[#e6d9bb] md:min-h-80">
@@ -46,7 +48,13 @@ export default function MerchPage() {
           {ideas.map((idea) => (
             <article key={idea.name} className="grid grid-cols-[90px_1fr] items-center gap-4 rounded-xl border border-zinc-300 bg-[#fff9eb] p-4 sm:grid-cols-[104px_1fr]">
               <div className="grid aspect-square place-items-center rounded-lg" style={{ backgroundColor: idea.colour }}>
-                <BrandArt art={idea.art} decorative className="h-16 w-16 object-contain" />
+                {idea.art === "music" ? (
+                  <svg viewBox="0 0 64 64" aria-hidden="true" className="h-14 w-14 text-[#583c69]">
+                    <path d="M25 42V18l24-6v24M25 25l24-6" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                    <ellipse cx="19" cy="44" rx="8" ry="5" transform="rotate(-18 19 44)" fill="currentColor" />
+                    <ellipse cx="43" cy="38" rx="8" ry="5" transform="rotate(-18 43 38)" fill="currentColor" />
+                  </svg>
+                ) : <BrandArt art={idea.art} decorative className="h-16 w-16 object-contain" />}
               </div>
               <div>
                 <p className="font-label text-[9px] uppercase text-amber-900">{idea.type}</p>
