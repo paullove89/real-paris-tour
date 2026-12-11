@@ -12,7 +12,6 @@ const otherLinks = [
   { href: "/tours", label: "Tours" },
   { href: "/merch", label: "Merch" },
   { href: "/faq", label: "FAQ" },
-  { href: "/book/", label: "Book a tour" },
   { href: "/contact", label: "Contact" },
 ];
 

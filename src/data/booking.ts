@@ -3,7 +3,7 @@ import type { Tour } from "./tours";
 export const pilotWalkSlug = "the-real-paris-tour";
 
 export function getPrimaryBookingUrl(tourSlug?: string) {
-  return tourSlug ? `/book/${encodeURIComponent(tourSlug)}/` : "/book/";
+  return tourSlug ? `/book/${encodeURIComponent(tourSlug)}/` : "/tours/";
 }
 
 export type BookingTour = {

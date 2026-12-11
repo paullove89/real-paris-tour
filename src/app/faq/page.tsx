@@ -43,7 +43,7 @@ export default function FaqPage() {
             <article key={faq.question} className="rounded-xl border border-zinc-200 bg-white p-5">
               <h2 className="text-lg font-semibold text-zinc-900">{faq.question}</h2>
               <p className="mt-2 text-zinc-700">{faq.answer}</p>
-              {faq.question === "Can I book now?" && <Link href="/book/" className="mt-2 inline-flex min-h-11 items-center font-semibold underline">Book a tour</Link>}
+              {faq.question === "Can I book now?" && <Link href="/tours/" className="mt-2 inline-flex min-h-11 items-center font-semibold underline">Browse tours</Link>}
             </article>
           ))}
         </div>

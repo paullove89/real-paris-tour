@@ -23,12 +23,6 @@ export function Hero() {
             >
               Explore the tours
             </Link>
-            <Link
-              href="/book/"
-              className="inline-flex min-h-11 items-center rounded-full px-3 text-base font-bold text-[#305135] underline decoration-[#9f9168] underline-offset-4 transition hover:bg-white/65 sm:px-5"
-            >
-              Book a tour
-            </Link>
           </div>
           <div className="mt-8 hidden gap-3 md:grid md:grid-cols-3">
             <div className="rounded-[1.5rem] border-2 border-zinc-300 bg-white/65 p-4">
