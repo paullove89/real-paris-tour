@@ -25,7 +25,7 @@ const labelFont = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Real Paris Tours",
   description:
-    "Explore Paris with Real Paris Tours: neighbourhood walks and private tours with local guides.",
+    "See Paris with a local. Explore our guided tours, from familiar landmarks to the neighbourhoods we come back to ourselves.",
   keywords: ["Paris tours", "walking tours", "Paris guide", "North East Paris"],
 };
 

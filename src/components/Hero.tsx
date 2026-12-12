@@ -7,14 +7,14 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl gap-7 px-4 py-8 sm:gap-10 sm:px-6 sm:py-12 lg:grid-cols-[1.4fr_0.9fr] lg:px-8 lg:py-16">
         <div>
           <p className="font-label inline-flex rotate-[-2deg] rounded-full border border-zinc-300 bg-white/70 px-3 py-1 text-[11px] uppercase text-zinc-700">
-            Paris on foot
+            See Paris with a local
           </p>
           <h1 className="font-display mt-4 max-w-4xl text-[clamp(2.625rem,10vw,3.8rem)] uppercase leading-[0.96] text-zinc-900 sm:text-7xl lg:text-8xl">
             See the landmarks.
             <span className="block text-[#6a4e7c]">Get to know the city.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-6 sm:leading-7 text-zinc-700 sm:text-xl">
-            Walk through the Paris you recognise and the neighbourhoods we come back to ourselves. Local guides, good stories and time to stop and ask questions.
+            Discover the Paris you recognise and the neighbourhoods we come back to ourselves. Local guides, good stories and time to stop and ask questions.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 sm:mt-8 sm:gap-3">
             <Link
@@ -26,7 +26,7 @@ export function Hero() {
           </div>
           <div className="mt-8 hidden gap-3 md:grid md:grid-cols-3">
             <div className="rounded-[1.5rem] border-2 border-zinc-300 bg-white/65 p-4">
-              <p className="font-label text-[10px] uppercase text-zinc-500">Format</p>
+              <p className="font-label text-[10px] uppercase text-zinc-500">On offer now</p>
               <p className="font-display mt-2 text-2xl uppercase text-zinc-900">Guided walks</p>
             </div>
             <div className="rounded-[1.5rem] border-2 border-zinc-300 bg-white/65 p-4">

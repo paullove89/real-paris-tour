@@ -24,7 +24,7 @@ export function Navbar() {
         <Link href="/" aria-label="Real Paris Tours home" className="flex min-h-11 min-w-0 items-center gap-2 text-zinc-900 sm:gap-3">
           <BrandArt art="logo" decorative eager className="h-11 w-11 shrink-0 rounded-md sm:h-14 sm:w-14" />
           <span className="font-display whitespace-nowrap text-xl uppercase leading-none sm:text-2xl">Real Paris
-            <span className="font-label mt-1.5 block text-[9px] font-medium tracking-wide text-[#305135] sm:text-[10px]">Paris on foot</span>
+            <span className="font-label mt-1.5 block text-[9px] font-medium tracking-wide text-[#305135] sm:text-[10px]">See Paris with a local</span>
           </span>
         </Link>
         <MobileMenu items={otherLinks} />
